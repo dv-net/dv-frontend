@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.1.12] - 2026-11-30
+
+- feat: change an expired password after login and open the account after a countdown
+
 ## [1.1.11] - 2026-11-25
 
 - change: set an exchange proxy or VPN before connecting it
