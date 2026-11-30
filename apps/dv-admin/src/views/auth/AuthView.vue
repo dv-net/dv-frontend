@@ -2,10 +2,15 @@
 	import IconLogo from "@dv-admin/components/icons/IconLogo.vue";
 	import { useRoute } from "vue-router";
 	import LangSelect from "@dv-admin/components/ui/langSelect/LangSelect.vue";
+	import { computed } from "vue";
 	import { DESCRIPTIONS_AUTH, TITLES_AUTH } from "@dv-admin/utils/constants/auth";
 	import hiHand from "@dv-admin/assets/images/auth/hi-hand.png";
 
 	const route = useRoute();
+
+	const routeName = computed(() => (typeof route.name === "string" ? route.name : ""));
+	const titleKey = computed(() => TITLES_AUTH[routeName.value] ?? "");
+	const descriptionKey = computed(() => DESCRIPTIONS_AUTH[routeName.value] ?? "");
 </script>
 
 <template>
@@ -16,13 +21,26 @@
 		<div class="content">
 			<div class="content__header">
 				<icon-logo class="content__header-logo" />
-				<div class="content__header-title">
+				<div class="content__header-title" :class="{ 'is-roomy': routeName === 'password-expired' || routeName === 'password-updated' }">
 					<div class="flex gap-8">
-						<h1>{{ route.name && route.name in TITLES_AUTH ? $t(TITLES_AUTH[route.name as string]) : "" }}</h1>
+						<h1
+							:class="{
+								'is-positive': routeName === 'password-expired',
+								'is-large': routeName === 'password-updated'
+							}"
+						>
+							{{ titleKey ? $t(titleKey) : "" }}
+						</h1>
 						<img v-if="route.name === 'sign-in'" :src="hiHand" alt=" " loading="lazy" class="h-40" />
 					</div>
-					<p v-if="route.name === 'sign-in' || route.name === 'sign-up'">
-						{{ route.name && route.name in DESCRIPTIONS_AUTH ? $t(DESCRIPTIONS_AUTH[route.name as string]) : "" }}
+					<p
+						v-if="descriptionKey"
+						:class="{
+							'is-compact': routeName === 'password-expired',
+							'is-regular': routeName === 'password-updated'
+						}"
+					>
+						{{ $t(descriptionKey) }}
 					</p>
 				</div>
 			</div>
@@ -68,7 +86,7 @@
 			flex-direction: column;
 			margin: auto;
 			max-width: 456px;
-			gap: 32px;
+			gap: 24px;
 			width: 100%;
 
 			&__header {
@@ -87,11 +105,24 @@
 				flex-direction: column;
 				gap: 8px;
 
+				&.is-roomy {
+					gap: 12px;
+				}
+
 				h1 {
 					color: $black;
 					font-size: 32px;
 					line-height: 40px;
 					font-weight: 700;
+
+					&.is-positive {
+						color: #1f9649;
+						font-size: 28px;
+					}
+
+					&.is-large {
+						font-size: 36px;
+					}
 				}
 
 				p {
@@ -99,6 +130,15 @@
 					font-size: 16px;
 					line-height: 20px;
 					font-weight: 500;
+
+					&.is-compact {
+						font-size: 14px;
+						font-weight: 400;
+					}
+
+					&.is-regular {
+						font-weight: 400;
+					}
 				}
 
 				img {

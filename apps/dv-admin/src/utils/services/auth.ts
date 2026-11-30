@@ -1,5 +1,7 @@
 import api from "@dv-admin/utils/libs/axios";
 import type {
+	IAuthResponse,
+	IChangeExpiredPasswordRequest,
 	IChangePasswordRequest,
 	INotificationsListResponse,
 	IOwnerDataResponse,
@@ -13,10 +15,19 @@ import type {
 	IUserTgLinkResponse
 } from "@dv-admin/utils/types/api/apiGo";
 
-export async function postAuthUser(body = {} as ISignInRequest): Promise<string> {
+export async function postAuthUser(body = {} as ISignInRequest): Promise<IAuthResponse> {
 	const resp = await api.post("/dv-admin/auth/login", body, { suppressNotify: true });
-	return resp.data.data.token;
+	return resp.data.data;
 }
+
+export const postApiPasswordExpiredSendCode = async () => {
+	await api.post("/dv-admin/auth/password-expired/send-code", undefined, { passwordChangeAuth: true });
+};
+
+export const postApiPasswordExpiredChange = async (body: IChangeExpiredPasswordRequest): Promise<IAuthResponse> => {
+	const resp = await api.post("/dv-admin/auth/password-expired/change", body, { passwordChangeAuth: true });
+	return resp.data.data;
+};
 
 export const postApiLogout = async () => {
 	await api.post("/dv-admin/auth/logout", undefined, { suppressNotify: true });

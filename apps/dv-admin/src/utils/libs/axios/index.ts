@@ -49,7 +49,9 @@ const api: AxiosInstance = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-	const token = useAuthStore().getToken();
+	const token = config.passwordChangeAuth
+		? useAuthStore().getPasswordChangeToken()
+		: useAuthStore().getToken();
 	if (token) {
 		config.headers.Authorization = `Bearer ${token}`;
 	} else {
@@ -66,7 +68,7 @@ api.interceptors.response.use(
 		if (!error?.config?.suppressNotify && !otpErrorShownInline) {
 			notify(getApiErrorMessage(error));
 		}
-		if (error.response?.status === HttpStatusCode.Unauthorized) {
+		if (error.response?.status === HttpStatusCode.Unauthorized && !error?.config?.passwordChangeAuth) {
 			useAuthStore().removeToken();
 		}
 		return Promise.reject(error);

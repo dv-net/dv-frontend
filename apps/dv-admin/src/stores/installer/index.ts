@@ -51,8 +51,8 @@ export const useInstallerStore = defineStore("installer", () => {
 		try {
 			isLoading.value = true;
 			isShowMainLoader.value = true;
-			const token = await postAuthUser(body);
-			setToken(token);
+			const result = await postAuthUser(body);
+			setToken(result.token);
 			await initInstaller();
 		} catch (error: any) {
 			isShowMainLoader.value = false;

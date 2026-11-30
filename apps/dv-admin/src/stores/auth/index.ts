@@ -65,12 +65,18 @@ export const useAuthStore = defineStore("auth", () => {
 	const isTwoFaResetExpiresAt = computed<boolean>(() => Boolean(user.value?.two_fa_reset_expires_at));
 
 	// Authorization
-	const login = async (body: ISignInRequest) => {
+	const login = async (body: ISignInRequest): Promise<boolean> => {
 		try {
 			isLoading.value = true;
-			const token = await postAuthUser(body);
-			setToken(token, body.remember_me);
+			const result = await postAuthUser(body);
+			if (result.password_expired) {
+				beginPasswordChange(result.token, body.email);
+				await router.push({ name: "password-expired" });
+				return false;
+			}
+			setToken(result.token, body.remember_me);
 			await initStore();
+			return true;
 		} catch (error: any) {
 			throw error;
 		} finally {
@@ -116,6 +122,26 @@ export const useAuthStore = defineStore("auth", () => {
 	};
 	const getToken = (): string | null => {
 		return getCookie(USER.TOKEN_KEY);
+	};
+	const beginPasswordChange = (token: string, email: string) => {
+		sessionStorage.setItem(USER.PASSWORD_CHANGE_TOKEN, token);
+		sessionStorage.setItem(USER.PASSWORD_CHANGE_EMAIL, email);
+		sessionStorage.removeItem(USER.PASSWORD_CHANGE_SENT_AT);
+	};
+	const getPasswordChangeToken = (): string | null => sessionStorage.getItem(USER.PASSWORD_CHANGE_TOKEN);
+	const getPasswordChangeEmail = (): string | null => sessionStorage.getItem(USER.PASSWORD_CHANGE_EMAIL);
+	const getPasswordChangeCodeSentAt = (): number => {
+		const raw = sessionStorage.getItem(USER.PASSWORD_CHANGE_SENT_AT);
+		const sentAt = raw ? Number(raw) : 0;
+		return Number.isFinite(sentAt) ? sentAt : 0;
+	};
+	const markPasswordChangeCodeSent = () => {
+		sessionStorage.setItem(USER.PASSWORD_CHANGE_SENT_AT, String(Date.now()));
+	};
+	const clearPasswordChange = () => {
+		sessionStorage.removeItem(USER.PASSWORD_CHANGE_TOKEN);
+		sessionStorage.removeItem(USER.PASSWORD_CHANGE_EMAIL);
+		sessionStorage.removeItem(USER.PASSWORD_CHANGE_SENT_AT);
 	};
 	const setToken = (token: string, isRememberMe?: boolean): void => {
 		removeCookie(USER.TOKEN_KEY);
@@ -272,6 +298,12 @@ export const useAuthStore = defineStore("auth", () => {
 		isTwoFaResetExpiresAt,
 		isLoadingDelete2Fa,
 		getToken,
+		beginPasswordChange,
+		getPasswordChangeToken,
+		getPasswordChangeEmail,
+		getPasswordChangeCodeSentAt,
+		markPasswordChangeCodeSent,
+		clearPasswordChange,
 		postForgotPassword,
 		postUser2FaChange,
 		deleteUser2FaReset,

@@ -23,6 +23,17 @@ export interface ISignInRequest {
 	remember_me?: boolean;
 }
 
+export interface IAuthResponse {
+	token: string;
+	password_expired: boolean;
+}
+
+export interface IChangeExpiredPasswordRequest {
+	code: number;
+	password: string;
+	password_confirmation: string;
+}
+
 export interface ISignUpRequest {
 	email: string;
 	password: string;

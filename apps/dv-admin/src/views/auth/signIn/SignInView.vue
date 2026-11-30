@@ -43,7 +43,8 @@
 			if (isLoading.value || loginButtonRef.value?.isAnimating) return;
 			formError.value = "";
 
-			await login(form.value);
+			const signedIn = await login(form.value);
+			if (!signedIn) return;
 			await loginButtonRef.value?.playSuccess();
 			await router.push({ name: quickStartGuideSetting.value?.value === "completed" ? "dashboard" : "quick-start" });
 		} catch (error: any) {
@@ -58,7 +59,8 @@
 		if (location.host === "demo.dv.net") {
 			isShowMainLoader.value = true;
 			try {
-				await login({ email: "demo@dv.net", password: "demo@dv.net" });
+				const signedIn = await login({ email: "demo@dv.net", password: "demo@dv.net" });
+				if (!signedIn) return;
 				await router.push({ name: "dashboard" });
 			} catch (error: any) {
 				console.error(error);

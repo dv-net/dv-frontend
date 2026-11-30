@@ -1,5 +1,6 @@
 import { APP_LAYOUT } from "@dv-admin/layouts";
 import { guest } from "@dv-admin/router/middlewares/guest";
+import { passwordChange } from "@dv-admin/router/middlewares/passwordChange";
 
 export default [
 	{
@@ -29,6 +30,17 @@ export default [
 				path: "set-new-password",
 				name: "set-new-password",
 				component: () => import("@dv-admin/views/auth/setNewPassword/SetNewPasswordView.vue")
+			},
+			{
+				path: "password-expired",
+				name: "password-expired",
+				component: () => import("@dv-admin/views/auth/passwordExpired/PasswordExpiredView.vue"),
+				beforeEnter: passwordChange
+			},
+			{
+				path: "password-updated",
+				name: "password-updated",
+				component: () => import("@dv-admin/views/auth/passwordUpdated/PasswordUpdatedView.vue")
 			}
 		]
 	}
