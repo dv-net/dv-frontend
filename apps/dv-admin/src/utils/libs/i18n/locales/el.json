@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Αποστολή email όταν μια κατάθεση μπλοκάρεται",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Ο πληρωτής λαμβάνει αυτό το email αντί για απόδειξη πληρωμής όταν το AML μπλοκάρει την κατάθεση",
   "Payment": "Πληρωμή",
-  "Select status": "Επιλέξτε κατάσταση"
+  "Select status": "Επιλέξτε κατάσταση",
+  "Code from the email": "Κωδικός από το email",
+  "Code sent to email": "Ο κωδικός στάλθηκε στο email",
+  "Expired password description": "Ο παλιός κωδικός πρόσβασής σας είναι σωστός, αλλά έχει λήξει και απαιτείται νέος. Λάβετε έναν κωδικό μέσω email και συνεχίστε τη σύνδεση",
+  "failed to change password": "αποτυχία αλλαγής κωδικού πρόσβασης",
+  "failed to send code": "αποτυχία αποστολής κωδικού",
+  "invalid or expired code": "μη έγκυρος ή ληγμένος κωδικός",
+  "new password must differ from the current one": "ο νέος κωδικός πρόσβασης πρέπει να διαφέρει από τον τρέχοντα",
+  "Now you can sign in with your new password": "Τώρα μπορείτε να συνδεθείτε με τον νέο σας κωδικό πρόσβασης",
+  "Password has expired and must be changed": "Ο κωδικός πρόσβασης έχει λήξει και πρέπει να αλλάξει",
+  "password change code was sent recently": "ο κωδικός αλλαγής κωδικού πρόσβασης στάλθηκε πρόσφατα",
+  "password confirmation mismatch": "ασυμφωνία επιβεβαίωσης κωδικού πρόσβασης",
+  "Password successfully updated": "Ο κωδικός πρόσβασης ενημερώθηκε με επιτυχία",
+  "Send the link again": "Στείλτε ξανά τον σύνδεσμο",
+  "too many OTP attempts, request a new code later": "πάρα πολλές προσπάθειες OTP, ζητήστε νέο κωδικό αργότερα"
 }

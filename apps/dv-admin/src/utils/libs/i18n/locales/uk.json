@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Надсилання електронного листа, коли депозит заблоковано",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Платник отримує цей електронний лист замість квитанції про платіж, коли AML блокує депозит",
   "Payment": "Платіж",
-  "Select status": "Виберіть статус"
+  "Select status": "Виберіть статус",
+  "Code from the email": "Код з електронного листа",
+  "Code sent to email": "Код надіслано на електронну пошту",
+  "Expired password description": "Ваш старий пароль правильний, але термін його дії минув, і потрібен новий. Отримайте код електронною поштою та продовжте вхід",
+  "failed to change password": "не вдалося змінити пароль",
+  "failed to send code": "не вдалося надіслати код",
+  "invalid or expired code": "недійсний або прострочений код",
+  "new password must differ from the current one": "новий пароль має відрізнятися від поточного",
+  "Now you can sign in with your new password": "Тепер ви можете увійти з новим паролем",
+  "Password has expired and must be changed": "Термін дії пароля минув, його потрібно змінити",
+  "password change code was sent recently": "код для зміни пароля було надіслано нещодавно",
+  "password confirmation mismatch": "підтвердження пароля не збігається",
+  "Password successfully updated": "Пароль успішно оновлено",
+  "Send the link again": "Надіслати посилання ще раз",
+  "too many OTP attempts, request a new code later": "забагато спроб введення OTP, запросіть новий код пізніше"
 }

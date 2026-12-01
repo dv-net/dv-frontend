@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Изпращане на имейл, когато депозит е блокиран",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Платецът получава този имейл вместо разписка за плащане, когато AML блокира депозита",
   "Payment": "Плащане",
-  "Select status": "Изберете статус"
+  "Select status": "Изберете статус",
+  "Code from the email": "Код от имейла",
+  "Code sent to email": "Кодът е изпратен на имейл",
+  "Expired password description": "Вашата стара парола е правилна, но е изтекла и е необходима нова. Получете код по имейл и продължете с влизането",
+  "failed to change password": "неуспешна промяна на паролата",
+  "failed to send code": "неуспешно изпращане на кода",
+  "invalid or expired code": "невалиден или изтекъл код",
+  "new password must differ from the current one": "новата парола трябва да се различава от текущата",
+  "Now you can sign in with your new password": "Вече можете да влезете с новата си парола",
+  "Password has expired and must be changed": "Паролата е изтекла и трябва да бъде променена",
+  "password change code was sent recently": "Кодът за промяна на паролата беше изпратен наскоро",
+  "password confirmation mismatch": "Потвърждението на паролата не съвпада",
+  "Password successfully updated": "Паролата е успешно актуализирана",
+  "Send the link again": "Изпратете връзката отново",
+  "too many OTP attempts, request a new code later": "твърде много опити за OTP, заявете нов код по-късно"
 }

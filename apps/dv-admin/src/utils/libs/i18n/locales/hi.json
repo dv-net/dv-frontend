@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "डिपॉज़िट ब्लॉक होने पर ईमेल भेजना",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "जब AML जमा को ब्लॉक करता है, तो भुगतानकर्ता को भुगतान रसीद के बजाय यह ईमेल प्राप्त होता है",
   "Payment": "भुगतान",
-  "Select status": "स्थिति चुनें"
+  "Select status": "स्थिति चुनें",
+  "Code from the email": "ईमेल से कोड",
+  "Code sent to email": "कोड ईमेल पर भेजा गया",
+  "Expired password description": "आपका पुराना पासवर्ड सही है, लेकिन इसकी अवधि समाप्त हो गई है और नया पासवर्ड आवश्यक है। ईमेल द्वारा कोड प्राप्त करें और साइन इन करना जारी रखें",
+  "failed to change password": "पासवर्ड बदलने में विफल",
+  "failed to send code": "कोड भेजने में विफल",
+  "invalid or expired code": "अमान्य या समाप्त हो चुका कोड",
+  "new password must differ from the current one": "नया पासवर्ड मौजूदा पासवर्ड से अलग होना चाहिए",
+  "Now you can sign in with your new password": "अब आप अपने नए पासवर्ड से साइन इन कर सकते हैं",
+  "Password has expired and must be changed": "पासवर्ड की अवधि समाप्त हो गई है और इसे बदलना होगा",
+  "password change code was sent recently": "पासवर्ड बदलने का कोड हाल ही में भेजा गया था",
+  "password confirmation mismatch": "पासवर्ड की पुष्टि मेल नहीं खाती",
+  "Password successfully updated": "पासवर्ड सफलतापूर्वक अपडेट किया गया",
+  "Send the link again": "लिंक फिर से भेजें",
+  "too many OTP attempts, request a new code later": "OTP के बहुत अधिक प्रयास हो गए हैं, बाद में नया कोड अनुरोध करें"
 }

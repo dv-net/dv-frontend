@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Gửi email khi một khoản nạp bị chặn",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Người thanh toán nhận được email này thay vì biên lai thanh toán khi AML chặn khoản nạp tiền",
   "Payment": "Thanh toán",
-  "Select status": "Chọn trạng thái"
+  "Select status": "Chọn trạng thái",
+  "Code from the email": "Mã từ email",
+  "Code sent to email": "Mã đã được gửi đến email",
+  "Expired password description": "Mật khẩu cũ của bạn đúng, nhưng đã hết hạn và cần mật khẩu mới. Nhận mã qua email và tiếp tục đăng nhập",
+  "failed to change password": "không thể thay đổi mật khẩu",
+  "failed to send code": "không gửi được mã",
+  "invalid or expired code": "mã không hợp lệ hoặc đã hết hạn",
+  "new password must differ from the current one": "mật khẩu mới phải khác mật khẩu hiện tại",
+  "Now you can sign in with your new password": "Bây giờ bạn có thể đăng nhập bằng mật khẩu mới của mình",
+  "Password has expired and must be changed": "Mật khẩu đã hết hạn và phải được thay đổi",
+  "password change code was sent recently": "mã đổi mật khẩu đã được gửi gần đây",
+  "password confirmation mismatch": "xác nhận mật khẩu không khớp",
+  "Password successfully updated": "Mật khẩu đã được cập nhật thành công",
+  "Send the link again": "Gửi lại liên kết",
+  "too many OTP attempts, request a new code later": "quá nhiều lần thử OTP, hãy yêu cầu mã mới sau"
 }

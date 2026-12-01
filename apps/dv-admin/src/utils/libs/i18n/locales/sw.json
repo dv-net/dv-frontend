@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Kutuma barua pepe wakati amana inapozuiwa",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Mlipaji hupokea barua pepe hii badala ya risiti ya malipo wakati AML inapozuia amana",
   "Payment": "Malipo",
-  "Select status": "Chagua hali"
+  "Select status": "Chagua hali",
+  "Code from the email": "Msimbo kutoka kwenye barua pepe",
+  "Code sent to email": "Msimbo umetumwa kwa barua pepe",
+  "Expired password description": "Nenosiri lako la zamani ni sahihi, lakini muda wake umeisha na linahitajika jipya. Pata msimbo kwa barua pepe na uendelee kuingia",
+  "failed to change password": "imeshindwa kubadilisha nenosiri",
+  "failed to send code": "imeshindwa kutuma msimbo",
+  "invalid or expired code": "msimbo si sahihi au umeisha muda wake",
+  "new password must differ from the current one": "nenosiri jipya lazima liwe tofauti na la sasa",
+  "Now you can sign in with your new password": "Sasa unaweza kuingia kwa kutumia nenosiri lako jipya",
+  "Password has expired and must be changed": "Nenosiri limeisha muda wake na lazima libadilishwe",
+  "password change code was sent recently": "Nambari ya kubadilisha nenosiri ilitumwa hivi karibuni",
+  "password confirmation mismatch": "uthibitisho wa nenosiri haulingani",
+  "Password successfully updated": "Nenosiri limesasishwa kwa mafanikio",
+  "Send the link again": "Tuma kiungo tena",
+  "too many OTP attempts, request a new code later": "majaribio mengi sana ya OTP, omba msimbo mpya baadaye"
 }

@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "El. laiško siuntimas, kai depozitas užblokuojamas",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Mokėtojas gauna šį el. laišką vietoj mokėjimo kvito, kai AML užblokuoja depozitą",
   "Payment": "Mokėjimas",
-  "Select status": "Pasirinkite būseną"
+  "Select status": "Pasirinkite būseną",
+  "Code from the email": "Kodas iš el. laiško",
+  "Code sent to email": "Kodas išsiųstas el. paštu",
+  "Expired password description": "Jūsų senasis slaptažodis yra teisingas, bet jo galiojimas baigėsi ir reikia naujo. Gaukite kodą el. paštu ir tęskite prisijungimą",
+  "failed to change password": "nepavyko pakeisti slaptažodžio",
+  "failed to send code": "nepavyko išsiųsti kodo",
+  "invalid or expired code": "neteisingas arba nebegaliojantis kodas",
+  "new password must differ from the current one": "naujas slaptažodis turi skirtis nuo dabartinio",
+  "Now you can sign in with your new password": "Dabar galite prisijungti naudodami naują slaptažodį",
+  "Password has expired and must be changed": "Slaptažodžio galiojimas baigėsi ir jį reikia pakeisti",
+  "password change code was sent recently": "slaptažodžio keitimo kodas buvo neseniai išsiųstas",
+  "password confirmation mismatch": "Slaptažodžio patvirtinimas nesutampa",
+  "Password successfully updated": "Slaptažodis sėkmingai atnaujintas",
+  "Send the link again": "Siųsti nuorodą dar kartą",
+  "too many OTP attempts, request a new code later": "per daug OTP bandymų, vėliau paprašykite naujo kodo"
 }

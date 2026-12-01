@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "E-mail küldése, amikor egy befizetést blokkolnak",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "A fizető ezt az e-mailt kapja fizetési nyugta helyett, amikor az AML blokkolja a befizetést",
   "Payment": "Fizetés",
-  "Select status": "Státusz kiválasztása"
+  "Select status": "Státusz kiválasztása",
+  "Code from the email": "Az e-mailben található kód",
+  "Code sent to email": "Kód elküldve e-mailben",
+  "Expired password description": "A régi jelszava helyes, de lejárt, és új jelszóra van szükség. Kérjen kódot e-mailben, és folytassa a bejelentkezést",
+  "failed to change password": "Nem sikerült megváltoztatni a jelszót",
+  "failed to send code": "nem sikerült elküldeni a kódot",
+  "invalid or expired code": "érvénytelen vagy lejárt kód",
+  "new password must differ from the current one": "az új jelszónak különböznie kell a jelenlegitől",
+  "Now you can sign in with your new password": "Most már bejelentkezhet az új jelszavával",
+  "Password has expired and must be changed": "A jelszó lejárt, és módosítani kell",
+  "password change code was sent recently": "a jelszómódosítási kódot nemrég elküldtük",
+  "password confirmation mismatch": "a jelszó megerősítése nem egyezik",
+  "Password successfully updated": "A jelszó sikeresen frissítve",
+  "Send the link again": "Link újraküldése",
+  "too many OTP attempts, request a new code later": "túl sok OTP-próbálkozás, kérjen később új kódot"
 }

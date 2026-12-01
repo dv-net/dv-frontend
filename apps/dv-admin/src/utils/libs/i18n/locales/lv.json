@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "E-pasta nosūtīšana, kad depozīts ir bloķēts",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Maksātājs saņem šo e-pastu maksājuma kvīts vietā, kad AML bloķē iemaksu",
   "Payment": "Maksājums",
-  "Select status": "Atlasiet statusu"
+  "Select status": "Atlasiet statusu",
+  "Code from the email": "Kods no e-pasta",
+  "Code sent to email": "Kods nosūtīts uz e-pastu",
+  "Expired password description": "Jūsu vecā parole ir pareiza, taču tās derīguma termiņš ir beidzies un ir nepieciešama jauna. Saņemiet kodu pa e-pastu un turpiniet pierakstīšanos",
+  "failed to change password": "neizdevās nomainīt paroli",
+  "failed to send code": "neizdevās nosūtīt kodu",
+  "invalid or expired code": "nederīgs vai beidzies kods",
+  "new password must differ from the current one": "jaunajai parolei jāatšķiras no pašreizējās",
+  "Now you can sign in with your new password": "Tagad varat pierakstīties ar savu jauno paroli",
+  "Password has expired and must be changed": "Paroles derīguma termiņš ir beidzies, un tā ir jāmaina",
+  "password change code was sent recently": "paroles maiņas kods nesen tika nosūtīts",
+  "password confirmation mismatch": "paroles apstiprinājums nesakrīt",
+  "Password successfully updated": "Parole veiksmīgi atjaunināta",
+  "Send the link again": "Nosūtīt saiti vēlreiz",
+  "too many OTP attempts, request a new code later": "pārāk daudz OTP mēģinājumu, pieprasiet jaunu kodu vēlāk"
 }

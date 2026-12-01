@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Sender en e-post når et innskudd blokkeres",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Betaleren mottar denne e-posten i stedet for en betalingskvittering når AML blokkerer innskuddet",
   "Payment": "Betaling",
-  "Select status": "Velg status"
+  "Select status": "Velg status",
+  "Code from the email": "Kode fra e-posten",
+  "Code sent to email": "Kode sendt til e-post",
+  "Expired password description": "Det gamle passordet ditt er riktig, men det har utløpt, og du må opprette et nytt. Få en kode på e-post og fortsett innloggingen",
+  "failed to change password": "kunne ikke endre passord",
+  "failed to send code": "kunne ikke sende koden",
+  "invalid or expired code": "ugyldig eller utløpt kode",
+  "new password must differ from the current one": "nytt passord må være forskjellig fra det nåværende",
+  "Now you can sign in with your new password": "Nå kan du logge inn med det nye passordet ditt",
+  "Password has expired and must be changed": "Passordet er utløpt og må endres",
+  "password change code was sent recently": "kode for passordendring ble sendt nylig",
+  "password confirmation mismatch": "passordbekreftelsen samsvarer ikke",
+  "Password successfully updated": "Passordet er oppdatert",
+  "Send the link again": "Send lenken på nytt",
+  "too many OTP attempts, request a new code later": "for mange OTP-forsøk, be om en ny kode senere"
 }

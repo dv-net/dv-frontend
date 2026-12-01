@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Enviando um e-mail quando um depósito é bloqueado",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "O pagador recebe este e-mail em vez de um recibo de pagamento quando o AML bloqueia o depósito",
   "Payment": "Pagamento",
-  "Select status": "Selecionar status"
+  "Select status": "Selecionar status",
+  "Code from the email": "Código do e-mail",
+  "Code sent to email": "Código enviado para o e-mail",
+  "Expired password description": "Sua senha antiga está correta, mas expirou e é necessária uma nova. Receba um código por e-mail e continue fazendo login",
+  "failed to change password": "falha ao alterar a senha",
+  "failed to send code": "falha ao enviar o código",
+  "invalid or expired code": "código inválido ou expirado",
+  "new password must differ from the current one": "a nova senha deve ser diferente da atual",
+  "Now you can sign in with your new password": "Agora você pode entrar com sua nova senha",
+  "Password has expired and must be changed": "A senha expirou e deve ser alterada",
+  "password change code was sent recently": "o código de alteração de senha foi enviado recentemente",
+  "password confirmation mismatch": "a confirmação da senha não coincide",
+  "Password successfully updated": "Senha atualizada com sucesso",
+  "Send the link again": "Enviar o link novamente",
+  "too many OTP attempts, request a new code later": "muitas tentativas de OTP, solicite um novo código mais tarde"
 }

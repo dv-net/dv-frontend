@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Odoslanie e-mailu, keď je vklad zablokovaný",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Platiteľ dostane tento e-mail namiesto potvrdenia o platbe, keď AML zablokuje vklad",
   "Payment": "Platba",
-  "Select status": "Vyberte stav"
+  "Select status": "Vyberte stav",
+  "Code from the email": "Kód z e-mailu",
+  "Code sent to email": "Kód odoslaný na e-mail",
+  "Expired password description": "Vaše staré heslo je správne, ale vypršala jeho platnosť a je potrebné nové. Získajte kód e-mailom a pokračujte v prihlasovaní",
+  "failed to change password": "nepodarilo sa zmeniť heslo",
+  "failed to send code": "nepodarilo sa odoslať kód",
+  "invalid or expired code": "neplatný alebo vypršaný kód",
+  "new password must differ from the current one": "nové heslo sa musí líšiť od aktuálneho",
+  "Now you can sign in with your new password": "Teraz sa môžete prihlásiť pomocou svojho nového hesla",
+  "Password has expired and must be changed": "Platnosť hesla vypršala a musí sa zmeniť",
+  "password change code was sent recently": "kód na zmenu hesla bol nedávno odoslaný",
+  "password confirmation mismatch": "potvrdenie hesla sa nezhoduje",
+  "Password successfully updated": "Heslo bolo úspešne aktualizované",
+  "Send the link again": "Odoslať odkaz znova",
+  "too many OTP attempts, request a new code later": "príliš veľa pokusov o OTP, požiadajte o nový kód neskôr"
 }

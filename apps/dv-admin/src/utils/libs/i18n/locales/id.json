@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Mengirim email saat deposit diblokir",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Pembayar menerima email ini alih-alih tanda terima pembayaran ketika AML memblokir deposit",
   "Payment": "Pembayaran",
-  "Select status": "Pilih status"
+  "Select status": "Pilih status",
+  "Code from the email": "Kode dari email",
+  "Code sent to email": "Kode dikirim ke email",
+  "Expired password description": "Kata sandi lama Anda benar, tetapi telah kedaluwarsa dan diperlukan kata sandi baru. Dapatkan kode melalui email dan lanjutkan masuk",
+  "failed to change password": "gagal mengubah kata sandi",
+  "failed to send code": "gagal mengirim kode",
+  "invalid or expired code": "kode tidak valid atau kedaluwarsa",
+  "new password must differ from the current one": "kata sandi baru harus berbeda dari kata sandi saat ini",
+  "Now you can sign in with your new password": "Sekarang Anda dapat masuk dengan kata sandi baru Anda",
+  "Password has expired and must be changed": "Kata sandi telah kedaluwarsa dan harus diubah",
+  "password change code was sent recently": "kode perubahan kata sandi baru saja dikirim",
+  "password confirmation mismatch": "konfirmasi kata sandi tidak cocok",
+  "Password successfully updated": "Kata sandi berhasil diperbarui",
+  "Send the link again": "Kirim tautan lagi",
+  "too many OTP attempts, request a new code later": "terlalu banyak percobaan OTP, minta kode baru nanti"
 }

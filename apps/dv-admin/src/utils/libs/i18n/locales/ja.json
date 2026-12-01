@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "入金がブロックされたときにメールを送信",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "AMLにより入金がブロックされた場合、支払者は支払い領収書の代わりにこのメールを受け取ります",
   "Payment": "支払い",
-  "Select status": "ステータスを選択"
+  "Select status": "ステータスを選択",
+  "Code from the email": "メールに記載されたコード",
+  "Code sent to email": "コードをメールに送信しました",
+  "Expired password description": "古いパスワードは正しいですが、有効期限が切れているため新しいパスワードが必要です。メールでコードを取得してサインインを続行してください",
+  "failed to change password": "パスワードの変更に失敗しました",
+  "failed to send code": "コードの送信に失敗しました",
+  "invalid or expired code": "無効または期限切れのコード",
+  "new password must differ from the current one": "新しいパスワードは現在のパスワードと異なる必要があります",
+  "Now you can sign in with your new password": "これで新しいパスワードでサインインできます",
+  "Password has expired and must be changed": "パスワードの有効期限が切れたため、変更する必要があります",
+  "password change code was sent recently": "パスワード変更コードは最近送信されました",
+  "password confirmation mismatch": "パスワードの確認が一致しません",
+  "Password successfully updated": "パスワードが正常に更新されました",
+  "Send the link again": "リンクを再送信",
+  "too many OTP attempts, request a new code later": "OTP の試行回数が多すぎます。後で新しいコードをリクエストしてください"
 }

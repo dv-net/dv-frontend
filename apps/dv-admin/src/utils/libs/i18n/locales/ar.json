@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "إرسال بريد إلكتروني عند حظر إيداع",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "يتلقى الدافع هذا البريد الإلكتروني بدلاً من إيصال الدفع عندما يحظر AML الإيداع",
   "Payment": "الدفع",
-  "Select status": "اختر الحالة"
+  "Select status": "اختر الحالة",
+  "Code from the email": "الرمز من البريد الإلكتروني",
+  "Code sent to email": "تم إرسال الرمز إلى البريد الإلكتروني",
+  "Expired password description": "كلمة مرورك القديمة صحيحة، لكنها انتهت صلاحيتها ويلزم تعيين كلمة مرور جديدة. احصل على رمز عبر البريد الإلكتروني وتابع تسجيل الدخول",
+  "failed to change password": "فشل تغيير كلمة المرور",
+  "failed to send code": "فشل إرسال الرمز",
+  "invalid or expired code": "رمز غير صالح أو منتهي الصلاحية",
+  "new password must differ from the current one": "يجب أن تختلف كلمة المرور الجديدة عن كلمة المرور الحالية",
+  "Now you can sign in with your new password": "يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة الخاصة بك",
+  "Password has expired and must be changed": "انتهت صلاحية كلمة المرور ويجب تغييرها",
+  "password change code was sent recently": "تم إرسال رمز تغيير كلمة المرور مؤخرًا",
+  "password confirmation mismatch": "تأكيد كلمة المرور غير متطابق",
+  "Password successfully updated": "تم تحديث كلمة المرور بنجاح",
+  "Send the link again": "أرسل الرابط مرة أخرى",
+  "too many OTP attempts, request a new code later": "عدد كبير جدًا من محاولات إدخال OTP، اطلب رمزًا جديدًا لاحقًا"
 }

@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "ডিপোজিট ব্লক করা হলে ইমেইল পাঠানো",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "AML ডিপোজিটটি ব্লক করলে পেমেন্টকারী পেমেন্ট রসিদের পরিবর্তে এই ইমেলটি পান",
   "Payment": "পেমেন্ট",
-  "Select status": "স্ট্যাটাস নির্বাচন করুন"
+  "Select status": "স্ট্যাটাস নির্বাচন করুন",
+  "Code from the email": "ইমেইল থেকে কোড",
+  "Code sent to email": "ইমেইলে কোড পাঠানো হয়েছে",
+  "Expired password description": "আপনার পুরোনো পাসওয়ার্ড সঠিক, কিন্তু এটির মেয়াদ শেষ হয়ে গেছে এবং একটি নতুন পাসওয়ার্ড প্রয়োজন। ইমেইলে একটি কোড পান এবং সাইন ইন করা চালিয়ে যান",
+  "failed to change password": "পাসওয়ার্ড পরিবর্তন করতে ব্যর্থ হয়েছে",
+  "failed to send code": "কোড পাঠাতে ব্যর্থ হয়েছে",
+  "invalid or expired code": "অবৈধ বা মেয়াদোত্তীর্ণ কোড",
+  "new password must differ from the current one": "নতুন পাসওয়ার্ডটি বর্তমান পাসওয়ার্ড থেকে ভিন্ন হতে হবে",
+  "Now you can sign in with your new password": "এখন আপনি আপনার নতুন পাসওয়ার্ড দিয়ে সাইন ইন করতে পারেন",
+  "Password has expired and must be changed": "পাসওয়ার্ডের মেয়াদ শেষ হয়েছে এবং এটি পরিবর্তন করতে হবে",
+  "password change code was sent recently": "পাসওয়ার্ড পরিবর্তনের কোড সম্প্রতি পাঠানো হয়েছে",
+  "password confirmation mismatch": "পাসওয়ার্ড নিশ্চিতকরণ মিলছে না",
+  "Password successfully updated": "পাসওয়ার্ড সফলভাবে আপডেট হয়েছে",
+  "Send the link again": "লিঙ্কটি আবার পাঠান",
+  "too many OTP attempts, request a new code later": "অনেক বেশি OTP চেষ্টা করা হয়েছে, পরে একটি নতুন কোডের অনুরোধ করুন"
 }

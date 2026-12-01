@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "입금이 차단되었을 때 이메일 보내기",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "AML이 입금을 차단하면 결제자는 결제 영수증 대신 이 이메일을 받습니다.",
   "Payment": "결제",
-  "Select status": "상태 선택"
+  "Select status": "상태 선택",
+  "Code from the email": "이메일의 코드",
+  "Code sent to email": "코드가 이메일로 전송되었습니다",
+  "Expired password description": "기존 비밀번호는 올바르지만 만료되어 새 비밀번호가 필요합니다. 이메일로 코드를 받아 로그인 계속하기",
+  "failed to change password": "비밀번호 변경에 실패했습니다",
+  "failed to send code": "코드 전송에 실패했습니다",
+  "invalid or expired code": "유효하지 않거나 만료된 코드입니다",
+  "new password must differ from the current one": "새 비밀번호는 현재 비밀번호와 달라야 합니다",
+  "Now you can sign in with your new password": "이제 새 비밀번호로 로그인할 수 있습니다",
+  "Password has expired and must be changed": "비밀번호가 만료되었으며 변경해야 합니다",
+  "password change code was sent recently": "비밀번호 변경 코드가 최근에 전송되었습니다",
+  "password confirmation mismatch": "비밀번호 확인이 일치하지 않습니다",
+  "Password successfully updated": "비밀번호가 성공적으로 업데이트되었습니다",
+  "Send the link again": "링크 다시 보내기",
+  "too many OTP attempts, request a new code later": "OTP 시도 횟수가 너무 많습니다. 나중에 새 코드를 요청하세요"
 }

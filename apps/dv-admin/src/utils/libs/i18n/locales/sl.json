@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Pošiljanje e-pošte, ko je polog blokiran",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Plačnik prejme to e-poštno sporočilo namesto potrdila o plačilu, ko AML blokira polog",
   "Payment": "Plačilo",
-  "Select status": "Izberite status"
+  "Select status": "Izberite status",
+  "Code from the email": "Koda iz e-pošte",
+  "Code sent to email": "Koda je bila poslana na e-poštni naslov",
+  "Expired password description": "Vaše staro geslo je pravilno, vendar je poteklo in potrebno je novo. Pridobite kodo po e-pošti in nadaljujte s prijavo",
+  "failed to change password": "gesla ni bilo mogoče spremeniti",
+  "failed to send code": "pošiljanje kode ni uspelo",
+  "invalid or expired code": "neveljavna ali potekla koda",
+  "new password must differ from the current one": "novo geslo se mora razlikovati od trenutnega",
+  "Now you can sign in with your new password": "Zdaj se lahko prijavite z novim geslom",
+  "Password has expired and must be changed": "Geslo je poteklo in ga je treba spremeniti",
+  "password change code was sent recently": "koda za spremembo gesla je bila nedavno poslana",
+  "password confirmation mismatch": "Potrditev gesla se ne ujema",
+  "Password successfully updated": "Geslo je bilo uspešno posodobljeno",
+  "Send the link again": "Pošlji povezavo znova",
+  "too many OTP attempts, request a new code later": "preveč poskusov OTP, novo kodo zahtevajte pozneje"
 }

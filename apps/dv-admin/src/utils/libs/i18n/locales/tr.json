@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Bir yatırma işlemi engellendiğinde e-posta gönderme",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "AML yatırma işlemini engellediğinde, ödeme yapan kişi ödeme makbuzu yerine bu e-postayı alır",
   "Payment": "Ödeme",
-  "Select status": "Durum seç"
+  "Select status": "Durum seç",
+  "Code from the email": "E-postadaki kod",
+  "Code sent to email": "Kod e-postaya gönderildi",
+  "Expired password description": "Eski şifreniz doğru, ancak süresi dolmuş ve yeni bir şifre gerekli. E-posta ile bir kod alın ve oturum açmaya devam edin",
+  "failed to change password": "şifre değiştirilemedi",
+  "failed to send code": "Kod gönderilemedi",
+  "invalid or expired code": "geçersiz veya süresi dolmuş kod",
+  "new password must differ from the current one": "yeni şifre mevcut şifreden farklı olmalıdır",
+  "Now you can sign in with your new password": "Artık yeni şifrenizle oturum açabilirsiniz",
+  "Password has expired and must be changed": "Şifrenizin süresi doldu ve değiştirilmesi gerekiyor",
+  "password change code was sent recently": "şifre değiştirme kodu kısa süre önce gönderildi",
+  "password confirmation mismatch": "Parola onayı eşleşmiyor",
+  "Password successfully updated": "Şifre başarıyla güncellendi",
+  "Send the link again": "Bağlantıyı tekrar gönder",
+  "too many OTP attempts, request a new code later": "çok fazla OTP denemesi, daha sonra yeni bir kod isteyin"
 }

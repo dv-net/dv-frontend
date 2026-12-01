@@ -1035,5 +1035,19 @@
   "Sending an email when a deposit is blocked": "Sähköpostin lähettäminen, kun talletus estetään",
   "The payer receives this email instead of a payment receipt when AML blocks the deposit": "Maksaja saa tämän sähköpostin maksukuitin sijaan, kun AML estää talletuksen",
   "Payment": "Maksu",
-  "Select status": "Valitse tila"
+  "Select status": "Valitse tila",
+  "Code from the email": "Koodi sähköpostista",
+  "Code sent to email": "Koodi lähetetty sähköpostiin",
+  "Expired password description": "Vanha salasanasi on oikein, mutta se on vanhentunut, ja uusi salasana vaaditaan. Hanki koodi sähköpostitse ja jatka kirjautumista",
+  "failed to change password": "salasanan vaihtaminen epäonnistui",
+  "failed to send code": "koodin lähettäminen epäonnistui",
+  "invalid or expired code": "virheellinen tai vanhentunut koodi",
+  "new password must differ from the current one": "uuden salasanan on oltava eri kuin nykyinen",
+  "Now you can sign in with your new password": "Nyt voit kirjautua sisään uudella salasanallasi",
+  "Password has expired and must be changed": "Salasana on vanhentunut ja se on vaihdettava",
+  "password change code was sent recently": "salasanan vaihtokoodi lähetettiin äskettäin",
+  "password confirmation mismatch": "salasanan vahvistus ei täsmää",
+  "Password successfully updated": "Salasana päivitetty onnistuneesti",
+  "Send the link again": "Lähetä linkki uudelleen",
+  "too many OTP attempts, request a new code later": "liian monta OTP-yritystä, pyydä uusi koodi myöhemmin"
 }
