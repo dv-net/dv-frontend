@@ -3,14 +3,16 @@
 	import IconMailCode from "@dv-admin/components/icons/IconMailCode.vue";
 	import { computed, onMounted, onUnmounted, ref } from "vue";
 	import { storeToRefs } from "pinia";
-	import { useRouter } from "vue-router";
+	import { useRoute, useRouter } from "vue-router";
+	import { redirectQueryFrom, signInLocation, withRedirectQuery } from "@dv-admin/router/authRedirect";
 	import { useI18n } from "vue-i18n";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { postApiPasswordExpiredChange, postApiPasswordExpiredSendCode } from "@dv-admin/utils/services/auth";
 
-	const CODE_COOLDOWN_SEC = 60;
+	const CODE_COOLDOWN_SEC = 10 * 60;
 
+	const route = useRoute();
 	const router = useRouter();
 	const { t } = useI18n();
 	const authStore = useAuthStore();
@@ -78,7 +80,7 @@
 
 	const leaveToSignIn = async () => {
 		clearPasswordChange();
-		await router.push({ name: "sign-in" });
+		await router.push(signInLocation(redirectQueryFrom(route.query)));
 	};
 
 	const sendCode = async () => {
@@ -113,7 +115,7 @@
 			});
 			clearPasswordChange();
 			setToken(result.token);
-			await router.push({ name: "password-updated" });
+			await router.push(withRedirectQuery("password-updated", redirectQueryFrom(route.query)));
 		} catch (error: any) {
 			if (error?.response?.status === 401) await leaveToSignIn();
 		} finally {
@@ -124,7 +126,7 @@
 	onMounted(async () => {
 		const savedEmail = getPasswordChangeEmail();
 		if (!savedEmail) {
-			await router.replace({ name: "sign-in" });
+			await router.replace(signInLocation(redirectQueryFrom(route.query)));
 			return;
 		}
 		email.value = savedEmail;
@@ -192,23 +194,9 @@
 		</div>
 
 		<div class="expired__actions">
-			<div class="expired__row">
-				<ui-button mode="neutral" native-type="submit" size="xxl" left-icon-name="done" left-icon-size="lg" :loading="isLoading">
-					{{ $t("Change password") }}
-				</ui-button>
-				<ui-button
-					type="outline"
-					mode="neutral"
-					size="xxl"
-					native-type="button"
-					left-icon-name="logout"
-					left-icon-size="lg"
-					:disabled="isLoading"
-					@click="leaveToSignIn"
-				>
-					{{ $t("Log in to account") }}
-				</ui-button>
-			</div>
+			<ui-button mode="neutral" native-type="submit" size="xxl" left-icon-name="done" left-icon-size="lg" :loading="isLoading">
+				{{ $t("Change password") }}
+			</ui-button>
 			<ui-button
 				type="tertiary"
 				size="xxl"
@@ -277,18 +265,6 @@
 		&__actions {
 			gap: 12px;
 		}
-
-		&__row {
-			display: flex;
-			gap: 12px;
-			width: 100%;
-		}
-	}
-
-	.expired.auth-form .expired__row :deep(.ui-button) {
-		flex: 1;
-		width: auto;
-		min-width: 0;
 	}
 
 	.visually-hidden {
@@ -301,11 +277,5 @@
 		clip: rect(0, 0, 0, 0);
 		white-space: nowrap;
 		border: 0;
-	}
-
-	@media (max-width: 520px) {
-		.expired__row {
-			flex-direction: column;
-		}
 	}
 </style>

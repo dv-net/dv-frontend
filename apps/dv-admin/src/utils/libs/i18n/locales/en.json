@@ -1042,7 +1042,6 @@
 	"You have exceeded the number of attempts. Please try again later": "You have exceeded the number of attempts. Please try again later",
 	"You have not added the address to the withdrawal rules": "You have not added the address to the withdrawal rules",
 	"You start the process of adding a wallet to the whitelist on the crypto exchange, after which we send a request to conduct transactions with this wallet": "You start the process of adding a wallet to the whitelist on the crypto exchange, after which we send a request to conduct transactions with this wallet",
-	"You will be redirected to your account in": "You will be redirected to your account in",
 	"You will find out about a problem with a transfer, webhook or crypto exchange in a matter of seconds": "You will find out about a problem with a transfer, webhook or crypto exchange in a matter of seconds",
 	"You’ve started resetting your two-factor authentication. It will be completed on {date}": "You’ve started resetting your two-factor authentication. It will be completed on {date}",
 	"Your API key": "Your API key",

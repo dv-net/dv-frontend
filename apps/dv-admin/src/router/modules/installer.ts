@@ -6,7 +6,7 @@ export default [
 		path: "/installer",
 		name: "installer",
 		component: () => import("@dv-admin/views/installer/InstallerView.vue"),
-		meta: { layout: APP_LAYOUT.INSTALLER },
+		meta: { layout: APP_LAYOUT.INSTALLER, skipAuthRedirect: true },
 		beforeEnter: initialized,
 		redirect: () => ({ name: "installer-system-check" }),
 		children: [

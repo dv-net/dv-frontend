@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
 
+import { bindAuthRedirectResolver } from "@dv-admin/router/authRedirect";
 import { routes } from "@dv-admin/router/routes";
 
 const router = createRouter({
@@ -14,6 +15,8 @@ const router = createRouter({
 		}
 	}
 });
+
+bindAuthRedirectResolver(router.resolve.bind(router));
 
 router.beforeEach((to, from) => {
 	sessionStorage.setItem("fromRoute", from.fullPath);

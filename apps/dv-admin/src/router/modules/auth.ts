@@ -7,7 +7,7 @@ export default [
 		path: "/auth",
 		name: "auth",
 		component: () => import("@dv-admin/views/auth/AuthView.vue"),
-		meta: { layout: APP_LAYOUT.AUTH },
+		meta: { layout: APP_LAYOUT.AUTH, skipAuthRedirect: true },
 		beforeEnter: guest,
 		redirect: () => ({ name: "sign-in" }),
 		children: [

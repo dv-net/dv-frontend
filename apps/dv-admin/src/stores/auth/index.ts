@@ -33,6 +33,7 @@ import { splitDomain } from "@shared/utils/helpers/general.ts";
 import type { IProfileUserChangeEmail } from "@dv-admin/utils/types/schemas";
 import { getCookie, removeCookie, setCookie } from "@shared/utils/helpers/cookie";
 import { openExternal } from "@shared/utils/helpers/url";
+import { consumeAuthRedirect, redirectQueryFrom, signInLocation, withRedirectQuery } from "@dv-admin/router/authRedirect";
 
 const { notify } = useNotifications();
 
@@ -71,7 +72,8 @@ export const useAuthStore = defineStore("auth", () => {
 			const result = await postAuthUser(body);
 			if (result.password_expired) {
 				beginPasswordChange(result.token, body.email);
-				await router.push({ name: "password-expired" });
+				const redirect = redirectQueryFrom(router.currentRoute.value.query);
+				await router.push(withRedirectQuery("password-expired", redirect));
 				return false;
 			}
 			setToken(result.token, body.remember_me);
@@ -107,7 +109,8 @@ export const useAuthStore = defineStore("auth", () => {
 			if (!isConfirmSeedUser.value) return;
 			void getStartDataProject();
 		} catch (error: any) {
-			removeToken();
+			// 401 is already handled by the axios interceptor
+			if (error?.response?.status !== 401) removeToken();
 			throw error;
 		}
 	};
@@ -147,10 +150,15 @@ export const useAuthStore = defineStore("auth", () => {
 		removeCookie(USER.TOKEN_KEY);
 		setCookie(USER.TOKEN_KEY, token, isRememberMe ? "30d" : 0);
 	};
-	const removeToken = () => {
+	const removeToken = (options?: { rememberPath?: boolean }) => {
 		removeCookie(USER.TOKEN_KEY);
 		isLoggedIn.value = false;
-		window.location.href = router.resolve({ name: "sign-in" }).href;
+		const path = options?.rememberPath
+			? (consumeAuthRedirect() ??
+				redirectQueryFrom(router.currentRoute.value.query) ??
+				router.currentRoute.value.fullPath)
+			: null;
+		window.location.href = router.resolve(signInLocation(path)).href;
 	};
 
 	// Endpoints related to email and password changes

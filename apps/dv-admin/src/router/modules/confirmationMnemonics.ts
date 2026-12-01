@@ -6,7 +6,7 @@ export default [
 		path: "/confirmation-mnemonics",
 		name: "confirmation-mnemonics",
 		component: () => import("@dv-admin/views/confirmationMnemonics/ConfirmationMnemonicsView.vue"),
-		meta: { layout: APP_LAYOUT.INSTALLER },
+		meta: { layout: APP_LAYOUT.INSTALLER, skipAuthRedirect: true },
 		beforeEnter: auth
 	}
 ];

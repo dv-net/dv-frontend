@@ -4,7 +4,8 @@
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import type { ISignInRequest } from "@dv-admin/utils/types/api/apiGo";
 	import { EMAIL_REGEX } from "@shared/utils/constants/regex";
-	import { useRouter } from "vue-router";
+	import { useRoute, useRouter } from "vue-router";
+	import { redirectQueryFrom, signInLocation, withRedirectQuery } from "@dv-admin/router/authRedirect";
 	import { UiCheckbox, UiForm, UiFormItem } from "@dv.net/ui-kit";
 	import { LottieAnimation } from "lottie-web-vue";
 	import registrationAnimation from "@dv-admin/assets/animations/registration.json";
@@ -16,9 +17,10 @@
 	import RoundedLoginButton from "@dv-admin/views/auth/signIn/components/RoundedLoginButton.vue";
 
 	const { login } = useAuthStore();
-	const { isShowMainLoader, isLoading } = storeToRefs(useAuthStore());
+	const { isShowMainLoader, isLoading, isConfirmSeedUser } = storeToRefs(useAuthStore());
 	const { userRootSystemInfo } = storeToRefs(useSystemSettingsStore());
 	const { quickStartGuideSetting } = storeToRefs(useUserSettingsStore());
+	const route = useRoute();
 	const router = useRouter();
 	const { t } = useI18n();
 
@@ -38,6 +40,19 @@
 		};
 	});
 
+	const pushAfterLogin = async (fallback: "dashboard" | "quick-start") => {
+		const redirect = redirectQueryFrom(route.query);
+		if (!isConfirmSeedUser.value) {
+			await router.push(withRedirectQuery("confirmation-mnemonics", redirect));
+			return;
+		}
+		if (redirect) {
+			await router.push(redirect);
+			return;
+		}
+		await router.push({ name: fallback });
+	};
+
 	const loginHandler = async () => {
 		try {
 			if (isLoading.value || loginButtonRef.value?.isAnimating) return;
@@ -46,7 +61,8 @@
 			const signedIn = await login(form.value);
 			if (!signedIn) return;
 			await loginButtonRef.value?.playSuccess();
-			await router.push({ name: quickStartGuideSetting.value?.value === "completed" ? "dashboard" : "quick-start" });
+			const completed = quickStartGuideSetting.value?.value === "completed";
+			await pushAfterLogin(completed ? "dashboard" : "quick-start");
 		} catch (error: any) {
 			console.error(error);
 			await loginButtonRef.value?.playError();
@@ -61,10 +77,10 @@
 			try {
 				const signedIn = await login({ email: "demo@dv.net", password: "demo@dv.net" });
 				if (!signedIn) return;
-				await router.push({ name: "dashboard" });
+				await pushAfterLogin("dashboard");
 			} catch (error: any) {
 				console.error(error);
-				return router.push({ name: "sign-in" });
+				return router.push(signInLocation(redirectQueryFrom(route.query)));
 			} finally {
 				isShowMainLoader.value = false;
 			}

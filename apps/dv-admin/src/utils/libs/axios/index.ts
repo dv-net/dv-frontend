@@ -69,7 +69,7 @@ api.interceptors.response.use(
 			notify(getApiErrorMessage(error));
 		}
 		if (error.response?.status === HttpStatusCode.Unauthorized && !error?.config?.passwordChangeAuth) {
-			useAuthStore().removeToken();
+			useAuthStore().removeToken({ rememberPath: true });
 		}
 		return Promise.reject(error);
 	}

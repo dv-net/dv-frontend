@@ -8,10 +8,12 @@
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { postApiProcessingRegisterOwner } from "@dv-admin/utils/services/auth.ts";
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
-	import { useRouter } from "vue-router";
+	import { useRoute, useRouter } from "vue-router";
+	import { redirectQueryFrom } from "@dv-admin/router/authRedirect";
 
 	const { t } = useI18n();
 	const { notify } = useNotifications();
+	const route = useRoute();
 	const router = useRouter();
 	const { initStore, getUser } = useAuthStore();
 	const { isShowMainLoader } = storeToRefs(useAuthStore());
@@ -68,7 +70,8 @@
 			await postApiProcessingRegisterOwner(mnemonic.value.join(" "));
 			await getUser();
 			await initStore();
-			await router.push({ name: "quick-start" });
+			const redirect = redirectQueryFrom(route.query);
+			await router.push(redirect ?? { name: "quick-start" });
 		} catch (error: any) {
 			isShowMainLoader.value = false;
 			console.error(error);

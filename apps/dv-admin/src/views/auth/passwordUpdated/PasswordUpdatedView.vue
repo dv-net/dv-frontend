@@ -1,55 +1,56 @@
 <script setup lang="ts">
-	import { onMounted, onUnmounted, ref } from "vue";
-	import { useRouter } from "vue-router";
+	import { onMounted, ref } from "vue";
+	import { useRoute, useRouter } from "vue-router";
+	import { storeToRefs } from "pinia";
+	import { UiButton } from "@dv.net/ui-kit";
+	import { redirectQueryFrom, signInLocation, withRedirectQuery } from "@dv-admin/router/authRedirect";
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { useUserSettingsStore } from "@dv-admin/stores/userSettings";
 	import passwordUpdatedImage from "@dv-admin/assets/images/auth/password-updated.png";
 
-	const REDIRECT_SECONDS = 5;
-
+	const route = useRoute();
 	const router = useRouter();
 	const authStore = useAuthStore();
+	const { isConfirmSeedUser } = storeToRefs(authStore);
 	const userSettingsStore = useUserSettingsStore();
 
-	const secondsLeft = ref(REDIRECT_SECONDS);
-	let ticker = 0;
-	let entered = false;
+	const isEntering = ref(false);
 
 	const enterAccount = async () => {
-		if (entered) return;
-		entered = true;
-		window.clearInterval(ticker);
-		if (!authStore.getToken()) {
-			await router.replace({ name: "sign-in" });
-			return;
-		}
+		if (isEntering.value) return;
+		isEntering.value = true;
+		const redirect = redirectQueryFrom(route.query);
 		try {
-			await authStore.initStore();
-			if (!userSettingsStore.quickStartGuideSetting) await userSettingsStore.getUserSettings();
-		} catch (error) {
-			console.error(error);
+			if (!authStore.getToken()) {
+				await router.replace(signInLocation(redirect));
+				return;
+			}
+			try {
+				await authStore.initStore();
+				if (!userSettingsStore.quickStartGuideSetting) await userSettingsStore.getUserSettings();
+			} catch (error) {
+				console.error(error);
+			}
+			if (!authStore.getToken()) return;
+			if (!isConfirmSeedUser.value) {
+				await router.push(withRedirectQuery("confirmation-mnemonics", redirect));
+				return;
+			}
+			if (redirect) {
+				await router.push(redirect);
+				return;
+			}
+			const completed = userSettingsStore.quickStartGuideSetting?.value === "completed";
+			await router.push({ name: completed ? "dashboard" : "quick-start" });
+		} finally {
+			isEntering.value = false;
 		}
-		if (!authStore.getToken()) return;
-		const completed = userSettingsStore.quickStartGuideSetting?.value === "completed";
-		await router.push({ name: completed ? "dashboard" : "quick-start" });
 	};
 
 	onMounted(() => {
 		if (!authStore.getToken()) {
-			void router.replace({ name: "sign-in" });
-			return;
+			void router.replace(signInLocation(redirectQueryFrom(route.query)));
 		}
-		ticker = window.setInterval(() => {
-			if (secondsLeft.value <= 1) {
-				void enterAccount();
-				return;
-			}
-			secondsLeft.value -= 1;
-		}, 1000);
-	});
-
-	onUnmounted(() => {
-		window.clearInterval(ticker);
 	});
 </script>
 
@@ -58,14 +59,18 @@
 		<div class="updated__art">
 			<img :src="passwordUpdatedImage" alt="" />
 		</div>
-		<p class="updated__redirect">
-			{{ $t("You will be redirected to your account in") }}
-			<span class="updated__count" aria-live="polite">
-				<Transition name="count" mode="out-in">
-					<span :key="secondsLeft">{{ secondsLeft }}</span>
-				</Transition>
-			</span>
-		</p>
+		<ui-button
+			class="updated__enter"
+			mode="neutral"
+			size="xxl"
+			native-type="button"
+			left-icon-name="logout"
+			left-icon-size="lg"
+			:loading="isEntering"
+			@click="enterAccount"
+		>
+			{{ $t("Log in to account") }}
+		</ui-button>
 	</div>
 </template>
 
@@ -93,49 +98,8 @@
 			}
 		}
 
-		&__redirect {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			flex-wrap: wrap;
-			gap: 8px;
-			margin: 0;
-			color: $secondary;
-			font-size: 16px;
-			font-weight: 400;
-			line-height: 24px;
-			text-align: center;
+		&__enter {
+			width: 100%;
 		}
-
-		&__count {
-			display: inline-grid;
-			min-width: 28px;
-			color: $black;
-			font-size: 28px;
-			font-weight: 700;
-			line-height: 32px;
-			font-variant-numeric: tabular-nums;
-
-			span {
-				grid-area: 1 / 1;
-			}
-		}
-	}
-
-	.count-enter-active,
-	.count-leave-active {
-		transition:
-			opacity 0.2s ease,
-			transform 0.2s ease;
-	}
-
-	.count-enter-from {
-		opacity: 0;
-		transform: translateY(8px);
-	}
-
-	.count-leave-to {
-		opacity: 0;
-		transform: translateY(-8px);
 	}
 </style>

@@ -1042,7 +1042,6 @@
 	"You have exceeded the number of attempts. Please try again later": "Вы превысили количество попыток. Попробуйте позже",
 	"You have not added the address to the withdrawal rules": "У вас не добавлен адрес в правила вывода",
 	"You start the process of adding a wallet to the whitelist on the crypto exchange, after which we send a request to conduct transactions with this wallet": "Вы запускаете процесс добавления кошелька в белый список на бирже, а мы после этого отправляем запрос на проведение операций с этим кошельком",
-	"You will be redirected to your account in": "Вы будете перенаправлены в личный кабинет через",
 	"You will find out about a problem with a transfer, webhook or crypto exchange in a matter of seconds": "Вы узнаете о проблеме с трансфером, вебхуком или биржей за считанные секунды",
 	"You’ve started resetting your two-factor authentication. It will be completed on {date}": "Вы начали сброс двухфакторной аутентификации. Он завершится {date}",
 	"Your API key": "Ваш API-ключ",
