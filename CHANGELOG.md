@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [1.1.13] - 2026-12-01
+
+- feat: return to the requested page after login
+- change: open the account from a button after the password is updated
+- change: remove the sign-in button from the expired password form
+
 ## [1.1.12] - 2026-11-30
 
 - feat: change an expired password after login and open the account after a countdown
