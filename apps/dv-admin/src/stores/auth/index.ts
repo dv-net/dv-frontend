@@ -51,6 +51,7 @@ export const useAuthStore = defineStore("auth", () => {
 	const resetEmail = ref<string | null>(null);
 	const isCodeEntryMode = ref<boolean>(false);
 	const isShowMainLoader = ref<boolean>(false);
+	const isShowCloudAccountModal = ref<boolean>(false);
 	const myDvAuthLink = ref<string>("");
 
 	const isRootUser = computed<boolean>(() => {
@@ -283,6 +284,10 @@ export const useAuthStore = defineStore("auth", () => {
 		}
 	};
 
+	const openCloudAccountModal = () => {
+		isShowCloudAccountModal.value = true;
+	};
+
 	const getMyDvAuthLink = async () => {
 		try {
 			isLoading.value = true;
@@ -315,6 +320,7 @@ export const useAuthStore = defineStore("auth", () => {
 		ownerData,
 		resetEmail,
 		isShowMainLoader,
+		isShowCloudAccountModal,
 		isRootUser,
 		isTwoFaResetExpiresAt,
 		isLoadingDelete2Fa,
@@ -343,6 +349,7 @@ export const useAuthStore = defineStore("auth", () => {
 		getOwnerData,
 		getUser,
 		postUserEmailConfirmation,
+		openCloudAccountModal,
 		getMyDvAuthLink,
 		setOwnerDataPolling
 	};

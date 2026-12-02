@@ -9,14 +9,13 @@
 	import { storeToRefs } from "pinia";
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { useRouter } from "vue-router";
-	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import { itemsTelegram, advantagesCardsTelegram } from "@dv-admin/utils/constants/profile";
 	import { UiButton } from "@dv.net/ui-kit";
 	import { getSafeUrl, openExternal } from "@shared/utils/helpers/url";
 
 	const router = useRouter();
 	const { ownerData } = storeToRefs(useAuthStore());
-	const { getMyDvAuthLink } = useAuthStore();
+	const { openCloudAccountModal } = useAuthStore();
 
 	const isLoading = ref<boolean>(false);
 	const infoTg = ref<IUserTgLinkResponse | null>(null);
@@ -129,15 +128,24 @@
 			</div>
 		</div>
 
-		<block-section v-else class="info__container">
-			<div class="info__text">
-				{{ $t("Merchant is not registered in my.DV") }}
+		<div v-else class="gate">
+			<div class="gate__content">
+				<h2 class="gate__title">{{ $t("Merchant is not registered on id.dv.net") }}</h2>
+				<p class="gate__text">
+					{{ $t("Telegram bot requires a linked id.dv.net account") }}
+				</p>
 			</div>
-
-			<ui-button class="button" type="outline" size="md" :loading="isLoading" @click="getMyDvAuthLink" mode="neutral">
-				{{ $t("Sign up") }}
+			<ui-button
+				class="gate__action"
+				mode="neutral"
+				size="lg"
+				left-icon-name="key"
+				left-icon-size="md"
+				@click="openCloudAccountModal"
+			>
+				{{ $t("Link id.dv.net account") }}
 			</ui-button>
-		</block-section>
+		</div>
 
 		<div class="advantages mt-32">
 			<h2 class="global-title-h1">
@@ -210,17 +218,40 @@
 			}
 		}
 
-		.info {
-			&__container {
+		.gate {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 24px;
+			padding: 20px 24px;
+			border-radius: 16px;
+			border: 1px solid rgba(29, 157, 232, 0.16);
+			background: linear-gradient(180deg, #fff 0%, #f7f9fb 100%);
+			box-shadow: 0 4px 16px rgba(29, 157, 232, 0.05);
+
+			&__content {
 				display: flex;
-				width: fit-content;
-				gap: 16px;
+				flex-direction: column;
+				gap: 4px;
+				min-width: 0;
+			}
+
+			&__title {
+				color: $black;
+				font-size: 16px;
+				font-weight: 600;
+				line-height: 22px;
 			}
 
 			&__text {
-				height: fit-content;
-				align-self: center;
-				max-width: 720px;
+				color: $secondary;
+				font-size: 14px;
+				font-weight: 400;
+				line-height: 20px;
+			}
+
+			&__action {
+				flex: 0 0 auto;
 			}
 		}
 

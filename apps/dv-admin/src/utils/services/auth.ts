@@ -95,6 +95,14 @@ export const getApiMyDvAuthLink = async (): Promise<string> => {
 	return resp.data.link;
 };
 
+export const postApiCloudAccountRequestCode = async (email: string) => {
+	await api.post("/dv-admin/console/cloud-account/request-code", { email });
+};
+
+export const postApiCloudAccountConfirm = async (body: { email: string; code: string }) => {
+	await api.post("/dv-admin/console/cloud-account/confirm", body, { suppressNotify: true });
+};
+
 export const postApiInitEmailConfirmation = async () => {
 	await api.post(`/dv-admin/user/init-email-confirmation`);
 };

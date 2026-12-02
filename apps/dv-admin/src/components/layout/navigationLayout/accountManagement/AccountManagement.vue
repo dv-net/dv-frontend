@@ -10,7 +10,7 @@
 
 	const { isLoading, dictionary, hasNewVersion, systemVersions } = storeToRefs(useGeneralStore());
 	const { ownerData, isRootUser } = storeToRefs(useAuthStore());
-	const { getMyDvAuthLink } = useAuthStore();
+	const { getMyDvAuthLink, openCloudAccountModal } = useAuthStore();
 
 	const router = useRouter();
 	const frontendVersion: string = import.meta.env.VITE_APP_VERSION || "unknown";
@@ -41,7 +41,7 @@
 			<div v-else class="body">
 				<span class="body__descr">{{ $t("Connect your DV.net account to expand your capabilities") }}</span>
 				<div class="body__info">
-					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="key" @click="getMyDvAuthLink">
+					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="key" @click="openCloudAccountModal">
 						{{ $t("Activate account") }}
 					</ui-button>
 					<div class="body__info-link">
