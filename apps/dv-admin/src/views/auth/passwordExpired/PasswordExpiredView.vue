@@ -10,7 +10,7 @@
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { postApiPasswordExpiredChange, postApiPasswordExpiredSendCode } from "@dv-admin/utils/services/auth";
 
-	const CODE_COOLDOWN_SEC = 10 * 60;
+	const CODE_COOLDOWN_SEC = 60;
 
 	const route = useRoute();
 	const router = useRouter();
@@ -44,7 +44,7 @@
 	});
 
 	const rulesForm = computed<UiFormRules>(() => ({
-		code: [{ validator: () => /^\d{6,}$/.test(form.value.code), message: t("Enter the code from email") }],
+		code: [{ validator: () => String(form.value.code).length === 6, message: t("Enter the code from email") }],
 		password: [
 			{ validator: () => form.value.password.length >= 8, message: t("Minimum 8 characters") },
 			{ validator: () => form.value.password.length <= 32, message: t("Maximum 32 characters") }

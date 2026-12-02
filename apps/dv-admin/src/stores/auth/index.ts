@@ -162,11 +162,24 @@ export const useAuthStore = defineStore("auth", () => {
 	};
 
 	// Endpoints related to email and password changes
+	const getResetPasswordCodeSentAt = (): number => {
+		const raw = sessionStorage.getItem(USER.RESET_PASSWORD_SENT_AT);
+		const sentAt = raw ? Number(raw) : 0;
+		return Number.isFinite(sentAt) ? sentAt : 0;
+	};
+	const markResetPasswordCodeSent = () => {
+		sessionStorage.setItem(USER.RESET_PASSWORD_SENT_AT, String(Date.now()));
+	};
+	const clearResetPasswordCodeSent = () => {
+		sessionStorage.removeItem(USER.RESET_PASSWORD_SENT_AT);
+	};
+
 	const postForgotPassword = async (email: string) => {
 		try {
 			isLoading.value = true;
 			await postApiForgotPassword(email);
 			resetEmail.value = email;
+			markResetPasswordCodeSent();
 			await router.push({ name: "set-new-password" });
 		} catch (error: any) {
 			throw error;
@@ -312,6 +325,9 @@ export const useAuthStore = defineStore("auth", () => {
 		getPasswordChangeCodeSentAt,
 		markPasswordChangeCodeSent,
 		clearPasswordChange,
+		getResetPasswordCodeSentAt,
+		markResetPasswordCodeSent,
+		clearResetPasswordCodeSent,
 		postForgotPassword,
 		postUser2FaChange,
 		deleteUser2FaReset,
