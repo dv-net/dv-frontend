@@ -5,7 +5,6 @@
 	import { useI18n } from "vue-i18n";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import { EMAIL_REGEX } from "@shared/utils/constants/regex";
-	import { useNotifications } from "@shared/utils/composables/useNotifications";
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { getApiErrorMessage } from "@dv-admin/utils/libs/axios";
 	import { postApiCloudAccountConfirm, postApiCloudAccountRequestCode } from "@dv-admin/utils/services/auth";
@@ -13,7 +12,6 @@
 	const CODE_COOLDOWN_SEC = 60;
 
 	const { t } = useI18n();
-	const { notify } = useNotifications();
 	const { getOwnerData } = useAuthStore();
 
 	const isShow = defineModel<boolean>("isShow", { required: true, default: false });
@@ -117,7 +115,6 @@
 			isConfirming.value = true;
 			await postApiCloudAccountConfirm({ email: email.value, code: code.value });
 			await getOwnerData();
-			notify(t("Cloud account linked"), "success");
 			closeModal();
 		} catch (error: any) {
 			codeError.value = getApiErrorMessage(error);
@@ -170,7 +167,7 @@
 					<ui-button
 						mode="neutral"
 						native-type="submit"
-						size="xxl"
+						size="xl"
 						left-icon-name="mail"
 						left-icon-size="lg"
 						:loading="isSending"
@@ -179,7 +176,7 @@
 					</ui-button>
 					<ui-button
 						type="secondary"
-						size="xxl"
+						size="xl"
 						native-type="button"
 						left-icon-name="close"
 						left-icon-size="lg"
@@ -217,7 +214,7 @@
 					<ui-button
 						mode="neutral"
 						native-type="submit"
-						size="xxl"
+						size="xl"
 						left-icon-name="done"
 						left-icon-size="lg"
 						:loading="isConfirming"
@@ -226,7 +223,7 @@
 					</ui-button>
 					<ui-button
 						type="tertiary"
-						size="xxl"
+						size="xl"
 						native-type="button"
 						left-icon-name="mail"
 						left-icon-size="lg"
