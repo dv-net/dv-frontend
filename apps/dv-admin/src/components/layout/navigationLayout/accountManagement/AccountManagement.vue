@@ -10,7 +10,7 @@
 
 	const { isLoading, dictionary, hasNewVersion, systemVersions } = storeToRefs(useGeneralStore());
 	const { ownerData, isRootUser } = storeToRefs(useAuthStore());
-	const { getMyDvAuthLink, openCloudAccountModal } = useAuthStore();
+	const { openCloudAccountModal } = useAuthStore();
 
 	const router = useRouter();
 	const frontendVersion: string = import.meta.env.VITE_APP_VERSION || "unknown";
@@ -34,7 +34,7 @@
 						<span class="body__content-amount">{{ formatDollars(ownerData.balance) }}</span>
 					</div>
 				</div>
-				<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" @click="getMyDvAuthLink">
+				<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" disabled>
 					{{ $t("Management") }}
 				</ui-button>
 			</div>

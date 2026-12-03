@@ -1,7 +1,6 @@
 import { defineStore } from "pinia";
 import {
 	deleteApiUser2FaReset,
-	getApiMyDvAuthLink,
 	getApiInfoUser2Fa,
 	getApiOwnerData,
 	getApiUser,
@@ -29,10 +28,8 @@ import { USER, USER_ROLES } from "@dv-admin/utils/constants/user";
 import { getStartDataProject } from "@dv-admin/utils/helpers/init";
 import { getLocaleUser, getTimeZoneUser } from "@shared/utils/helpers/locale";
 import { useNotifications } from "@shared/utils/composables/useNotifications";
-import { splitDomain } from "@shared/utils/helpers/general.ts";
 import type { IProfileUserChangeEmail } from "@dv-admin/utils/types/schemas";
 import { getCookie, removeCookie, setCookie } from "@shared/utils/helpers/cookie";
-import { openExternal } from "@shared/utils/helpers/url";
 import { consumeAuthRedirect, redirectQueryFrom, signInLocation, withRedirectQuery } from "@dv-admin/router/authRedirect";
 
 const { notify } = useNotifications();
@@ -52,7 +49,6 @@ export const useAuthStore = defineStore("auth", () => {
 	const isCodeEntryMode = ref<boolean>(false);
 	const isShowMainLoader = ref<boolean>(false);
 	const isShowCloudAccountModal = ref<boolean>(false);
-	const myDvAuthLink = ref<string>("");
 
 	const isRootUser = computed<boolean>(() => {
 		if (!user.value) return false;
@@ -288,25 +284,6 @@ export const useAuthStore = defineStore("auth", () => {
 		isShowCloudAccountModal.value = true;
 	};
 
-	const getMyDvAuthLink = async () => {
-		try {
-			isLoading.value = true;
-			if (!ownerData.value) return;
-			if (!myDvAuthLink.value) {
-				myDvAuthLink.value = await getApiMyDvAuthLink();
-			}
-			if (ownerData.value.is_authorized) {
-				openExternal(splitDomain(myDvAuthLink.value)?.base, { keepReferrer: true });
-			} else {
-				openExternal(myDvAuthLink.value, { keepReferrer: true });
-			}
-		} catch (error: any) {
-			console.error(error);
-		} finally {
-			isLoading.value = false;
-		}
-	};
-
 	return {
 		user,
 		isLoading2fa,
@@ -350,7 +327,6 @@ export const useAuthStore = defineStore("auth", () => {
 		getUser,
 		postUserEmailConfirmation,
 		openCloudAccountModal,
-		getMyDvAuthLink,
 		setOwnerDataPolling
 	};
 });

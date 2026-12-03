@@ -90,11 +90,6 @@ export const getApiOwnerData = async (): Promise<IOwnerDataResponse> => {
 	return resp.data.data;
 };
 
-export const getApiMyDvAuthLink = async (): Promise<string> => {
-	const resp = await api.get(`/dv-admin/console/auth-link`);
-	return resp.data.link;
-};
-
 export const postApiCloudAccountRequestCode = async (email: string) => {
 	await api.post("/dv-admin/console/cloud-account/request-code", { email });
 };

@@ -87,7 +87,7 @@
 					</p>
 				</div>
 
-				<ui-button v-if="!isUnpinInit" type="secondary" size="sm" @click="connectTgHandler">
+				<ui-button v-if="!isUnpinInit" type="secondary" size="sm" disabled @click="connectTgHandler">
 					{{ $t(isConnectTelegram ? "Disable" : "Connect") }}
 				</ui-button>
 			</div>
