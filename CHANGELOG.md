@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-03
+
+- feat: link an id.dv.net account with an email code
+- feat: resend the password reset code after a cooldown
+- change: shrink the link-account buttons and drop the success toast
+- fix: disable cloud account management and telegram linking
+
 ## [1.1.13] - 2026-12-01
 
 - feat: return to the requested page after login
