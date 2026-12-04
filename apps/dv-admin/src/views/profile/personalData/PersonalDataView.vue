@@ -7,7 +7,6 @@
 	import ChangePassword from "@dv-admin/views/profile/personalData/components/changePassword/ChangePassword.vue";
 	import ChangeEmail from "@dv-admin/views/profile/personalData/components/emailBlock/ChangeEmail.vue";
 	import ConfirmEmail from "@dv-admin/views/profile/personalData/components/emailBlock/ConfirmEmail.vue";
-	import ConnectTelegram from "@dv-admin/views/profile/personalData/components/connectTelegram/ConnectTelegram.vue";
 	import { useAuthEmailSectionStore } from "@dv-admin/stores/auth/authEmailSection";
 
 	const { user } = storeToRefs(useAuthStore());
@@ -37,7 +36,6 @@
 			<change-password />
 		</block-section>
 		<authentication />
-		<connect-telegram />
 	</div>
 </template>
 <style scoped lang="scss">

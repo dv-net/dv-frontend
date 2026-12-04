@@ -1,4 +1,3 @@
-import { type Component } from "vue";
 import type { ENUM_ADDRESS_BOOK_TYPES } from "@dv-admin/utils/constants/addressBook";
 import type { BlockchainType } from "@shared/utils/types/blockchain";
 import type { IWithdrawalAddressItemResponse } from "@dv-admin/utils/types/api/apiGo";
@@ -6,20 +5,6 @@ import type { IWithdrawalAddressItemResponse } from "@dv-admin/utils/types/api/a
 export interface IProfileUserChangeEmail {
 	code: string;
 	email: string;
-}
-
-export interface IProfileRowConnectTelegram {
-	id: number;
-	icon: Component;
-	title: string;
-	text: string;
-}
-
-export interface IProfileRowAdvantagesCards {
-	id: number;
-	iconName: string;
-	title: string;
-	text: string;
 }
 
 export type IFilteredDepositSummaryDetailsCurrency = {

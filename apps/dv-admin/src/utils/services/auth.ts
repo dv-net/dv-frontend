@@ -11,8 +11,7 @@ import type {
 	IUser2FaRequest,
 	IUser2FaResponse,
 	IUserChangeEmailRequest,
-	IUserResponse,
-	IUserTgLinkResponse
+	IUserResponse
 } from "@dv-admin/utils/types/api/apiGo";
 
 export async function postAuthUser(body = {} as ISignInRequest): Promise<IAuthResponse> {
@@ -114,11 +113,6 @@ export const postApiUserChangeEmail = async (body: IUserChangeEmailRequest) => {
 	await api.post(`/dv-admin/user/change-email`, body);
 };
 
-export const postApiUserTgLink = async (): Promise<IUserTgLinkResponse> => {
-	const resp = await api.post(`/dv-admin/user/tg-link`);
-	return resp.data.data;
-};
-
 export const getApiNotificationsList = async (): Promise<INotificationsListResponse[]> => {
 	const resp = await api.get(`/dv-admin/notifications/list`);
 	return resp.data.data;
@@ -127,12 +121,4 @@ export const getApiNotificationsList = async (): Promise<INotificationsListRespo
 export const patchApiNotifications = async (notifications: INotificationsListResponse[]) => {
 	const body = { list: notifications };
 	await api.patch(`/dv-admin/notifications/list/update`, body);
-};
-
-export const postApiUnpinTgInit = async () => {
-	await api.post(`/dv-admin/user/tg-unlink/init`);
-};
-
-export const postApiUnpinTgConfirm = async (code: string) => {
-	await api.post(`/dv-admin/user/tg-unlink/confirm`, { code });
 };

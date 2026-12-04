@@ -26,12 +26,5 @@ export default [
 				component: () => import("@dv-admin/views/profile/notifications/NotificationsView.vue")
 			}
 		]
-	},
-	{
-		path: "/profile/telegram",
-		name: "profile-telegram",
-		component: () => import("@dv-admin/views/profile/telegram/TelegramView.vue"),
-		meta: { layout: APP_LAYOUT.DEFAULT },
-		beforeEnter: auth
 	}
 ];

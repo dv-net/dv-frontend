@@ -1,39 +1,30 @@
 <script setup lang="ts">
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import { UiCheckbox, UiSkeleton } from "@dv.net/ui-kit/dist";
-	import { computed, onMounted, ref } from "vue";
+	import { onMounted, ref } from "vue";
 	import { titlesNotifications, topicsNotifications } from "@dv-admin/utils/constants/profile";
 	import { UiButton } from "@dv.net/ui-kit";
 	import { useI18n } from "vue-i18n";
 	import { useNotifications } from "@shared/utils/composables/useNotifications";
 	import type { INotificationsListResponse } from "@dv-admin/utils/types/api/apiGo";
 	import { getApiNotificationsList, patchApiNotifications } from "@dv-admin/utils/services/auth";
-	import { storeToRefs } from "pinia";
-	import { useAuthStore } from "@dv-admin/stores/auth";
-	import { useRouter } from "vue-router";
 
 	const { t } = useI18n();
-	const router = useRouter();
 	const { notify } = useNotifications();
-	const { ownerData } = storeToRefs(useAuthStore());
 
 	const isLoading = ref<boolean>(false);
 	const notificationsList = ref<INotificationsListResponse[][]>([]);
 	const isLoadingPatchNotifications = ref<boolean>(false);
 	const selectedAllMail = ref<boolean>(false);
-	const selectedAllTelegram = ref<boolean>(false);
-
-	const isConnectTelegram = computed<boolean>(() => !!ownerData.value?.telegram);
 
 	const getTitleNotifications = (name: string): string => {
 		if (!name) return "Unknown error";
 		return name in titlesNotifications ? titlesNotifications[name] : name;
 	};
 
-	const handleSelectedAll = (type: "mail" | "telegram") => {
+	const handleSelectedAll = () => {
 		notificationsList.value.flat().forEach((item) => {
-			if (type === "mail") item.email_enabled = selectedAllMail.value;
-			if (type === "telegram") item.tg_enabled = selectedAllTelegram.value;
+			item.email_enabled = selectedAllMail.value;
 		});
 	};
 
@@ -47,7 +38,6 @@
 				const report = data.filter((item) => item.category === "report");
 				notificationsList.value = [system, event, report];
 				selectedAllMail.value = notificationsList.value.flat().every((item) => item.email_enabled);
-				selectedAllTelegram.value = notificationsList.value.flat().every((item) => item.tg_enabled);
 			}
 		} catch (error: any) {
 			console.error(error);
@@ -83,20 +73,11 @@
 					<div class="row">
 						<span></span>
 						<span class="row__column">{{ $t("Email") }}</span>
-						<span class="row__column">Telegram</span>
 					</div>
 					<div class="row">
 						<span class="row__header">{{ $t("All notifications") }}</span>
 						<span class="row__column">
-							<ui-checkbox v-model="selectedAllMail" @change="handleSelectedAll('mail')" />
-						</span>
-						<span v-if="isConnectTelegram" class="row__column">
-							<ui-checkbox v-model="selectedAllTelegram" @change="handleSelectedAll('telegram')" />
-						</span>
-						<span v-else class="row__column">
-							<ui-button mode="neutral" size="sm" @click="router.push({ name: 'profile-telegram' })">
-								{{ $t("Connect") }}
-							</ui-button>
+							<ui-checkbox v-model="selectedAllMail" @change="handleSelectedAll" />
 						</span>
 					</div>
 					<div class="row">
@@ -106,9 +87,6 @@
 						<span class="row__label">{{ $t(getTitleNotifications(item.name)) }}</span>
 						<span class="row__column">
 							<ui-checkbox v-model="item.email_enabled" />
-						</span>
-						<span class="row__column">
-							<ui-checkbox v-model="item.tg_enabled" :disabled="!isConnectTelegram" />
 						</span>
 					</div>
 				</div>
@@ -121,9 +99,6 @@
 						<span class="row__column">
 							<ui-checkbox v-model="item.email_enabled" />
 						</span>
-						<span class="row__column">
-							<ui-checkbox v-model="item.tg_enabled" :disabled="!isConnectTelegram" />
-						</span>
 					</div>
 				</div>
 				<div class="notifications__block">
@@ -134,9 +109,6 @@
 						<span class="row__label">{{ $t(getTitleNotifications(item.name)) }}</span>
 						<span class="row__column">
 							<ui-checkbox v-model="item.email_enabled" />
-						</span>
-						<span class="row__column">
-							<ui-checkbox v-model="item.tg_enabled" :disabled="!isConnectTelegram" />
 						</span>
 					</div>
 				</div>
@@ -173,7 +145,7 @@
 			flex-direction: column;
 			.row {
 				display: grid;
-				grid-template-columns: 1fr 100px 100px;
+				grid-template-columns: 1fr 100px;
 				padding: 12px 0;
 				color: $black;
 				line-height: 20px;

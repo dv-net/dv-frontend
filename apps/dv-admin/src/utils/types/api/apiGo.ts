@@ -73,7 +73,6 @@ export interface IOwnerDataResponse {
 	is_authorized: boolean;
 	balance: string | null;
 	owner_id: string;
-	telegram: string | null;
 }
 
 export interface IUser2FaRequest {
@@ -84,11 +83,6 @@ export interface IUserChangeEmailRequest {
 	code: string;
 	new_email: string;
 	new_email_confirmation: string;
-}
-
-export interface IUserTgLinkResponse {
-	link: string;
-	code: string;
 }
 
 export interface IStoreRequest {

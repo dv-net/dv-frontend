@@ -26,7 +26,7 @@
 	const router = useRouter();
 	const route = useRoute();
 	const { walletBalancesHot, isLoadingWalletBalancesHot } = storeToRefs(useHotWalletsStore());
-	const { user, ownerData } = storeToRefs(useAuthStore());
+	const { user } = storeToRefs(useAuthStore());
 	const { logout } = useAuthStore();
 	const { checkEmailCodeSent } = useAuthEmailSectionStore();
 	const { isShowModalLanguage } = storeToRefs(useLayoutStore());
@@ -48,15 +48,6 @@
 	const profileMenuList = computed<ProfileMenuItem[][]>(() => [
 		[
 			{ name: "email", isShow: !user.value?.email_verified_at },
-			{
-				name: "telegram",
-				isShow: !ownerData.value?.telegram,
-				iconName: "telegram",
-				iconType: "social",
-				label: "Telegram",
-				isActive: route.name === "profile-telegram",
-				action: () => router.push({ name: "profile-telegram" })
-			},
 			{
 				name: "lock",
 				iconName: "admin-panel_settings",
