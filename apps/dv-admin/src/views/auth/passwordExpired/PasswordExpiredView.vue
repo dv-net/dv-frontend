@@ -150,7 +150,9 @@
 			<div class="expired__notice">
 				<icon-mail-code class="expired__notice-icon" />
 				<p>{{ $t("Code sent to email") }}:</p>
-				<strong>{{ email }}</strong>
+				<span class="expired__email" :title="email">
+					<strong>{{ email }}</strong>
+				</span>
 			</div>
 
 			<div class="expired__inputs">
@@ -252,18 +254,26 @@
 			p {
 				flex: 0 0 auto;
 			}
-
-			strong {
-				min-width: 0;
-				color: $blue;
-				font-weight: 700;
-				line-height: 32px;
-				overflow-wrap: anywhere;
-			}
 		}
 
 		&__actions {
 			gap: 12px;
+		}
+	}
+
+	.expired__email {
+		min-width: 0;
+		flex: 1 1 auto;
+
+		strong {
+			display: block;
+			overflow: hidden;
+			color: $blue;
+			font-weight: 700;
+			line-height: 32px;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			pointer-events: none;
 		}
 	}
 

@@ -8,10 +8,8 @@
 	import { useUserSettingsStore } from "@dv-admin/stores/userSettings";
 	import { formatAmountBlockchain } from "@shared/utils/helpers/general";
 	import { tronTransferTypeList } from "@dv-admin/utils/constants/dashboard";
-	import { useI18n } from "vue-i18n";
 	import ChartTronInfo from "@dv-admin/views/dashboard/tronSettings/components/chartTronInfo/ChartTronInfo.vue";
 
-	const { t } = useI18n();
 	const { isLoading, userSettings } = storeToRefs(useUserSettingsStore());
 	const { postUserSettings } = useUserSettingsStore();
 
@@ -30,7 +28,7 @@
 		const findIndex: number = userSettings.value.findIndex((el) => el.name === "transfer_type");
 		if (findIndex === -1) return;
 		userSettings.value[findIndex].value = type;
-		await postUserSettings(userSettings.value[findIndex], t("Processing type changed"));
+		await postUserSettings(userSettings.value[findIndex], null);
 	};
 </script>
 

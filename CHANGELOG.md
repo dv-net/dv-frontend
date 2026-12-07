@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.1.15] - 2026-12-07
+
+- change: truncate a long email on the expired password form and show it in the native title
+- change: drop the success toast after changing the processing type
+- change: drop the success toast after creating a payment
+- change: add an icon to the create payment button
+
 ## [1.1.14] - 2026-12-03
 
 - feat: link an id.dv.net account with an email code

@@ -18,7 +18,6 @@
 	import { generateUUID, getCurrentBlockchain, getCurrentCoin } from "@shared/utils/helpers/general";
 	import type { IExternalWalletRequest, IStoreResponse } from "@dv-admin/utils/types/api/apiGo";
 	import { useI18n } from "vue-i18n";
-	import { useNotifications } from "@shared/utils/composables/useNotifications";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import BlockchainCard from "@dv-admin/components/ui/blockchainCard/BlockchainCard.vue";
 	import type { BlockchainType } from "@shared/utils/types/blockchain";
@@ -26,7 +25,6 @@
 
 	const { currenciesProject } = storeToRefs(useProjectsStore());
 	const { getCurrenciesProject } = useProjectsStore();
-	const { notify } = useNotifications();
 	const { t } = useI18n();
 
 	const { currentStore } = defineProps<{ currentStore: IStoreResponse | null }>();
@@ -66,7 +64,6 @@
 			isLoading.value = true;
 			const link = await postApiWalletAddresses(form.value);
 			if (link) linkToPayment.value = link;
-			notify(t("Payment created"), "success");
 		} catch (error: any) {
 			console.error(error);
 		} finally {
@@ -175,7 +172,16 @@
 						</div>
 					</template>
 				</ui-input>
-				<ui-button form="idForm" class="w-full" native-type="submit" mode="neutral" size="xl" :loading="isLoading">
+				<ui-button
+					form="idForm"
+					class="w-full"
+					native-type="submit"
+					mode="neutral"
+					size="xl"
+					left-icon-name="add-circle"
+					left-icon-size="lg"
+					:loading="isLoading"
+				>
 					{{ $t("Create payment") }}
 				</ui-button>
 			</div>
