@@ -157,6 +157,7 @@
 	"The minimum deposit amount is {amount}": "The minimum deposit amount is {amount}",
 	"This currency or blockchain is not supported": "This currency or blockchain is not supported",
 	"This page does not exist or was moved": "This page does not exist or was moved",
+	"This payment page is not available at this address": "This payment page is not available at this address",
 	"This store has been disabled by the administrator. Try again later or contact support": "This store has been disabled by the administrator. Try again later or contact support",
 	"To connect TronLink, open the wallet extension and log in": "To connect TronLink, open the wallet extension and log in",
 	"To disconnect TronLink, open the wallet extension and remove this site from the connected list": "To disconnect TronLink, open the wallet extension and remove this site from the connected list",

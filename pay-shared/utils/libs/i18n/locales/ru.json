@@ -157,6 +157,7 @@
 	"The minimum deposit amount is {amount}": "Минимальная сумма пополнения {amount}",
 	"This currency or blockchain is not supported": "Данная валюта или блокчейн не поддерживается",
 	"This page does not exist or was moved": "Такой страницы нет или она была перемещена",
+	"This payment page is not available at this address": "Эта страница оплаты недоступна по этому адресу",
 	"This store has been disabled by the administrator. Try again later or contact support": "Магазин отключён администратором. Попробуйте зайти позже или обратитесь в поддержку",
 	"To connect TronLink, open the wallet extension and log in": "Для подключения TronLink откройте расширение кошелька и авторизуйтесь в нём",
 	"To disconnect TronLink, open the wallet extension and remove this site from the connected list": "Чтобы отключить TronLink, откройте расширение кошелька и удалите этот сайт из списка подключённых сайтов",

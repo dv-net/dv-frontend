@@ -1,10 +1,18 @@
 <script setup lang="ts">
-	import { onMounted, ref } from "vue";
+	import { computed, onMounted, ref } from "vue";
 	import { UiLink } from "@dv.net/ui-kit";
 
 	const { type } = defineProps<{
-		type: "error" | "store-disabled";
+		type: "error" | "store-disabled" | "wrong-host";
 	}>();
+
+	const errorMessage = computed(() => {
+		if (type === "store-disabled") {
+			return "This store has been disabled by the administrator. Try again later or contact support";
+		}
+		if (type === "wrong-host") return "This payment page is not available at this address";
+		return "An unexpected error occurred. Try again later or contact support";
+	});
 
 	const errorImgSrc = ref<string>("");
 
@@ -23,15 +31,7 @@
 			</div>
 			<div class="content">
 				<h3 class="content__title">{{ $t("Error") }}</h3>
-				<p class="content__text">
-					{{
-						$t(
-							type === "store-disabled"
-								? "This store has been disabled by the administrator. Try again later or contact support"
-								: "An unexpected error occurred. Try again later or contact support"
-						)
-					}}
-				</p>
+				<p class="content__text">{{ $t(errorMessage) }}</p>
 				<ui-link href="https://dv.net/#support" target="_blank">
 					{{ $t("Helpdesk") }}
 				</ui-link>

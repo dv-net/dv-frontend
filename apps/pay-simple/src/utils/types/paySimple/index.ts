@@ -13,6 +13,8 @@ export type InvoiceStatus =
 export interface IPaySimpleShop {
 	name: string;
 	url: string | null;
+	allowed_hosts: string[];
+	preferred_host: string;
 }
 
 export interface IPaySimpleInvoice {

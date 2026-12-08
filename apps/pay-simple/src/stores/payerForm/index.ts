@@ -30,6 +30,7 @@ import {
 	readTransactionsSnapshot,
 	writeTransactionsSnapshot
 } from "@pay-shared/utils/helpers/transactionsLs";
+import { isInvoiceHostAllowed } from "@pay-simple/utils/helpers/invoiceHost";
 
 export const usePayerFormStore = defineStore("payerForm", () => {
 	const isLoading = ref<boolean>(false);
@@ -49,7 +50,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const transactionsConfirmed = ref<IWalletTransactionResponse[]>([]);
 	const transactionsUnconfirmed = ref<IWalletTransactionResponse[]>([]);
 	const currentTransaction = ref<IWalletTransactionResponse | null>(null);
-	const errorStore = ref<"error" | "store-disabled" | null>(null);
+	const errorStore = ref<"error" | "store-disabled" | "wrong-host" | null>(null);
 	const moneyCameAudioRef = ref<HTMLAudioElement | null>(null);
 	const paymentFoundAudioRef = ref<HTMLAudioElement | null>(null);
 	/** Form step → timeline item id */
@@ -101,13 +102,23 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		amount.value = invoiceData.amount;
 	};
 
+	const rejectForeignHost = () => {
+		errorStore.value = "wrong-host";
+		isPoolingProgress.value = false;
+		timeline.value.forEach((item) => (item.isActive = false));
+	};
+
 	const getInvoiceInfo = async (uuid: string) => {
 		try {
 			const data = await getApiInvoice(uuid);
+			if (!isInvoiceHostAllowed(window.location.hostname, data.shop.allowed_hosts)) {
+				rejectForeignHost();
+				throw new Error("Invoice host is not allowed");
+			}
 			applyPayerData(mapPaySimpleInvoiceToPayerResponse(data), data.invoice);
 			return data.invoice;
 		} catch (error: any) {
-			getError(error?.response?.status ?? error?.status);
+			if (errorStore.value !== "wrong-host") getError(error?.response?.status ?? error?.status);
 			throw error;
 		}
 	};
