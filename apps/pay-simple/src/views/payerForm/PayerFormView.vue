@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import PayerFormHeader from "@pay-shared/components/payerForm/payerFormHeader/PayerFormHeader.vue";
 	import PayerFormSidebar from "@pay-shared/components/payerForm/payerFormSidebar/PayerFormSidebar.vue";
+	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
 	import { useRoute, useRouter } from "vue-router";
 	import { type Component, computed, onMounted, onUnmounted, watch } from "vue";
 	import { usePayerFormStore } from "@pay-simple/stores/payerForm";
@@ -38,6 +39,7 @@
 		transactionsConfirmed,
 		invoice,
 		invoiceCurrency,
+		isStaticInvoice,
 		stepMap,
 		filteredBlockchains,
 		invoiceUuid,
@@ -100,6 +102,12 @@
 		}, 3000);
 	};
 
+	const toPositiveNumber = (val: unknown, fallback = 0): number => {
+		if (!val) return fallback;
+		const num = parseFloat(String(val));
+		return Number.isFinite(num) && num > 0 ? num : fallback;
+	};
+
 	const queryWithoutAmount = () => {
 		const query = { ...route.query };
 		delete query.amount;
@@ -108,7 +116,8 @@
 
 	const updateQuery = () => {
 		const query = {
-			...queryWithoutAmount(),
+			...(isStaticInvoice.value ? route.query : queryWithoutAmount()),
+			...(isStaticInvoice.value && amount.value ? { amount: amount.value } : {}),
 			...(currentCurrency.value && { token: currentCurrency.value }),
 			...(currentChain.value && { chain: currentChain.value })
 		};
@@ -116,8 +125,15 @@
 	};
 
 	const getQueryParams = () => {
-		amount.value = invoice.value?.amount ?? null;
-		if (route.query.amount != null) void router.replace({ query: queryWithoutAmount() });
+		if (isStaticInvoice.value) {
+			amount.value = toPositiveNumber(
+				route.query.amount,
+				toPositiveNumber(invoice.value?.amount, toPositiveNumber(store.value?.minimal_payment, 1))
+			);
+		} else {
+			amount.value = invoice.value?.amount ?? null;
+			if (route.query.amount != null) void router.replace({ query: queryWithoutAmount() });
+		}
 		if (token && checkValidationCurrencyAndChain(token)) currentCurrency.value = token;
 		if (chain && checkValidationCurrencyAndChain(undefined, chain)) currentChain.value = chain;
 		if (currencyId && checkValidationCurrencyAndChain(undefined, undefined, currencyId)) {
@@ -153,7 +169,9 @@
 			if (newValue === PAYER_STEP.confirmation && [1, 2].includes(item.id)) item.isActive = false;
 			if (newValue === PAYER_STEP.result && [1, 2, 3].includes(item.id)) item.isActive = false;
 		});
-		router.push({ query: { ...queryWithoutAmount(), step: newValue } });
+		router.push({
+			query: { ...(isStaticInvoice.value ? route.query : queryWithoutAmount()), step: newValue }
+		});
 	});
 
 	watch(currentCurrencyChainId, (currencyChainId) => {
@@ -214,7 +232,15 @@
 					:transactions="transactionsConfirmed"
 					:amount="amount"
 					:fiat-currency="invoiceCurrency"
-				/>
+				>
+					<amount-editor
+						v-if="isStaticInvoice"
+						v-model:amount="amount"
+						size="lg"
+						:fiat-currency="invoiceCurrency"
+						:minimal-payment="store?.minimal_payment"
+					/>
+				</payer-form-sidebar>
 				<block-advertising v-if="isShowAdvertising" class="form__advertising" />
 			</div>
 		</step-transition>

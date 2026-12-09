@@ -84,6 +84,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	]);
 
 	const invoiceCurrency = computed<string>(() => invoice.value?.currency || store.value?.currency_id || "USD");
+	const isStaticInvoice = computed<boolean>(() => invoice.value?.type === "static");
 
 	const isShowAdvertising = computed<boolean>(() => !isPaymentStage(currentStep.value));
 	const isShowBlockLatestTransactions = computed<boolean>(() => {
@@ -375,6 +376,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		invoiceUuid,
 		invoice,
 		invoiceCurrency,
+		isStaticInvoice,
 		timeline,
 		isPoolingProgress,
 		rates,

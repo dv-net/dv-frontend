@@ -10,6 +10,7 @@
 	import PaymentTopBlock from "@pay-shared/components/payerForm/paymentTopBlock/PaymentTopBlock.vue";
 	import PaymentInfoBlock from "@pay-shared/components/payerForm/paymentInfoBlock/PaymentInfoBlock.vue";
 	import BannerInfo from "@pay-shared/components/payerForm/bannerInfo/BannerInfo.vue";
+	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
 	import { formatFiatAmount } from "@pay-shared/utils/helpers/fiat";
 
 	const payerFormStore = usePayerFormStore();
@@ -26,7 +27,8 @@
 		payerId,
 		store,
 		amount,
-		invoiceCurrency
+		invoiceCurrency,
+		isStaticInvoice
 	} = storeToRefs(payerFormStore);
 	const { getAmountRate } = payerFormStore;
 
@@ -107,7 +109,14 @@
 					@change-step="currentStep = $event"
 				>
 					<template #amount>
-						<span class="payment-amount">{{ formatFiatAmount(amount, invoiceCurrency) }}</span>
+						<amount-editor
+							v-if="isStaticInvoice"
+							v-model:amount="amount"
+							size="md"
+							:fiat-currency="invoiceCurrency"
+							:minimal-payment="store?.minimal_payment"
+						/>
+						<span v-else class="payment-amount">{{ formatFiatAmount(amount, invoiceCurrency) }}</span>
 					</template>
 				</payment-info-block>
 			</div>
