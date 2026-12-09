@@ -8,6 +8,8 @@ lerna-debug.log*
 node_modules
 .DS_Store
 package-lock.json
+pnpm-lock.yaml
+.pnpm-store
 dist
 dist-ssr
 dist-temp
