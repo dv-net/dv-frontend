@@ -10,7 +10,7 @@
 
 	const { isLoading, dictionary, hasNewVersion, systemVersions } = storeToRefs(useGeneralStore());
 	const { ownerData, isRootUser } = storeToRefs(useAuthStore());
-	const { openCloudAccountModal } = useAuthStore();
+	const { openCloudAccountModal, openTopUpModal } = useAuthStore();
 
 	const router = useRouter();
 	const frontendVersion: string = import.meta.env.VITE_APP_VERSION || "unknown";
@@ -34,9 +34,14 @@
 						<span class="body__content-amount">{{ formatDollars(ownerData.balance) }}</span>
 					</div>
 				</div>
-				<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" disabled>
-					{{ $t("Management") }}
-				</ui-button>
+				<div class="body__actions">
+					<ui-button class="w-full" mode="neutral" size="sm" left-icon-name="add-circle" @click="openTopUpModal">
+						{{ $t("Top up") }}
+					</ui-button>
+					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" disabled>
+						{{ $t("Management") }}
+					</ui-button>
+				</div>
 			</div>
 			<div v-else class="body">
 				<span class="body__descr">{{ $t("Connect your DV.net account to expand your capabilities") }}</span>
@@ -179,6 +184,11 @@
 					font-weight: 500;
 					line-height: 26px;
 				}
+			}
+			&__actions {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
 			}
 			&__descr {
 				color: rgba(164, 165, 177, 1);

@@ -6,6 +6,7 @@ import type {
 	INotificationsListResponse,
 	IOwnerDataResponse,
 	IResetPasswordRequest,
+	ITopUpAddressResponse,
 	ISignInRequest,
 	ISignUpRequest,
 	IUser2FaRequest,
@@ -86,6 +87,11 @@ export const postApiUser2FaResetInit = async () => {
 
 export const getApiOwnerData = async (): Promise<IOwnerDataResponse> => {
 	const resp = await api.get(`/dv-admin/console/owner-data`);
+	return resp.data.data;
+};
+
+export const getApiTopUpAddresses = async (): Promise<ITopUpAddressResponse[]> => {
+	const resp = await api.get(`/dv-admin/console/top-up-addresses`, { suppressNotify: true });
 	return resp.data.data;
 };
 

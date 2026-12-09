@@ -49,6 +49,7 @@ export const useAuthStore = defineStore("auth", () => {
 	const isCodeEntryMode = ref<boolean>(false);
 	const isShowMainLoader = ref<boolean>(false);
 	const isShowCloudAccountModal = ref<boolean>(false);
+	const isShowTopUpModal = ref<boolean>(false);
 
 	const isRootUser = computed<boolean>(() => {
 		if (!user.value) return false;
@@ -284,6 +285,10 @@ export const useAuthStore = defineStore("auth", () => {
 		isShowCloudAccountModal.value = true;
 	};
 
+	const openTopUpModal = () => {
+		isShowTopUpModal.value = true;
+	};
+
 	return {
 		user,
 		isLoading2fa,
@@ -298,6 +303,7 @@ export const useAuthStore = defineStore("auth", () => {
 		resetEmail,
 		isShowMainLoader,
 		isShowCloudAccountModal,
+		isShowTopUpModal,
 		isRootUser,
 		isTwoFaResetExpiresAt,
 		isLoadingDelete2Fa,
@@ -327,6 +333,7 @@ export const useAuthStore = defineStore("auth", () => {
 		getUser,
 		postUserEmailConfirmation,
 		openCloudAccountModal,
+		openTopUpModal,
 		setOwnerDataPolling
 	};
 });

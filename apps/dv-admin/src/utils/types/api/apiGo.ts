@@ -75,6 +75,12 @@ export interface IOwnerDataResponse {
 	owner_id: string;
 }
 
+export interface ITopUpAddressResponse {
+	currency_id: string;
+	blockchain: string;
+	address: string;
+}
+
 export interface IUser2FaRequest {
 	otp: string;
 }
