@@ -36,7 +36,7 @@
 						<lottie-player
 							class="content__loader"
 							:name="successAnimation ?? 'successfulPayment'"
-							:loop="!successAnimation"
+							:loop="false"
 						/>
 						<div class="content__inner">
 							<div class="content__title">{{ $t("Payment received successfully") }}!</div>
