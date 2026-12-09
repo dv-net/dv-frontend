@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+## [1.1.16] - 2026-12-09
+-
+
 ## [1.1.15] - 2026-12-07
 
 - change: truncate a long email on the expired password form and show it in the native title
