@@ -1,7 +1,6 @@
 <script setup lang="ts">
 	import PayerFormHeader from "@pay-shared/components/payerForm/payerFormHeader/PayerFormHeader.vue";
 	import PayerFormSidebar from "@pay-shared/components/payerForm/payerFormSidebar/PayerFormSidebar.vue";
-	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
 	import { useRoute, useRouter } from "vue-router";
 	import { type Component, computed, onMounted, onUnmounted, watch } from "vue";
 	import { usePayerFormStore } from "@pay-simple/stores/payerForm";
@@ -51,7 +50,6 @@
 	const router = useRouter();
 	const { t } = useI18n();
 
-	const price = route.query.amount as string | undefined;
 	const currencyId = route.query.currency as string | undefined;
 	const token = route.query.token as string | undefined;
 	const chain = route.query.chain as string | undefined;
@@ -102,16 +100,15 @@
 		}, 3000);
 	};
 
-	const toPositiveNumber = (val: unknown, fallback = 0): number => {
-		if (!val) return fallback;
-		const num = parseFloat(String(val));
-		return num > 0 ? num : fallback;
+	const queryWithoutAmount = () => {
+		const query = { ...route.query };
+		delete query.amount;
+		return query;
 	};
 
 	const updateQuery = () => {
 		const query = {
-			...route.query,
-			...(amount.value && { amount: amount.value }),
+			...queryWithoutAmount(),
 			...(currentCurrency.value && { token: currentCurrency.value }),
 			...(currentChain.value && { chain: currentChain.value })
 		};
@@ -119,10 +116,8 @@
 	};
 
 	const getQueryParams = () => {
-		amount.value = toPositiveNumber(
-			price,
-			toPositiveNumber(invoice.value?.amount, toPositiveNumber(store.value?.minimal_payment, 1))
-		);
+		amount.value = invoice.value?.amount ?? null;
+		if (route.query.amount != null) void router.replace({ query: queryWithoutAmount() });
 		if (token && checkValidationCurrencyAndChain(token)) currentCurrency.value = token;
 		if (chain && checkValidationCurrencyAndChain(undefined, chain)) currentChain.value = chain;
 		if (currencyId && checkValidationCurrencyAndChain(undefined, undefined, currencyId)) {
@@ -158,7 +153,7 @@
 			if (newValue === PAYER_STEP.confirmation && [1, 2].includes(item.id)) item.isActive = false;
 			if (newValue === PAYER_STEP.result && [1, 2, 3].includes(item.id)) item.isActive = false;
 		});
-		router.push({ query: { ...route.query, step: newValue } });
+		router.push({ query: { ...queryWithoutAmount(), step: newValue } });
 	});
 
 	watch(currentCurrencyChainId, (currencyChainId) => {
@@ -219,14 +214,7 @@
 					:transactions="transactionsConfirmed"
 					:amount="amount"
 					:fiat-currency="invoiceCurrency"
-				>
-					<amount-editor
-						v-model:amount="amount"
-						size="lg"
-						:fiat-currency="invoiceCurrency"
-						:minimal-payment="store?.minimal_payment"
-					/>
-				</payer-form-sidebar>
+				/>
 				<block-advertising v-if="isShowAdvertising" class="form__advertising" />
 			</div>
 		</step-transition>

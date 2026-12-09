@@ -10,7 +10,7 @@
 	import PaymentTopBlock from "@pay-shared/components/payerForm/paymentTopBlock/PaymentTopBlock.vue";
 	import PaymentInfoBlock from "@pay-shared/components/payerForm/paymentInfoBlock/PaymentInfoBlock.vue";
 	import BannerInfo from "@pay-shared/components/payerForm/bannerInfo/BannerInfo.vue";
-	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
+	import { formatFiatAmount } from "@pay-shared/utils/helpers/fiat";
 
 	const payerFormStore = usePayerFormStore();
 
@@ -107,12 +107,7 @@
 					@change-step="currentStep = $event"
 				>
 					<template #amount>
-						<amount-editor
-							v-model:amount="amount"
-							size="md"
-							:fiat-currency="invoiceCurrency"
-							:minimal-payment="store?.minimal_payment"
-						/>
+						<span class="payment-amount">{{ formatFiatAmount(amount, invoiceCurrency) }}</span>
 					</template>
 				</payment-info-block>
 			</div>
@@ -142,5 +137,12 @@
 			flex-direction: column;
 			gap: 20px;
 		}
+	}
+
+	.payment-amount {
+		color: $main-text-link-and-price-color;
+		font-size: 24px;
+		font-weight: 600;
+		line-height: 32px;
 	}
 </style>
