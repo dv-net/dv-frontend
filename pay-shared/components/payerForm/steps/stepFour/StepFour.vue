@@ -28,7 +28,7 @@
 		formattedFiatAmount: string;
 	}>();
 
-	const { formattedTime, counter } = useTimer(currentTransaction?.created_at);
+	const { formattedTime, counter } = useTimer(() => currentTransaction?.created_at);
 
 	const confirmations = computed<number>(() => {
 		if (!currentTransaction) return 0;

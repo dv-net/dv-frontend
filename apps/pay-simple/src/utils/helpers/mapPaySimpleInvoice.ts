@@ -94,13 +94,12 @@ export const mapPaySimpleInvoiceToPayerResponse = (data: IPaySimpleInvoiceRespon
 
 /** Map light-backend payment details → pay form transaction shape. */
 export const mapPaySimplePaymentToTransaction = (
-	payment: IPaySimplePaymentDetails,
-	createdAt?: string
+	payment: IPaySimplePaymentDetails
 ): IWalletTransactionResponse => ({
 	amount: payment.amount,
 	amount_usd: payment.fiat_amount,
 	fiat_currency: payment.fiat_currency,
-	created_at: createdAt || new Date().toISOString(),
+	created_at: payment.created_at,
 	currency_code: payment.currency_code,
 	hash: payment.hash,
 	type: "deposit",

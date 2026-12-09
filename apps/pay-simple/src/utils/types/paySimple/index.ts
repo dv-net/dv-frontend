@@ -69,6 +69,7 @@ export interface IPaySimplePaymentDetails {
 	is_native: boolean;
 	contract_address: string | null;
 	sort_order?: number | null;
+	created_at: string;
 }
 
 export interface IPaySimpleInvoiceStatusResponse {

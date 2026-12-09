@@ -189,17 +189,24 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 			const data = await getApiInvoiceStatus(uuid);
 			syncInvoiceStatus(data.invoice.status);
 
-			const createdAt = invoice.value?.created_at;
 			transactionsConfirmed.value = data.confirmed.map((payment) => {
-				const mapped = mapPaySimplePaymentToTransaction(payment, createdAt);
+				const mapped = mapPaySimplePaymentToTransaction(payment);
 				return {
 					...mapped,
 					is_less_than_1_hour: isLessThan1Hour(mapped.created_at, new Date().toISOString())
 				};
 			});
 			transactionsUnconfirmed.value = data.unconfirmed.map((payment) =>
-				mapPaySimplePaymentToTransaction(payment, createdAt)
+				mapPaySimplePaymentToTransaction(payment)
 			);
+
+			const currentHash = currentTransaction.value?.hash;
+			if (currentHash) {
+				const fresh =
+					transactionsUnconfirmed.value.find((item) => item.hash === currentHash) ??
+					transactionsConfirmed.value.find((item) => item.hash === currentHash);
+				if (fresh) currentTransaction.value = fresh;
+			}
 
 			if (data.invoice.status === "cancelled" || data.invoice.status === "expired") {
 				finishWithFailure();
