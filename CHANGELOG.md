@@ -3,7 +3,11 @@
 ## [Unreleased]
 
 ## [1.1.16] - 2026-12-09
--
+
+- feat: top up the account balance from a modal
+- feat: open the invoice only on an allowed shop host [DNS-415]
+- feat: keep the invoice amount fixed on the simple payment form [DNS-390]
+- change: translate the unknown processing address when the node is down
 
 ## [1.1.15] - 2026-12-07
 
