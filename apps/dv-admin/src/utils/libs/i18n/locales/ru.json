@@ -916,6 +916,7 @@
 	"Unauthenticated": "Требуется авторизация",
 	"Unban": "Разбанить",
 	"Unconfirmed": "Не подтверждено",
+	"unknown": "Неизвестно",
 	"Unknown error": "Неизвестная ошибка",
 	"Unprocessable Entity": "Некорректные данные",
 	"Update": {

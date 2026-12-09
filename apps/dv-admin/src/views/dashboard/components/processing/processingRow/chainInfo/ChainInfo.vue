@@ -32,7 +32,7 @@
 					:currency-id="data.currency.id"
 					size-icon="sm"
 				/>
-				<span v-else>unknown</span>
+				<span v-else>{{ $t("unknown") }}</span>
 			</div>
 		</div>
 	</div>
