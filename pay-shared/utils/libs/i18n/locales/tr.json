@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adres, yatırma işleminin göndericisi değil",
   "To another address": "Başka bir adrese",
   "To the sender address": "Gönderen adresine",
-  "You can request a refund yourself by pressing «Refund the funds»": "«Fonları iade et» düğmesine basarak kendiniz iade talep edebilirsiniz"
+  "You can request a refund yourself by pressing «Refund the funds»": "«Fonları iade et» düğmesine basarak kendiniz iade talep edebilirsiniz",
+  "Invoice cancelled": "Fatura iptal edildi",
+  "Invoice cancelled description": "Bu fatura iptal edildi ve artık ödeme kabul etmiyor. Hâlâ ödeme yapmak istiyorsanız mağazayla iletişime geçin",
+  "Invoice expired description": "Bu fatura artık ödeme kabul etmiyor. Ödeme yapmak için mağazaya dönün ve yeni bir fatura oluşturun",
+  "Left to pay": "Ödenecek kalan",
+  "Partial payment description": "{total} tutarından {paid} aldık. Ödemeyi tamamlamak için kalan tutarı ödeyin",
+  "Payment partially received": "Ödeme kısmen alındı",
+  "Payment time has expired": "Ödeme süresi doldu",
+  "Return to store": "Mağazaya dön",
+  "This payment page is not available at this address": "Bu ödeme sayfası bu adreste mevcut değil"
 }

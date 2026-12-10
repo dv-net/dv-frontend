@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adressen är inte en avsändare av insättningen",
   "To another address": "Till en annan adress",
   "To the sender address": "Till avsändaradressen",
-  "You can request a refund yourself by pressing «Refund the funds»": "Du kan själv begära en återbetalning genom att trycka på «Återbetala pengarna»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Du kan själv begära en återbetalning genom att trycka på «Återbetala pengarna»",
+  "Invoice cancelled": "Faktura annullerad",
+  "Invoice cancelled description": "Denna faktura har annullerats och accepterar inte längre betalningar. Kontakta butiken om du fortfarande vill betala",
+  "Invoice expired description": "Denna faktura tar inte längre emot betalningar. För att betala, gå tillbaka till butiken och skapa en ny faktura",
+  "Left to pay": "Kvar att betala",
+  "Partial payment description": "Vi har tagit emot {paid} av {total}. Betala det återstående beloppet för att slutföra betalningen",
+  "Payment partially received": "Betalning delvis mottagen",
+  "Payment time has expired": "Betalningstiden har gått ut",
+  "Return to store": "Återgå till butiken",
+  "This payment page is not available at this address": "Den här betalningssidan är inte tillgänglig på den här adressen"
 }

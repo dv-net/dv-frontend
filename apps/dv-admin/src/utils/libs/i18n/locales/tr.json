@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net hesabı bağlandı",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Onay kodu almak için id.dv.net hesabınızın e-posta adresini girin",
   "Link cloud account": "id.dv.net hesabını bağla",
-  "Link id.dv.net account": "id.dv.net hesabını bağla"
+  "Link id.dv.net account": "id.dv.net hesabını bağla",
+  "cloud account is not linked": "DV.net hesabı bağlı değil",
+  "cloud account is unavailable": "DV.net hesabı kullanılamıyor. Daha sonra tekrar deneyin",
+  "No top-up addresses yet": "Henüz yükleme adresi yok",
+  "Send funds to one of these addresses to top up your balance": "Bakiyenizi doldurmak için bu adreslerden birine para gönderin",
+  "Top up": "Bakiye yükle",
+  "Top up balance": "Bakiye yükle",
+  "Try again": "Tekrar deneyin",
+  "unknown": "bilinmiyor"
 }

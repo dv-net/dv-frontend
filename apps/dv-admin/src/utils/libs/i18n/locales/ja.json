@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.netアカウントがリンクされました",
   "Enter the email of your id.dv.net account to receive a confirmation code": "確認コードを受け取るには、id.dv.netアカウントのメールアドレスを入力してください",
   "Link cloud account": "id.dv.netアカウントを連携",
-  "Link id.dv.net account": "id.dv.netアカウントを連携"
+  "Link id.dv.net account": "id.dv.netアカウントを連携",
+  "cloud account is not linked": "DV.netアカウントがリンクされていません",
+  "cloud account is unavailable": "DV.net アカウントは利用できません。後でもう一度お試しください",
+  "No top-up addresses yet": "まだトップアップアドレスがありません",
+  "Send funds to one of these addresses to top up your balance": "残高をチャージするには、これらのアドレスのいずれかに資金を送金してください",
+  "Top up": "チャージ",
+  "Top up balance": "残高をチャージ",
+  "Try again": "もう一度お試しください",
+  "unknown": "不明"
 }

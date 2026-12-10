@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "A cím nem a befizetés küldője",
   "To another address": "Másik címre",
   "To the sender address": "A feladó címére",
-  "You can request a refund yourself by pressing «Refund the funds»": "A «Pénzeszközök visszatérítése» gomb megnyomásával saját maga is kérhet visszatérítést"
+  "You can request a refund yourself by pressing «Refund the funds»": "A «Pénzeszközök visszatérítése» gomb megnyomásával saját maga is kérhet visszatérítést",
+  "Invoice cancelled": "Számla törölve",
+  "Invoice cancelled description": "Ez a számla törölve lett, és már nem fogad fizetéseket. Vedd fel a kapcsolatot az üzlettel, ha továbbra is fizetni szeretnél",
+  "Invoice expired description": "Ez a számla már nem fogad fizetéseket. A fizetéshez térjen vissza az áruházba, és hozzon létre egy új számlát",
+  "Left to pay": "Még fizetendő",
+  "Partial payment description": "Megkaptuk a(z) {paid} összeget a(z) {total} összegből. Fizesse ki a fennmaradó összeget a fizetés befejezéséhez",
+  "Payment partially received": "Fizetés részben beérkezett",
+  "Payment time has expired": "A fizetési idő lejárt",
+  "Return to store": "Vissza az üzletbe",
+  "This payment page is not available at this address": "Ez a fizetési oldal nem érhető el ezen a címen"
 }

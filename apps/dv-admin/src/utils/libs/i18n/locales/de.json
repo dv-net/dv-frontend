@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-Konto verknüpft",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Geben Sie die E-Mail-Adresse Ihres id.dv.net-Kontos ein, um einen Bestätigungscode zu erhalten",
   "Link cloud account": "id.dv.net-Konto verknüpfen",
-  "Link id.dv.net account": "id.dv.net-Konto verknüpfen"
+  "Link id.dv.net account": "id.dv.net-Konto verknüpfen",
+  "cloud account is not linked": "DV.net-Konto ist nicht verknüpft",
+  "cloud account is unavailable": "Das DV.net-Konto ist nicht verfügbar. Versuchen Sie es später erneut",
+  "No top-up addresses yet": "Noch keine Aufladeadressen vorhanden",
+  "Send funds to one of these addresses to top up your balance": "Senden Sie Mittel an eine dieser Adressen, um Ihr Guthaben aufzuladen",
+  "Top up": "Aufladen",
+  "Top up balance": "Guthaben aufladen",
+  "Try again": "Erneut versuchen",
+  "unknown": "unbekannt"
 }

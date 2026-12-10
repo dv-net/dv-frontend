@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adrese nav depozīta sūtītājs",
   "To another address": "Uz citu adresi",
   "To the sender address": "Uz sūtītāja adresi",
-  "You can request a refund yourself by pressing «Refund the funds»": "Jūs varat patstāvīgi pieprasīt atmaksu, nospiežot «Atmaksāt līdzekļus»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Jūs varat patstāvīgi pieprasīt atmaksu, nospiežot «Atmaksāt līdzekļus»",
+  "Invoice cancelled": "Rēķins atcelts",
+  "Invoice cancelled description": "Šis rēķins tika atcelts un vairs nepieņem maksājumus. Sazinieties ar veikalu, ja joprojām vēlaties maksāt",
+  "Invoice expired description": "Šis rēķins vairs nepieņem maksājumus. Lai samaksātu, atgriezieties veikalā un izveidojiet jaunu rēķinu",
+  "Left to pay": "Atlicis samaksāt",
+  "Partial payment description": "Mēs saņēmām {paid} no {total}. Samaksājiet atlikušo summu, lai pabeigtu maksājumu",
+  "Payment partially received": "Maksājums daļēji saņemts",
+  "Payment time has expired": "Maksājuma laiks ir beidzies",
+  "Return to store": "Atgriezties veikalā",
+  "This payment page is not available at this address": "Šī maksājuma lapa šajā adresē nav pieejama"
 }

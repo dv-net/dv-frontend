@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "ঠিকানাটি ডিপোজিটের প্রেরক নয়",
   "To another address": "অন্য ঠিকানায়",
   "To the sender address": "প্রেরকের ঠিকানায়",
-  "You can request a refund yourself by pressing «Refund the funds»": "আপনি «তহবিল রিফান্ড করুন» চাপ দিয়ে নিজেই রিফান্ডের অনুরোধ করতে পারেন"
+  "You can request a refund yourself by pressing «Refund the funds»": "আপনি «তহবিল রিফান্ড করুন» চাপ দিয়ে নিজেই রিফান্ডের অনুরোধ করতে পারেন",
+  "Invoice cancelled": "ইনভয়েস বাতিল করা হয়েছে",
+  "Invoice cancelled description": "এই ইনভয়েসটি বাতিল করা হয়েছে এবং আর পেমেন্ট গ্রহণ করে না। আপনি এখনও পেমেন্ট করতে চাইলে স্টোরের সাথে যোগাযোগ করুন",
+  "Invoice expired description": "এই ইনভয়েসটি আর পেমেন্ট গ্রহণ করছে না। পেমেন্ট করতে, স্টোরে ফিরে যান এবং একটি নতুন ইনভয়েস তৈরি করুন",
+  "Left to pay": "পরিশোধ করতে বাকি",
+  "Partial payment description": "আমরা {total}-এর মধ্যে {paid} পেয়েছি। পেমেন্ট সম্পূর্ণ করতে বাকি পরিমাণ পরিশোধ করুন",
+  "Payment partially received": "পেমেন্ট আংশিকভাবে প্রাপ্ত হয়েছে",
+  "Payment time has expired": "পেমেন্টের সময় শেষ হয়ে গেছে",
+  "Return to store": "স্টোরে ফিরে যান",
+  "This payment page is not available at this address": "এই পেমেন্ট পেজটি এই ঠিকানায় উপলব্ধ নয়"
 }

@@ -1033,5 +1033,13 @@
   "Cloud account linked": "akaunti ya id.dv.net imeunganishwa",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Ingiza barua pepe ya akaunti yako ya id.dv.net ili kupokea msimbo wa uthibitisho",
   "Link cloud account": "Unganisha akaunti ya id.dv.net",
-  "Link id.dv.net account": "Unganisha akaunti ya id.dv.net"
+  "Link id.dv.net account": "Unganisha akaunti ya id.dv.net",
+  "cloud account is not linked": "Akaunti ya DV.net haijaunganishwa",
+  "cloud account is unavailable": "Akaunti ya DV.net haipatikani. Jaribu tena baadaye",
+  "No top-up addresses yet": "Bado hakuna anwani za kuongeza salio",
+  "Send funds to one of these addresses to top up your balance": "Tuma fedha kwa mojawapo ya anwani hizi ili kuongeza salio lako",
+  "Top up": "Ongeza salio",
+  "Top up balance": "Ongeza salio",
+  "Try again": "Jaribu tena",
+  "unknown": "haijulikani"
 }

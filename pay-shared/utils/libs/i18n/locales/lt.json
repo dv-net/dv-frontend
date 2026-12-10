@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adresas nėra depozito siuntėjas",
   "To another address": "Į kitą adresą",
   "To the sender address": "Į siuntėjo adresą",
-  "You can request a refund yourself by pressing «Refund the funds»": "Galite savarankiškai pateikti lėšų grąžinimo užklausą paspausdami «Grąžinti lėšas»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Galite savarankiškai pateikti lėšų grąžinimo užklausą paspausdami «Grąžinti lėšas»",
+  "Invoice cancelled": "Sąskaita faktūra atšaukta",
+  "Invoice cancelled description": "Ši sąskaita buvo atšaukta ir mokėjimų nebepriima. Jei vis dar norite sumokėti, susisiekite su parduotuve",
+  "Invoice expired description": "Ši sąskaita nebepriima mokėjimų. Norėdami sumokėti, grįžkite į parduotuvę ir sukurkite naują sąskaitą",
+  "Left to pay": "Liko sumokėti",
+  "Partial payment description": "Gavome {paid} iš {total}. Sumokėkite likusią sumą, kad užbaigtumėte mokėjimą",
+  "Payment partially received": "Mokėjimas iš dalies gautas",
+  "Payment time has expired": "Mokėjimo laikas baigėsi",
+  "Return to store": "Grįžti į parduotuvę",
+  "This payment page is not available at this address": "Šis mokėjimo puslapis šiuo adresu nepasiekiamas"
 }

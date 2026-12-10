@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Aadress ei ole sissemakse saatja",
   "To another address": "Teisele aadressile",
   "To the sender address": "Saatja aadressile",
-  "You can request a refund yourself by pressing «Refund the funds»": "Saate ise tagasimakset taotleda, vajutades nuppu «Tagasta raha»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Saate ise tagasimakset taotleda, vajutades nuppu «Tagasta raha»",
+  "Invoice cancelled": "Arve tühistatud",
+  "Invoice cancelled description": "See arve tühistati ja see ei võta enam makseid vastu. Kui soovid siiski maksta, võta poega ühendust",
+  "Invoice expired description": "See arve ei võta enam makseid vastu. Maksmiseks naaske poodi ja looge uus arve",
+  "Left to pay": "Jäänud tasuda",
+  "Partial payment description": "Oleme saanud {paid} summast {total}. Makse lõpuleviimiseks tasuge ülejäänud summa",
+  "Payment partially received": "Makse osaliselt laekunud",
+  "Payment time has expired": "Makse aeg on aegunud",
+  "Return to store": "Tagasi poodi",
+  "This payment page is not available at this address": "See makseleht ei ole sellel aadressil saadaval"
 }

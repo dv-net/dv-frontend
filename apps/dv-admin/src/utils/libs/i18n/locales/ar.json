@@ -1033,5 +1033,13 @@
   "Cloud account linked": "تم ربط حساب id.dv.net",
   "Enter the email of your id.dv.net account to receive a confirmation code": "أدخل البريد الإلكتروني لحسابك على id.dv.net لتلقي رمز التأكيد",
   "Link cloud account": "ربط حساب id.dv.net",
-  "Link id.dv.net account": "ربط حساب id.dv.net"
+  "Link id.dv.net account": "ربط حساب id.dv.net",
+  "cloud account is not linked": "حساب DV.net غير مرتبط",
+  "cloud account is unavailable": "حساب DV.net غير متاح. حاول مرة أخرى لاحقًا",
+  "No top-up addresses yet": "لا توجد عناوين لإعادة الشحن بعد",
+  "Send funds to one of these addresses to top up your balance": "أرسل الأموال إلى أحد هذه العناوين لشحن رصيدك",
+  "Top up": "شحن الرصيد",
+  "Top up balance": "شحن الرصيد",
+  "Try again": "حاول مرة أخرى",
+  "unknown": "غير معروف"
 }

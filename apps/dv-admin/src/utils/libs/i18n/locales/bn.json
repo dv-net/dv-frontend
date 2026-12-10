@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net অ্যাকাউন্ট লিঙ্ক করা হয়েছে",
   "Enter the email of your id.dv.net account to receive a confirmation code": "নিশ্চিতকরণ কোড পেতে আপনার id.dv.net অ্যাকাউন্টের ইমেল লিখুন",
   "Link cloud account": "id.dv.net অ্যাকাউন্ট লিঙ্ক করুন",
-  "Link id.dv.net account": "id.dv.net অ্যাকাউন্ট লিঙ্ক করুন"
+  "Link id.dv.net account": "id.dv.net অ্যাকাউন্ট লিঙ্ক করুন",
+  "cloud account is not linked": "DV.net অ্যাকাউন্ট লিঙ্ক করা নেই",
+  "cloud account is unavailable": "DV.net অ্যাকাউন্ট উপলভ্য নয়। পরে আবার চেষ্টা করুন",
+  "No top-up addresses yet": "এখনও কোনো টপ-আপ ঠিকানা নেই",
+  "Send funds to one of these addresses to top up your balance": "আপনার ব্যালেন্স টপ আপ করতে এই ঠিকানাগুলোর যেকোনো একটিতে তহবিল পাঠান",
+  "Top up": "টপ আপ",
+  "Top up balance": "ব্যালেন্স টপ আপ করুন",
+  "Try again": "আবার চেষ্টা করুন",
+  "unknown": "অজানা"
 }

@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Địa chỉ này không phải là người gửi khoản nạp",
   "To another address": "Đến một địa chỉ khác",
   "To the sender address": "Đến địa chỉ người gửi",
-  "You can request a refund yourself by pressing «Refund the funds»": "Bạn có thể tự yêu cầu hoàn tiền bằng cách nhấn «Hoàn lại tiền»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Bạn có thể tự yêu cầu hoàn tiền bằng cách nhấn «Hoàn lại tiền»",
+  "Invoice cancelled": "Hóa đơn đã bị hủy",
+  "Invoice cancelled description": "Hóa đơn này đã bị hủy và không còn chấp nhận thanh toán. Liên hệ với cửa hàng nếu bạn vẫn muốn thanh toán",
+  "Invoice expired description": "Hóa đơn này không còn chấp nhận thanh toán. Để thanh toán, hãy quay lại cửa hàng và tạo hóa đơn mới",
+  "Left to pay": "Còn phải thanh toán",
+  "Partial payment description": "Chúng tôi đã nhận được {paid} trong tổng số {total}. Thanh toán số tiền còn lại để hoàn tất khoản thanh toán",
+  "Payment partially received": "Khoản thanh toán đã được nhận một phần",
+  "Payment time has expired": "Thời gian thanh toán đã hết hạn",
+  "Return to store": "Quay lại cửa hàng",
+  "This payment page is not available at this address": "Trang thanh toán này không khả dụng tại địa chỉ này"
 }

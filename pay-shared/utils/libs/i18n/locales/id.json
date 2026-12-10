@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Alamat tersebut bukan pengirim deposit",
   "To another address": "Ke alamat lain",
   "To the sender address": "Ke alamat pengirim",
-  "You can request a refund yourself by pressing «Refund the funds»": "Anda dapat meminta pengembalian dana sendiri dengan menekan «Kembalikan dana»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Anda dapat meminta pengembalian dana sendiri dengan menekan «Kembalikan dana»",
+  "Invoice cancelled": "Invoice dibatalkan",
+  "Invoice cancelled description": "Invoice ini telah dibatalkan dan tidak lagi menerima pembayaran. Hubungi toko jika Anda masih ingin membayar",
+  "Invoice expired description": "Faktur ini tidak lagi menerima pembayaran. Untuk membayar, kembali ke toko dan buat faktur baru",
+  "Left to pay": "Sisa yang harus dibayar",
+  "Partial payment description": "Kami menerima {paid} dari {total}. Bayar jumlah yang tersisa untuk menyelesaikan pembayaran",
+  "Payment partially received": "Pembayaran diterima sebagian",
+  "Payment time has expired": "Waktu pembayaran telah kedaluwarsa",
+  "Return to store": "Kembali ke toko",
+  "This payment page is not available at this address": "Halaman pembayaran ini tidak tersedia di alamat ini"
 }

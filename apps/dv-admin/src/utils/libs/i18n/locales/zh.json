@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net 账户已关联",
   "Enter the email of your id.dv.net account to receive a confirmation code": "输入您的 id.dv.net 账户邮箱以接收确认码",
   "Link cloud account": "关联 id.dv.net 账户",
-  "Link id.dv.net account": "关联 id.dv.net 账户"
+  "Link id.dv.net account": "关联 id.dv.net 账户",
+  "cloud account is not linked": "DV.net 账户未关联",
+  "cloud account is unavailable": "DV.net 账户不可用。请稍后重试",
+  "No top-up addresses yet": "尚无充值地址",
+  "Send funds to one of these addresses to top up your balance": "向以下任一地址发送资金，以充值您的余额",
+  "Top up": "充值",
+  "Top up balance": "充值余额",
+  "Try again": "重试",
+  "unknown": "未知"
 }

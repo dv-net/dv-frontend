@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Osoite ei ole talletuksen lähettäjä",
   "To another address": "Toiseen osoitteeseen",
   "To the sender address": "Lähettäjän osoitteeseen",
-  "You can request a refund yourself by pressing «Refund the funds»": "Voit pyytää palautusta itse painamalla «Palauta varat»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Voit pyytää palautusta itse painamalla «Palauta varat»",
+  "Invoice cancelled": "Lasku peruutettu",
+  "Invoice cancelled description": "Tämä lasku on peruttu eikä se enää hyväksy maksuja. Ota yhteyttä kauppaan, jos haluat edelleen maksaa",
+  "Invoice expired description": "Tämä lasku ei enää hyväksy maksuja. Maksaaksesi palaa kauppaan ja luo uusi lasku",
+  "Left to pay": "Jäljellä maksettavaa",
+  "Partial payment description": "Olemme vastaanottaneet {paid} / {total}. Maksa jäljellä oleva summa suorittaaksesi maksun loppuun",
+  "Payment partially received": "Maksu vastaanotettu osittain",
+  "Payment time has expired": "Maksuaika on umpeutunut",
+  "Return to store": "Palaa kauppaan",
+  "This payment page is not available at this address": "Tämä maksusivu ei ole saatavilla tässä osoitteessa"
 }

@@ -1033,5 +1033,13 @@
   "Cloud account linked": "tài khoản id.dv.net đã được liên kết",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Nhập email của tài khoản id.dv.net của bạn để nhận mã xác nhận",
   "Link cloud account": "Liên kết tài khoản id.dv.net",
-  "Link id.dv.net account": "Liên kết tài khoản id.dv.net"
+  "Link id.dv.net account": "Liên kết tài khoản id.dv.net",
+  "cloud account is not linked": "Tài khoản DV.net chưa được liên kết",
+  "cloud account is unavailable": "Tài khoản DV.net không khả dụng. Hãy thử lại sau",
+  "No top-up addresses yet": "Chưa có địa chỉ nạp tiền nào",
+  "Send funds to one of these addresses to top up your balance": "Gửi tiền đến một trong các địa chỉ này để nạp số dư của bạn",
+  "Top up": "Nạp tiền",
+  "Top up balance": "Nạp số dư",
+  "Try again": "Thử lại",
+  "unknown": "không xác định"
 }

@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "L'indirizzo non è un mittente del deposito",
   "To another address": "A un altro indirizzo",
   "To the sender address": "All'indirizzo del mittente",
-  "You can request a refund yourself by pressing «Refund the funds»": "Puoi richiedere un rimborso autonomamente premendo «Rimborsa i fondi»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Puoi richiedere un rimborso autonomamente premendo «Rimborsa i fondi»",
+  "Invoice cancelled": "Fattura annullata",
+  "Invoice cancelled description": "Questa fattura è stata annullata e non accetta più pagamenti. Contatta il negozio se vuoi ancora pagare",
+  "Invoice expired description": "Questa fattura non accetta più pagamenti. Per pagare, torna al negozio e crea una nuova fattura",
+  "Left to pay": "Rimanente da pagare",
+  "Partial payment description": "Abbiamo ricevuto {paid} di {total}. Paga l'importo rimanente per completare il pagamento",
+  "Payment partially received": "Pagamento parzialmente ricevuto",
+  "Payment time has expired": "Il tempo per il pagamento è scaduto",
+  "Return to store": "Torna al negozio",
+  "This payment page is not available at this address": "Questa pagina di pagamento non è disponibile a questo indirizzo"
 }

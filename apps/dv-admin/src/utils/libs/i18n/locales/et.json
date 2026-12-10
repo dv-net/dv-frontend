@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net konto lingitud",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Sisestage oma id.dv.net konto e-posti aadress, et saada kinnituskood",
   "Link cloud account": "Seo id.dv.net konto",
-  "Link id.dv.net account": "Seo id.dv.net konto"
+  "Link id.dv.net account": "Seo id.dv.net konto",
+  "cloud account is not linked": "DV.net konto ei ole lingitud",
+  "cloud account is unavailable": "DV.net konto pole saadaval. Proovige hiljem uuesti",
+  "No top-up addresses yet": "Sissemakse aadresse pole veel",
+  "Send funds to one of these addresses to top up your balance": "Saldo täiendamiseks saatke vahendid ühele neist aadressidest",
+  "Top up": "Täienda",
+  "Top up balance": "Täienda saldot",
+  "Try again": "Proovi uuesti",
+  "unknown": "tundmatu"
 }

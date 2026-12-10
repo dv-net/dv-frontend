@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net акаунтът е свързан",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Въведете имейла на вашия акаунт в id.dv.net, за да получите код за потвърждение",
   "Link cloud account": "Свързване на акаунт в id.dv.net",
-  "Link id.dv.net account": "Свързване на акаунт в id.dv.net"
+  "Link id.dv.net account": "Свързване на акаунт в id.dv.net",
+  "cloud account is not linked": "Акаунтът в DV.net не е свързан",
+  "cloud account is unavailable": "DV.net акаунтът е недостъпен. Опитайте отново по-късно",
+  "No top-up addresses yet": "Все още няма адреси за зареждане",
+  "Send funds to one of these addresses to top up your balance": "Изпратете средства към един от тези адреси, за да попълните баланса си",
+  "Top up": "Зареди",
+  "Top up balance": "Попълване на баланс",
+  "Try again": "Опитайте отново",
+  "unknown": "неизвестно"
 }

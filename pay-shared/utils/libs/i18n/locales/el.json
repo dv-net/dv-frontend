@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Η διεύθυνση δεν είναι αποστολέας της κατάθεσης",
   "To another address": "Σε άλλη διεύθυνση",
   "To the sender address": "Στη διεύθυνση του αποστολέα",
-  "You can request a refund yourself by pressing «Refund the funds»": "Μπορείτε να ζητήσετε επιστροφή χρημάτων μόνοι σας πατώντας «Επιστροφή των χρημάτων»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Μπορείτε να ζητήσετε επιστροφή χρημάτων μόνοι σας πατώντας «Επιστροφή των χρημάτων»",
+  "Invoice cancelled": "Το τιμολόγιο ακυρώθηκε",
+  "Invoice cancelled description": "Αυτό το τιμολόγιο ακυρώθηκε και δεν δέχεται πλέον πληρωμές. Επικοινωνήστε με το κατάστημα αν εξακολουθείτε να θέλετε να πληρώσετε",
+  "Invoice expired description": "Αυτό το τιμολόγιο δεν δέχεται πλέον πληρωμές. Για να πληρώσετε, επιστρέψτε στο κατάστημα και δημιουργήστε ένα νέο τιμολόγιο",
+  "Left to pay": "Απομένει προς πληρωμή",
+  "Partial payment description": "Λάβαμε {paid} από {total}. Πληρώστε το υπόλοιπο ποσό για να ολοκληρώσετε την πληρωμή",
+  "Payment partially received": "Η πληρωμή ελήφθη μερικώς",
+  "Payment time has expired": "Ο χρόνος πληρωμής έχει λήξει",
+  "Return to store": "Επιστροφή στο κατάστημα",
+  "This payment page is not available at this address": "Αυτή η σελίδα πληρωμής δεν είναι διαθέσιμη σε αυτήν τη διεύθυνση"
 }

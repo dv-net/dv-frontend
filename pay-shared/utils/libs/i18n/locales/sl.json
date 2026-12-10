@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Naslov ni pošiljatelj pologa",
   "To another address": "Na drug naslov",
   "To the sender address": "Na naslov pošiljatelja",
-  "You can request a refund yourself by pressing «Refund the funds»": "Vračilo lahko zahtevate sami s pritiskom na «Vrni sredstva»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Vračilo lahko zahtevate sami s pritiskom na «Vrni sredstva»",
+  "Invoice cancelled": "Račun preklican",
+  "Invoice cancelled description": "Ta račun je bil preklican in ne sprejema več plačil. Če še vedno želite plačati, se obrnite na trgovino.",
+  "Invoice expired description": "Ta račun ne sprejema več plačil. Za plačilo se vrnite v trgovino in ustvarite nov račun",
+  "Left to pay": "Še za plačilo",
+  "Partial payment description": "Prejeli smo {paid} od {total}. Plačajte preostali znesek za dokončanje plačila",
+  "Payment partially received": "Plačilo delno prejeto",
+  "Payment time has expired": "Čas za plačilo je potekel",
+  "Return to store": "Nazaj v trgovino",
+  "This payment page is not available at this address": "Ta plačilna stran ni na voljo na tem naslovu"
 }

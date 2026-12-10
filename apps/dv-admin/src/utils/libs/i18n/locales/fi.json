@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-tili linkitetty",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Syötä id.dv.net-tilisi sähköpostiosoite saadaksesi vahvistuskoodin",
   "Link cloud account": "Yhdistä id.dv.net-tili",
-  "Link id.dv.net account": "Yhdistä id.dv.net-tili"
+  "Link id.dv.net account": "Yhdistä id.dv.net-tili",
+  "cloud account is not linked": "DV.net-tiliä ei ole linkitetty",
+  "cloud account is unavailable": "DV.net-tili ei ole käytettävissä. Yritä myöhemmin uudelleen",
+  "No top-up addresses yet": "Ei vielä talletusosoitteita",
+  "Send funds to one of these addresses to top up your balance": "Lähetä varoja johonkin näistä osoitteista täydentääksesi saldoasi",
+  "Top up": "Lisää saldoa",
+  "Top up balance": "Lisää saldoa",
+  "Try again": "Yritä uudelleen",
+  "unknown": "tuntematon"
 }

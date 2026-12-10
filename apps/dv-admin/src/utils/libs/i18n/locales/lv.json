@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net konts saistīts",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Ievadiet sava id.dv.net konta e-pasta adresi, lai saņemtu apstiprinājuma kodu",
   "Link cloud account": "Saistīt id.dv.net kontu",
-  "Link id.dv.net account": "Saistīt id.dv.net kontu"
+  "Link id.dv.net account": "Saistīt id.dv.net kontu",
+  "cloud account is not linked": "DV.net konts nav piesaistīts",
+  "cloud account is unavailable": "DV.net konts nav pieejams. Mēģiniet vēlāk vēlreiz",
+  "No top-up addresses yet": "Vēl nav papildināšanas adrešu",
+  "Send funds to one of these addresses to top up your balance": "Nosūtiet līdzekļus uz vienu no šīm adresēm, lai papildinātu savu bilanci",
+  "Top up": "Papildināt",
+  "Top up balance": "Papildināt bilanci",
+  "Try again": "Mēģiniet vēlreiz",
+  "unknown": "nezināms"
 }

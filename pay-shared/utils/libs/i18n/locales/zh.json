@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "该地址不是该笔充值的发送方",
   "To another address": "到另一个地址",
   "To the sender address": "至发送方地址",
-  "You can request a refund yourself by pressing «Refund the funds»": "您可以点击“退还资金”自行申请退款"
+  "You can request a refund yourself by pressing «Refund the funds»": "您可以点击“退还资金”自行申请退款",
+  "Invoice cancelled": "账单已取消",
+  "Invoice cancelled description": "该发票已被取消，不再接受付款。如果您仍想付款，请联系商家",
+  "Invoice expired description": "此发票不再接受付款。要付款，请返回商店并创建新发票",
+  "Left to pay": "剩余待支付",
+  "Partial payment description": "我们已收到 {total} 中的 {paid}。请支付剩余金额以完成付款",
+  "Payment partially received": "已部分收到付款",
+  "Payment time has expired": "支付时间已过期",
+  "Return to store": "返回商店",
+  "This payment page is not available at this address": "此付款页面在此地址不可用"
 }

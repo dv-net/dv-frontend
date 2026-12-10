@@ -1033,5 +1033,13 @@
   "Cloud account linked": "Ο λογαριασμός id.dv.net συνδέθηκε",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Εισαγάγετε το email του λογαριασμού σας στο id.dv.net για να λάβετε έναν κωδικό επιβεβαίωσης",
   "Link cloud account": "Σύνδεση λογαριασμού id.dv.net",
-  "Link id.dv.net account": "Σύνδεση λογαριασμού id.dv.net"
+  "Link id.dv.net account": "Σύνδεση λογαριασμού id.dv.net",
+  "cloud account is not linked": "Ο λογαριασμός DV.net δεν είναι συνδεδεμένος",
+  "cloud account is unavailable": "Ο λογαριασμός DV.net δεν είναι διαθέσιμος. Δοκιμάστε ξανά αργότερα",
+  "No top-up addresses yet": "Δεν υπάρχουν ακόμη διευθύνσεις αναπλήρωσης",
+  "Send funds to one of these addresses to top up your balance": "Στείλτε χρήματα σε μία από αυτές τις διευθύνσεις για να αναπληρώσετε το υπόλοιπό σας",
+  "Top up": "Αναπλήρωση",
+  "Top up balance": "Αναπλήρωση υπολοίπου",
+  "Try again": "Δοκιμάστε ξανά",
+  "unknown": "άγνωστο"
 }

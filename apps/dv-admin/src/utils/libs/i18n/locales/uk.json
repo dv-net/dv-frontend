@@ -1033,5 +1033,13 @@
   "Cloud account linked": "Обліковий запис id.dv.net прив’язано",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Введіть електронну адресу вашого облікового запису id.dv.net, щоб отримати код підтвердження",
   "Link cloud account": "Прив’язати обліковий запис id.dv.net",
-  "Link id.dv.net account": "Прив’язати обліковий запис id.dv.net"
+  "Link id.dv.net account": "Прив’язати обліковий запис id.dv.net",
+  "cloud account is not linked": "Обліковий запис DV.net не прив’язано",
+  "cloud account is unavailable": "Акаунт DV.net недоступний. Спробуйте пізніше",
+  "No top-up addresses yet": "Адрес для поповнення ще немає",
+  "Send funds to one of these addresses to top up your balance": "Надішліть кошти на одну з цих адрес, щоб поповнити баланс",
+  "Top up": "Поповнити",
+  "Top up balance": "Поповнити баланс",
+  "Try again": "Спробуйте ще раз",
+  "unknown": "невідомо"
 }

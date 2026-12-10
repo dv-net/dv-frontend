@@ -1033,5 +1033,13 @@
   "Cloud account linked": "račun id.dv.net povezan",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Vnesite e-poštni naslov svojega računa id.dv.net, da prejmete potrditveno kodo",
   "Link cloud account": "Poveži račun id.dv.net",
-  "Link id.dv.net account": "Poveži račun id.dv.net"
+  "Link id.dv.net account": "Poveži račun id.dv.net",
+  "cloud account is not linked": "Račun DV.net ni povezan",
+  "cloud account is unavailable": "Račun DV.net ni na voljo. Poskusite znova pozneje",
+  "No top-up addresses yet": "Ni še naslovov za polnjenje",
+  "Send funds to one of these addresses to top up your balance": "Pošljite sredstva na enega od teh naslovov, da napolnite svoje stanje",
+  "Top up": "Dopolni",
+  "Top up balance": "Napolni stanje",
+  "Try again": "Poskusi znova",
+  "unknown": "neznano"
 }

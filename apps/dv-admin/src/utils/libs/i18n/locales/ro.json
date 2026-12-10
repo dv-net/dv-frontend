@@ -1033,5 +1033,13 @@
   "Cloud account linked": "cont id.dv.net asociat",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Introduceți adresa de e-mail a contului dvs. id.dv.net pentru a primi un cod de confirmare",
   "Link cloud account": "Conectați contul id.dv.net",
-  "Link id.dv.net account": "Conectați contul id.dv.net"
+  "Link id.dv.net account": "Conectați contul id.dv.net",
+  "cloud account is not linked": "Contul DV.net nu este asociat",
+  "cloud account is unavailable": "Contul DV.net nu este disponibil. Încercați din nou mai târziu",
+  "No top-up addresses yet": "Încă nu există adrese de alimentare",
+  "Send funds to one of these addresses to top up your balance": "Trimite fonduri la una dintre aceste adrese pentru a-ți alimenta soldul",
+  "Top up": "Alimentează",
+  "Top up balance": "Alimentează soldul",
+  "Try again": "Încearcă din nou",
+  "unknown": "necunoscut"
 }

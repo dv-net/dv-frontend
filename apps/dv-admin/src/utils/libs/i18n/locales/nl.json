@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-account gekoppeld",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Voer het e-mailadres van je id.dv.net-account in om een bevestigingscode te ontvangen",
   "Link cloud account": "Koppel id.dv.net-account",
-  "Link id.dv.net account": "Koppel id.dv.net-account"
+  "Link id.dv.net account": "Koppel id.dv.net-account",
+  "cloud account is not linked": "DV.net-account is niet gekoppeld",
+  "cloud account is unavailable": "DV.net-account is niet beschikbaar. Probeer het later opnieuw",
+  "No top-up addresses yet": "Nog geen opwaardeeradressen",
+  "Send funds to one of these addresses to top up your balance": "Stuur geld naar een van deze adressen om uw saldo aan te vullen",
+  "Top up": "Opwaarderen",
+  "Top up balance": "Saldo opwaarderen",
+  "Try again": "Probeer opnieuw",
+  "unknown": "onbekend"
 }

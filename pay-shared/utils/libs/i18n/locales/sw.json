@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Anwani si mtumaji wa amana",
   "To another address": "Kwa anwani nyingine",
   "To the sender address": "Kwa anwani ya mtumaji",
-  "You can request a refund yourself by pressing «Refund the funds»": "Unaweza kuomba kurejeshewa fedha wewe mwenyewe kwa kubonyeza «Rejesha fedha»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Unaweza kuomba kurejeshewa fedha wewe mwenyewe kwa kubonyeza «Rejesha fedha»",
+  "Invoice cancelled": "Ankara imeghairiwa",
+  "Invoice cancelled description": "Ankara hii ilighairiwa na haipokei tena malipo. Wasiliana na duka ikiwa bado unataka kulipa",
+  "Invoice expired description": "Ankara hii haipokei tena malipo. Ili kulipa, rudi dukani na uunde ankara mpya",
+  "Left to pay": "Kilichosalia kulipa",
+  "Partial payment description": "Tumepokea {paid} kati ya {total}. Lipa kiasi kilichosalia ili kukamilisha malipo",
+  "Payment partially received": "Malipo yamepokelewa kwa sehemu",
+  "Payment time has expired": "Muda wa malipo umeisha",
+  "Return to store": "Rudi dukani",
+  "This payment page is not available at this address": "Ukurasa huu wa malipo haupatikani katika anwani hii"
 }

@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adresa nu este un expeditor al depunerii",
   "To another address": "Către o altă adresă",
   "To the sender address": "Către adresa expeditorului",
-  "You can request a refund yourself by pressing «Refund the funds»": "Puteți solicita o rambursare pe cont propriu apăsând «Rambursați fondurile»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Puteți solicita o rambursare pe cont propriu apăsând «Rambursați fondurile»",
+  "Invoice cancelled": "Factură anulată",
+  "Invoice cancelled description": "Această factură a fost anulată și nu mai acceptă plăți. Contactați magazinul dacă doriți în continuare să plătiți",
+  "Invoice expired description": "Această factură nu mai acceptă plăți. Pentru a plăti, reveniți la magazin și creați o factură nouă",
+  "Left to pay": "Rămas de plată",
+  "Partial payment description": "Am primit {paid} din {total}. Plătiți suma rămasă pentru a finaliza plata",
+  "Payment partially received": "Plată primită parțial",
+  "Payment time has expired": "Timpul de plată a expirat",
+  "Return to store": "Înapoi la magazin",
+  "This payment page is not available at this address": "Această pagină de plată nu este disponibilă la această adresă"
 }

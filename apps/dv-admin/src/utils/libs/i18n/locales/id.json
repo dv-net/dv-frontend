@@ -1033,5 +1033,13 @@
   "Cloud account linked": "Akun id.dv.net ditautkan",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Masukkan email akun id.dv.net Anda untuk menerima kode konfirmasi",
   "Link cloud account": "Tautkan akun id.dv.net",
-  "Link id.dv.net account": "Tautkan akun id.dv.net"
+  "Link id.dv.net account": "Tautkan akun id.dv.net",
+  "cloud account is not linked": "Akun DV.net tidak ditautkan",
+  "cloud account is unavailable": "Akun DV.net tidak tersedia. Coba lagi nanti",
+  "No top-up addresses yet": "Belum ada alamat top-up",
+  "Send funds to one of these addresses to top up your balance": "Kirim dana ke salah satu alamat ini untuk mengisi saldo Anda",
+  "Top up": "Isi ulang",
+  "Top up balance": "Isi ulang saldo",
+  "Try again": "Coba lagi",
+  "unknown": "tidak diketahui"
 }

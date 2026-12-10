@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "이 주소는 해당 입금의 송금자가 아닙니다",
   "To another address": "다른 주소로",
   "To the sender address": "발신자 주소로",
-  "You can request a refund yourself by pressing «Refund the funds»": "«자금 환불»을 눌러 직접 환불을 요청할 수 있습니다"
+  "You can request a refund yourself by pressing «Refund the funds»": "«자금 환불»을 눌러 직접 환불을 요청할 수 있습니다",
+  "Invoice cancelled": "인보이스가 취소되었습니다",
+  "Invoice cancelled description": "이 청구서는 취소되어 더 이상 결제를 받지 않습니다. 계속 결제하려면 스토어에 문의하세요",
+  "Invoice expired description": "이 인보이스는 더 이상 결제를 받지 않습니다. 결제하려면 스토어로 돌아가 새 인보이스를 생성하세요",
+  "Left to pay": "남은 결제 금액",
+  "Partial payment description": "{total} 중 {paid}를 받았습니다. 결제를 완료하려면 남은 금액을 결제하세요",
+  "Payment partially received": "결제가 일부 수신되었습니다",
+  "Payment time has expired": "결제 시간이 만료되었습니다",
+  "Return to store": "스토어로 돌아가기",
+  "This payment page is not available at this address": "이 결제 페이지는 이 주소에서 사용할 수 없습니다"
 }

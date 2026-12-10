@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net 계정 연결됨",
   "Enter the email of your id.dv.net account to receive a confirmation code": "확인 코드를 받으려면 id.dv.net 계정의 이메일을 입력하세요",
   "Link cloud account": "id.dv.net 계정 연결",
-  "Link id.dv.net account": "id.dv.net 계정 연결"
+  "Link id.dv.net account": "id.dv.net 계정 연결",
+  "cloud account is not linked": "DV.net 계정이 연결되어 있지 않습니다",
+  "cloud account is unavailable": "DV.net 계정을 사용할 수 없습니다. 나중에 다시 시도하세요",
+  "No top-up addresses yet": "아직 충전 주소가 없습니다",
+  "Send funds to one of these addresses to top up your balance": "잔액을 충전하려면 다음 주소 중 하나로 자금을 보내세요",
+  "Top up": "충전",
+  "Top up balance": "잔액 충전",
+  "Try again": "다시 시도",
+  "unknown": "알 수 없음"
 }

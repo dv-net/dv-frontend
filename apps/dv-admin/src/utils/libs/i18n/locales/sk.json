@@ -1033,5 +1033,13 @@
   "Cloud account linked": "účet id.dv.net prepojený",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Zadajte e-mail svojho účtu id.dv.net, na ktorý dostanete potvrdzovací kód",
   "Link cloud account": "Prepojiť účet id.dv.net",
-  "Link id.dv.net account": "Prepojiť účet id.dv.net"
+  "Link id.dv.net account": "Prepojiť účet id.dv.net",
+  "cloud account is not linked": "Účet DV.net nie je prepojený",
+  "cloud account is unavailable": "Účet DV.net nie je dostupný. Skúste to znova neskôr",
+  "No top-up addresses yet": "Zatiaľ žiadne adresy na dobitie",
+  "Send funds to one of these addresses to top up your balance": "Pošlite prostriedky na jednu z týchto adries, aby ste si dobili zostatok",
+  "Top up": "Dobiť",
+  "Top up balance": "Doplniť zostatok",
+  "Try again": "Skúsiť znova",
+  "unknown": "neznáme"
 }

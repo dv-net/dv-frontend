@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Het adres is geen afzender van de storting",
   "To another address": "Naar een ander adres",
   "To the sender address": "Naar het afzenderadres",
-  "You can request a refund yourself by pressing «Refund the funds»": "U kunt zelf een terugbetaling aanvragen door op «Geld terugbetalen» te klikken"
+  "You can request a refund yourself by pressing «Refund the funds»": "U kunt zelf een terugbetaling aanvragen door op «Geld terugbetalen» te klikken",
+  "Invoice cancelled": "Factuur geannuleerd",
+  "Invoice cancelled description": "Deze factuur is geannuleerd en accepteert geen betalingen meer. Neem contact op met de winkel als je nog steeds wilt betalen",
+  "Invoice expired description": "Deze factuur accepteert geen betalingen meer. Ga terug naar de winkel en maak een nieuwe factuur aan om te betalen",
+  "Left to pay": "Nog te betalen",
+  "Partial payment description": "We hebben {paid} van {total} ontvangen. Betaal het resterende bedrag om de betaling te voltooien",
+  "Payment partially received": "Betaling gedeeltelijk ontvangen",
+  "Payment time has expired": "De betalingstijd is verstreken",
+  "Return to store": "Terug naar winkel",
+  "This payment page is not available at this address": "Deze betaalpagina is niet beschikbaar op dit adres"
 }

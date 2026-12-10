@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net paskyra susieta",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Įveskite savo id.dv.net paskyros el. pašto adresą, kad gautumėte patvirtinimo kodą",
   "Link cloud account": "Susieti id.dv.net paskyrą",
-  "Link id.dv.net account": "Susieti id.dv.net paskyrą"
+  "Link id.dv.net account": "Susieti id.dv.net paskyrą",
+  "cloud account is not linked": "DV.net paskyra nesusieta",
+  "cloud account is unavailable": "DV.net paskyra nepasiekiama. Bandykite dar kartą vėliau",
+  "No top-up addresses yet": "Dar nėra papildymo adresų",
+  "Send funds to one of these addresses to top up your balance": "Norėdami papildyti savo balansą, siųskite lėšas vienu iš šių adresų",
+  "Top up": "Papildyti",
+  "Top up balance": "Papildyti balansą",
+  "Try again": "Bandykite dar kartą",
+  "unknown": "nežinoma"
 }

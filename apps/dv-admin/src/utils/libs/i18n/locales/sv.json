@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-konto länkat",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Ange e-postadressen för ditt id.dv.net-konto för att få en bekräftelsekod",
   "Link cloud account": "Länka id.dv.net-konto",
-  "Link id.dv.net account": "Länka id.dv.net-konto"
+  "Link id.dv.net account": "Länka id.dv.net-konto",
+  "cloud account is not linked": "DV.net-kontot är inte länkat",
+  "cloud account is unavailable": "DV.net-kontot är inte tillgängligt. Försök igen senare",
+  "No top-up addresses yet": "Inga påfyllningsadresser än",
+  "Send funds to one of these addresses to top up your balance": "Skicka pengar till en av dessa adresser för att fylla på ditt saldo",
+  "Top up": "Fyll på",
+  "Top up balance": "Fyll på saldo",
+  "Try again": "Försök igen",
+  "unknown": "okänd"
 }

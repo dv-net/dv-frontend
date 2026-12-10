@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adresa nie je odosielateľom vkladu",
   "To another address": "Na inú adresu",
   "To the sender address": "Na adresu odosielateľa",
-  "You can request a refund yourself by pressing «Refund the funds»": "O refundáciu môžete požiadať sami stlačením «Vrátiť prostriedky»"
+  "You can request a refund yourself by pressing «Refund the funds»": "O refundáciu môžete požiadať sami stlačením «Vrátiť prostriedky»",
+  "Invoice cancelled": "Faktúra zrušená",
+  "Invoice cancelled description": "Táto faktúra bola zrušená a už neprijíma platby. Ak stále chcete zaplatiť, kontaktujte obchod",
+  "Invoice expired description": "Táto faktúra už neprijíma platby. Ak chcete zaplatiť, vráťte sa do obchodu a vytvorte novú faktúru",
+  "Left to pay": "Zostáva zaplatiť",
+  "Partial payment description": "Dostali sme {paid} z {total}. Zaplaťte zostávajúcu sumu na dokončenie platby",
+  "Payment partially received": "Platba bola čiastočne prijatá",
+  "Payment time has expired": "Čas na platbu vypršal",
+  "Return to store": "Vrátiť sa do obchodu",
+  "This payment page is not available at this address": "Táto platobná stránka nie je dostupná na tejto adrese"
 }

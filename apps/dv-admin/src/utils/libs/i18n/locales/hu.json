@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-fiók összekapcsolva",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Adja meg id.dv.net-fiókja e-mail-címét, hogy megkapja a megerősítő kódot",
   "Link cloud account": "id.dv.net-fiók összekapcsolása",
-  "Link id.dv.net account": "id.dv.net-fiók összekapcsolása"
+  "Link id.dv.net account": "id.dv.net-fiók összekapcsolása",
+  "cloud account is not linked": "A DV.net-fiók nincs összekapcsolva",
+  "cloud account is unavailable": "A DV.net-fiók nem érhető el. Próbálja újra később",
+  "No top-up addresses yet": "Még nincsenek feltöltési címek",
+  "Send funds to one of these addresses to top up your balance": "Küldjön pénzeszközöket ezen címek egyikére az egyenlege feltöltéséhez",
+  "Top up": "Feltöltés",
+  "Top up balance": "Egyenleg feltöltése",
+  "Try again": "Próbálja újra",
+  "unknown": "ismeretlen"
 }

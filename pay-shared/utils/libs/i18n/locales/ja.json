@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "そのアドレスは入金の送信者ではありません",
   "To another address": "別のアドレスへ",
   "To the sender address": "送信者アドレスへ",
-  "You can request a refund yourself by pressing «Refund the funds»": "«資金を返金»を押すと、ご自身で返金をリクエストできます"
+  "You can request a refund yourself by pressing «Refund the funds»": "«資金を返金»を押すと、ご自身で返金をリクエストできます",
+  "Invoice cancelled": "請求書がキャンセルされました",
+  "Invoice cancelled description": "この請求書はキャンセルされ、支払いを受け付けていません。引き続き支払いを希望する場合は、ストアにお問い合わせください",
+  "Invoice expired description": "この請求書は支払いを受け付けていません。支払うには、ストアに戻って新しい請求書を作成してください",
+  "Left to pay": "支払い残額",
+  "Partial payment description": "{total} のうち {paid} を受け取りました。支払いを完了するには残りの金額をお支払いください",
+  "Payment partially received": "支払いを一部受領しました",
+  "Payment time has expired": "支払い期限が切れました",
+  "Return to store": "ストアに戻る",
+  "This payment page is not available at this address": "この支払いページはこのアドレスでは利用できません"
 }

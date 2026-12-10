@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Адресът не е подател на депозита",
   "To another address": "Към друг адрес",
   "To the sender address": "Към адреса на подателя",
-  "You can request a refund yourself by pressing «Refund the funds»": "Можете сами да поискате възстановяване на средствата, като натиснете «Възстановяване на средствата»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Можете сами да поискате възстановяване на средствата, като натиснете «Възстановяване на средствата»",
+  "Invoice cancelled": "Фактурата е отменена",
+  "Invoice cancelled description": "Тази фактура беше анулирана и вече не приема плащания. Свържете се с магазина, ако все още искате да платите",
+  "Invoice expired description": "Тази фактура вече не приема плащания. За да платите, върнете се в магазина и създайте нова фактура",
+  "Left to pay": "Остава за плащане",
+  "Partial payment description": "Получихме {paid} от {total}. Платете оставащата сума, за да завършите плащането",
+  "Payment partially received": "Плащането е частично получено",
+  "Payment time has expired": "Времето за плащане изтече",
+  "Return to store": "Връщане към магазина",
+  "This payment page is not available at this address": "Тази страница за плащане не е достъпна на този адрес"
 }

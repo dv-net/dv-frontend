@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net-konto tilknyttet",
   "Enter the email of your id.dv.net account to receive a confirmation code": "Indtast e-mailadressen til din id.dv.net-konto for at modtage en bekræftelseskode",
   "Link cloud account": "Tilknyt id.dv.net-konto",
-  "Link id.dv.net account": "Tilknyt id.dv.net-konto"
+  "Link id.dv.net account": "Tilknyt id.dv.net-konto",
+  "cloud account is not linked": "DV.net-konto er ikke tilknyttet",
+  "cloud account is unavailable": "DV.net-kontoen er ikke tilgængelig. Prøv igen senere",
+  "No top-up addresses yet": "Ingen top-up-adresser endnu",
+  "Send funds to one of these addresses to top up your balance": "Send midler til en af disse adresser for at fylde din saldo op",
+  "Top up": "Fyld op",
+  "Top up balance": "Tank saldo op",
+  "Try again": "Prøv igen",
+  "unknown": "ukendt"
 }

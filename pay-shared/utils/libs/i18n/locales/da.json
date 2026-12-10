@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Adressen er ikke en afsender af indbetalingen",
   "To another address": "Til en anden adresse",
   "To the sender address": "Til afsenderadressen",
-  "You can request a refund yourself by pressing «Refund the funds»": "Du kan selv anmode om en refusion ved at trykke på «Refundér midlerne»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Du kan selv anmode om en refusion ved at trykke på «Refundér midlerne»",
+  "Invoice cancelled": "Faktura annulleret",
+  "Invoice cancelled description": "Denne faktura er blevet annulleret og accepterer ikke længere betalinger. Kontakt butikken, hvis du stadig ønsker at betale",
+  "Invoice expired description": "Denne faktura accepterer ikke længere betalinger. For at betale skal du vende tilbage til butikken og oprette en ny faktura",
+  "Left to pay": "Tilbage at betale",
+  "Partial payment description": "Vi har modtaget {paid} af {total}. Betal det resterende beløb for at fuldføre betalingen",
+  "Payment partially received": "Betaling delvist modtaget",
+  "Payment time has expired": "Betalingstiden er udløbet",
+  "Return to store": "Vend tilbage til butikken",
+  "This payment page is not available at this address": "Denne betalingsside er ikke tilgængelig på denne adresse"
 }

@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "Адреса не є відправником депозиту",
   "To another address": "На іншу адресу",
   "To the sender address": "На адресу відправника",
-  "You can request a refund yourself by pressing «Refund the funds»": "Ви можете самостійно подати запит на повернення коштів, натиснувши «Повернути кошти»"
+  "You can request a refund yourself by pressing «Refund the funds»": "Ви можете самостійно подати запит на повернення коштів, натиснувши «Повернути кошти»",
+  "Invoice cancelled": "Рахунок скасовано",
+  "Invoice cancelled description": "Цей інвойс було скасовано, і він більше не приймає платежі. Зверніться до магазину, якщо ви все ще хочете оплатити",
+  "Invoice expired description": "Цей рахунок більше не приймає платежі. Щоб сплатити, поверніться до магазину та створіть новий рахунок",
+  "Left to pay": "Залишилось сплатити",
+  "Partial payment description": "Ми отримали {paid} із {total}. Сплатіть решту суми, щоб завершити платіж",
+  "Payment partially received": "Платіж частково отримано",
+  "Payment time has expired": "Термін оплати минув",
+  "Return to store": "Повернутися до магазину",
+  "This payment page is not available at this address": "Ця сторінка оплати недоступна за цією адресою"
 }

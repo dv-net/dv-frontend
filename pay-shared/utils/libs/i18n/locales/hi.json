@@ -177,5 +177,14 @@
   "The address is not a sender of the deposit": "यह पता जमा का प्रेषक नहीं है",
   "To another address": "किसी अन्य पते पर",
   "To the sender address": "प्रेषक पते पर",
-  "You can request a refund yourself by pressing «Refund the funds»": "आप «राशि वापस करें» दबाकर स्वयं धनवापसी का अनुरोध कर सकते हैं"
+  "You can request a refund yourself by pressing «Refund the funds»": "आप «राशि वापस करें» दबाकर स्वयं धनवापसी का अनुरोध कर सकते हैं",
+  "Invoice cancelled": "इनवॉइस रद्द कर दी गई",
+  "Invoice cancelled description": "यह इनवॉइस रद्द कर दी गई थी और अब भुगतान स्वीकार नहीं करती। यदि आप अभी भी भुगतान करना चाहते हैं, तो स्टोर से संपर्क करें",
+  "Invoice expired description": "इस इनवॉइस पर अब भुगतान स्वीकार नहीं किए जाते हैं। भुगतान करने के लिए, स्टोर पर वापस जाएँ और एक नया इनवॉइस बनाएँ",
+  "Left to pay": "भुगतान करना बाकी",
+  "Partial payment description": "हमें {total} में से {paid} प्राप्त हुआ है। भुगतान पूरा करने के लिए शेष राशि का भुगतान करें",
+  "Payment partially received": "भुगतान आंशिक रूप से प्राप्त हुआ",
+  "Payment time has expired": "भुगतान का समय समाप्त हो गया है",
+  "Return to store": "स्टोर पर वापस जाएँ",
+  "This payment page is not available at this address": "यह भुगतान पेज इस पते पर उपलब्ध नहीं है"
 }

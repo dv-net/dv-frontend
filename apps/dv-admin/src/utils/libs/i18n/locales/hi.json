@@ -1033,5 +1033,13 @@
   "Cloud account linked": "id.dv.net खाता लिंक किया गया",
   "Enter the email of your id.dv.net account to receive a confirmation code": "पुष्टि कोड प्राप्त करने के लिए अपने id.dv.net खाते का ईमेल दर्ज करें",
   "Link cloud account": "id.dv.net खाता लिंक करें",
-  "Link id.dv.net account": "id.dv.net खाता लिंक करें"
+  "Link id.dv.net account": "id.dv.net खाता लिंक करें",
+  "cloud account is not linked": "DV.net खाता लिंक नहीं है",
+  "cloud account is unavailable": "DV.net खाता उपलब्ध नहीं है। बाद में फिर से प्रयास करें",
+  "No top-up addresses yet": "अभी तक कोई टॉप-अप पता नहीं है",
+  "Send funds to one of these addresses to top up your balance": "अपना बैलेंस टॉप अप करने के लिए इनमें से किसी एक पते पर धनराशि भेजें",
+  "Top up": "टॉप अप",
+  "Top up balance": "बैलेंस टॉप अप करें",
+  "Try again": "पुनः प्रयास करें",
+  "unknown": "अज्ञात"
 }
