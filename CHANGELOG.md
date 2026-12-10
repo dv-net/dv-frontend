@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.1.17] - 2026-12-10
+
+- feat: show when a pay-simple invoice has expired or been cancelled
+- feat: show how much is left to pay on a partially paid invoice
+
 ## [1.1.16] - 2026-12-09
 
 - feat: top up the account balance from a modal
