@@ -15,15 +15,19 @@ import type { BlockchainType } from "@shared/utils/types/blockchain";
 import type { CurrencyType } from "@shared/utils/types/blockchain";
 import { SORT_CHAIN } from "@pay-shared/utils/constants/blockchain";
 import { loaderShutdown } from "@pay-shared/utils/helpers/general";
-import type { IPayerFormTimelineItem } from "@pay-shared/utils/types/payerForm";
+import type { IPayerFormTimelineItem, TFormErrorType } from "@pay-shared/utils/types/payerForm";
 import { PAYER_STEP } from "@pay-shared/utils/constants/payerForm";
 import { isPaymentDetected, isPaymentStage } from "@pay-shared/utils/helpers/payerStep";
 import {
 	mapPaySimpleInvoiceToPayerResponse,
 	mapPaySimplePaymentToTransaction
 } from "@pay-simple/utils/helpers/mapPaySimpleInvoice";
-import type { IPaySimpleInvoice, InvoiceStatus } from "@pay-simple/utils/types/paySimple";
-import { isInvoiceFinalStatus, isInvoiceSuccessStatus } from "@pay-simple/utils/types/paySimple";
+import type { IPaySimpleInvoice, InvoiceStatus, TInvoiceClosedStatus } from "@pay-simple/utils/types/paySimple";
+import {
+	isInvoiceClosedStatus,
+	isInvoiceFinalStatus,
+	isInvoiceSuccessStatus
+} from "@pay-simple/utils/types/paySimple";
 import { TRANSACTIONS_LS_PREFIX } from "@pay-simple/utils/constants/payerForm";
 import {
 	clearTransactionsSnapshot,
@@ -42,6 +46,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const payerId = ref<string | null>(null);
 	const invoiceUuid = ref<string | null>(null);
 	const amount = ref<number | null>(null);
+	const paidAmount = ref<number>(0);
 	const rates = ref<Record<string, string> | null>(null);
 	const store = ref<IPayerStoreResponse | null>(null);
 	const invoice = ref<IPaySimpleInvoice | null>(null);
@@ -50,7 +55,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const transactionsConfirmed = ref<IWalletTransactionResponse[]>([]);
 	const transactionsUnconfirmed = ref<IWalletTransactionResponse[]>([]);
 	const currentTransaction = ref<IWalletTransactionResponse | null>(null);
-	const errorStore = ref<"error" | "store-disabled" | "wrong-host" | null>(null);
+	const errorStore = ref<TFormErrorType | null>(null);
 	const moneyCameAudioRef = ref<HTMLAudioElement | null>(null);
 	const paymentFoundAudioRef = ref<HTMLAudioElement | null>(null);
 	/** Form step → timeline item id */
@@ -85,6 +90,15 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 
 	const invoiceCurrency = computed<string>(() => invoice.value?.currency || store.value?.currency_id || "USD");
 	const isStaticInvoice = computed<boolean>(() => invoice.value?.type === "static");
+	const isPartiallyPaid = computed<boolean>(() => invoice.value?.status === "partially-paid");
+	const amountDue = computed<number | null>(() => {
+		if (!isPartiallyPaid.value || amount.value == null) return amount.value;
+		const dueCents = Math.ceil(Number((amount.value * 100 - paidAmount.value * 100).toFixed(6)));
+		return Math.max(dueCents, 0) / 100;
+	});
+	const returnUrl = computed<string | null>(
+		() => getSafeUrl(invoice.value?.failure_redirect_url) || getSafeUrl(store.value?.site_url)
+	);
 
 	const isShowAdvertising = computed<boolean>(() => !isPaymentStage(currentStep.value));
 	const isShowBlockLatestTransactions = computed<boolean>(() => {
@@ -117,6 +131,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 				throw new Error("Invoice host is not allowed");
 			}
 			applyPayerData(mapPaySimpleInvoiceToPayerResponse(data), data.invoice);
+			if (isInvoiceClosedStatus(data.invoice.status)) finishAsClosed(data.invoice.status);
 			return data.invoice;
 		} catch (error: any) {
 			if (errorStore.value !== "wrong-host") getError(error?.response?.status ?? error?.status);
@@ -143,6 +158,10 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const pollWalletsInfo = async (): Promise<boolean> => {
 		try {
 			if (invoiceUuid.value) await getInvoiceInfo(invoiceUuid.value);
+			if (errorStore.value) {
+				isPreparingWallets.value = false;
+				return false;
+			}
 			if (addresses.value.length > 0) {
 				isPreparingWallets.value = false;
 				return true;
@@ -159,12 +178,11 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		invoice.value = { ...invoice.value, status };
 	};
 
-	const finishWithFailure = () => {
+	const finishAsClosed = (status: TInvoiceClosedStatus) => {
 		isPoolingProgress.value = false;
-		errorStore.value = "error";
+		errorStore.value = status;
 		timeline.value.forEach((item) => (item.isActive = false));
-		const failureUrl = getSafeUrl(invoice.value?.failure_redirect_url);
-		if (failureUrl) window.location.href = failureUrl;
+		if (invoiceUuid.value) clearTransactionsSnapshot(TRANSACTIONS_LS_PREFIX, invoiceUuid.value);
 	};
 
 	const finishWithSuccess = (tx?: IWalletTransactionResponse | null, options?: { redirect?: boolean }) => {
@@ -178,16 +196,37 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		if (successUrl) window.location.href = successUrl;
 	};
 
+	/** The confirmed payment did not cover the invoice: back to sending the rest */
+	const continueAfterPartialPayment = (uuid: string) => {
+		currentTransaction.value = null;
+		writeTransactionsSnapshot(TRANSACTIONS_LS_PREFIX, uuid, {
+			confirmed: transactionsConfirmed.value,
+			unconfirmed: transactionsUnconfirmed.value
+		});
+		currentStep.value = PAYER_STEP.sendPayment;
+	};
+
+	/** A static invoice is always `pending`, so a confirmed tx means success; a dynamic one waits for its status */
+	const resolveConfirmedTransaction = (tx: IWalletTransactionResponse, uuid: string) => {
+		if (isPartiallyPaid.value) return continueAfterPartialPayment(uuid);
+		if (isStaticInvoice.value) return finishWithSuccess(tx);
+		currentTransaction.value = tx;
+		if (currentStep.value === PAYER_STEP.confirmation) return;
+		currentStep.value = PAYER_STEP.confirmation;
+		paymentFoundAudioRef.value?.play();
+	};
+
 	/**
 	 * Polls `/public/invoices/{uuid}/status`.
 	 * Step 3 → new unconfirmed → 4 → confirmed → 5.
 	 * If payment appears only in confirmed (skipped unconfirmed) → jump to 5 from step 3.
-	 * After refresh, step 5 is restored only for fully paid dynamic invoices (paid/overpaid).
+	 * Dynamic invoice reaches 5 only on paid/overpaid; partially-paid returns to 3 for the rest.
 	 */
 	const getInvoiceStatusPoll = async (uuid: string) => {
 		try {
 			const data = await getApiInvoiceStatus(uuid);
 			syncInvoiceStatus(data.invoice.status);
+			paidAmount.value = data.invoice.payment_amount ?? 0;
 
 			transactionsConfirmed.value = data.confirmed.map((payment) => {
 				const mapped = mapPaySimplePaymentToTransaction(payment);
@@ -208,8 +247,8 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 				if (fresh) currentTransaction.value = fresh;
 			}
 
-			if (data.invoice.status === "cancelled" || data.invoice.status === "expired") {
-				finishWithFailure();
+			if (isInvoiceClosedStatus(data.invoice.status)) {
+				finishAsClosed(data.invoice.status);
 				return;
 			}
 
@@ -239,16 +278,16 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 				}
 				const newConfirmed = checkForNewConfirmedTransactions(transactionsLs);
 				if (newConfirmed.length) {
-					finishWithSuccess(newConfirmed[0], { redirect: isInvoiceSuccessStatus(data.invoice.status) });
+					resolveConfirmedTransaction(newConfirmed[0], uuid);
 					return;
 				}
 			}
 
-			// Step 4: tracked tx moved to confirmed → success receipt
+			// Step 4: tracked tx moved to confirmed
 			if (currentStep.value === PAYER_STEP.confirmation) {
 				const find = transactionsConfirmed.value.find((item) => item.hash === currentTransaction.value?.hash);
 				if (find) {
-					finishWithSuccess(find, { redirect: isInvoiceSuccessStatus(data.invoice.status) });
+					resolveConfirmedTransaction(find, uuid);
 					return;
 				}
 				if (isInvoiceFinalStatus(data.invoice.status)) {
@@ -324,12 +363,12 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	});
 
 	const getAmountRate = (currency: CurrencyType): string => {
-		if (!amount.value || !rates.value || !currency) return "0";
+		if (!amountDue.value || !rates.value || !currency) return "0";
 		// Exact id first, then coin part only (BNB ≠ USDC.BNBSmartChain)
 		const entries = Object.entries(rates.value);
 		const find = entries.find(([key]) => key === currency) || entries.find(([key]) => getCurrentCoin(key) === currency);
 		if (!find) return "0";
-		const result: number = amount.value / parseFloat(find[1]);
+		const result: number = amountDue.value / parseFloat(find[1]);
 		return formatAmountBlockchain(result, { currencyId: find[0], errorValue: "0" });
 	};
 
@@ -384,6 +423,10 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		invoice,
 		invoiceCurrency,
 		isStaticInvoice,
+		isPartiallyPaid,
+		paidAmount,
+		amountDue,
+		returnUrl,
 		timeline,
 		isPoolingProgress,
 		rates,

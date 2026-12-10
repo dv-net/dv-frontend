@@ -26,6 +26,7 @@
 		currentStep,
 		payerId,
 		amount,
+		amountDue,
 		isPoolingProgress,
 		isPreparingWallets,
 		store,
@@ -40,6 +41,7 @@
 		invoice,
 		invoiceCurrency,
 		isStaticInvoice,
+		returnUrl,
 		stepMap,
 		filteredBlockchains,
 		invoiceUuid,
@@ -193,6 +195,7 @@
 		document.title = store.value?.name
 			? `${t("Payment by cryptocurrency in")} ${store.value?.name}`
 			: t("Payment by cryptocurrency");
+		if (errorStore.value) return;
 		if (isPreparingWallets.value) {
 			startWalletsPolling();
 			return;
@@ -217,7 +220,7 @@
 		<step-transition :step="formLayout">
 			<div class="form__inner">
 				<div class="form__body">
-					<form-error v-if="errorStore" :type="errorStore" />
+					<form-error v-if="errorStore" :type="errorStore" :return-url="returnUrl" />
 					<step-transition v-else :step="currentStep">
 						<component :is="currentStepComponent" />
 					</step-transition>
@@ -230,7 +233,7 @@
 					:is-show-advertising="isShowAdvertising"
 					:is-show-block-latest-transactions="isShowBlockLatestTransactions"
 					:transactions="transactionsConfirmed"
-					:amount="amount"
+					:amount="amountDue"
 					:fiat-currency="invoiceCurrency"
 				>
 					<amount-editor

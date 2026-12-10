@@ -85,6 +85,12 @@ export const INVOICE_WAITING_STATUSES: InvoiceStatus[] = ["created", "pending"];
 /** Payment seen on-chain but not fully settled yet. */
 export const INVOICE_PAYMENT_FOUND_STATUSES: InvoiceStatus[] = ["unconfirmed-payment", "partially-paid"];
 
+/** Invoice no longer accepts payments, but nothing failed. */
+export type TInvoiceClosedStatus = Extract<InvoiceStatus, "cancelled" | "expired">;
+export const INVOICE_CLOSED_STATUSES: TInvoiceClosedStatus[] = ["cancelled", "expired"];
+
+export const isInvoiceClosedStatus = (status: InvoiceStatus): status is TInvoiceClosedStatus =>
+	(INVOICE_CLOSED_STATUSES as InvoiceStatus[]).includes(status);
 export const isInvoiceFinalStatus = (status: InvoiceStatus): boolean => INVOICE_FINAL_STATUSES.includes(status);
 export const isInvoiceSuccessStatus = (status: InvoiceStatus): boolean => INVOICE_SUCCESS_STATUSES.includes(status);
 export const isInvoiceWaitingStatus = (status: InvoiceStatus): boolean => INVOICE_WAITING_STATUSES.includes(status);

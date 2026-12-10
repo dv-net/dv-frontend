@@ -12,6 +12,7 @@
 	import BannerInfo from "@pay-shared/components/payerForm/bannerInfo/BannerInfo.vue";
 	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
 	import { formatFiatAmount } from "@pay-shared/utils/helpers/fiat";
+	import PartialPaymentNotice from "@pay-simple/views/payerForm/components/partialPaymentNotice/PartialPaymentNotice.vue";
 
 	const payerFormStore = usePayerFormStore();
 
@@ -28,7 +29,10 @@
 		store,
 		amount,
 		invoiceCurrency,
-		isStaticInvoice
+		isStaticInvoice,
+		isPartiallyPaid,
+		paidAmount,
+		amountDue
 	} = storeToRefs(payerFormStore);
 	const { getAmountRate } = payerFormStore;
 
@@ -68,6 +72,13 @@
 	<div class="screen">
 		<wrapper-block class="screen__first-block">
 			<div class="payment">
+				<partial-payment-notice
+					v-if="isPartiallyPaid"
+					:paid="paidAmount"
+					:total="amount"
+					:due="amountDue"
+					:currency="invoiceCurrency"
+				/>
 				<payment-top-block
 					:current-address="currentAddress"
 					:current-currency="currentCurrency"
@@ -116,7 +127,7 @@
 							:fiat-currency="invoiceCurrency"
 							:minimal-payment="store?.minimal_payment"
 						/>
-						<span v-else class="payment-amount">{{ formatFiatAmount(amount, invoiceCurrency) }}</span>
+						<span v-else class="payment-amount">{{ formatFiatAmount(amountDue, invoiceCurrency) }}</span>
 					</template>
 				</payment-info-block>
 			</div>

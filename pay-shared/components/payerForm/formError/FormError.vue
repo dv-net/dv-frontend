@@ -1,18 +1,16 @@
 <script setup lang="ts">
 	import { computed, onMounted, ref } from "vue";
 	import { UiLink } from "@dv.net/ui-kit";
+	import type { TFormErrorType } from "@pay-shared/utils/types/payerForm";
+	import { FORM_ERROR_CLOSED_TYPES, FORM_ERROR_CONTENT } from "@pay-shared/utils/constants/payerForm";
 
-	const { type } = defineProps<{
-		type: "error" | "store-disabled" | "wrong-host";
+	const { type, returnUrl = null } = defineProps<{
+		type: TFormErrorType;
+		returnUrl?: string | null;
 	}>();
 
-	const errorMessage = computed(() => {
-		if (type === "store-disabled") {
-			return "This store has been disabled by the administrator. Try again later or contact support";
-		}
-		if (type === "wrong-host") return "This payment page is not available at this address";
-		return "An unexpected error occurred. Try again later or contact support";
-	});
+	const isClosedInvoice = computed<boolean>(() => FORM_ERROR_CLOSED_TYPES.includes(type));
+	const content = computed(() => FORM_ERROR_CONTENT[type]);
 
 	const errorImgSrc = ref<string>("");
 
@@ -27,12 +25,17 @@
 	<div class="screen">
 		<div class="error">
 			<div class="error__img">
-				<img v-if="errorImgSrc" :src="errorImgSrc" alt="error" />
+				<img v-if="errorImgSrc" :src="errorImgSrc" alt="" />
 			</div>
 			<div class="content">
-				<h3 class="content__title">{{ $t("Error") }}</h3>
-				<p class="content__text">{{ $t(errorMessage) }}</p>
-				<ui-link href="https://dv.net/#support" target="_blank">
+				<h3 class="content__title">{{ $t(content.title) }}</h3>
+				<p class="content__text">{{ $t(content.message) }}</p>
+				<template v-if="isClosedInvoice">
+					<ui-link v-if="returnUrl" :href="returnUrl">
+						{{ $t("Return to store") }}
+					</ui-link>
+				</template>
+				<ui-link v-else href="https://dv.net/#support" target="_blank">
 					{{ $t("Helpdesk") }}
 				</ui-link>
 			</div>
