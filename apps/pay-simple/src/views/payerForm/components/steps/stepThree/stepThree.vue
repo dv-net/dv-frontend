@@ -13,6 +13,7 @@
 	import AmountEditor from "@pay-shared/components/payerForm/amountEditor/AmountEditor.vue";
 	import { formatFiatAmount } from "@pay-shared/utils/helpers/fiat";
 	import PartialPaymentNotice from "@pay-simple/views/payerForm/components/partialPaymentNotice/PartialPaymentNotice.vue";
+	import InvoiceCountdown from "@pay-simple/views/payerForm/components/invoiceCountdown/InvoiceCountdown.vue";
 
 	const payerFormStore = usePayerFormStore();
 
@@ -32,7 +33,9 @@
 		isStaticInvoice,
 		isPartiallyPaid,
 		paidAmount,
-		amountDue
+		amountDue,
+		invoice,
+		isShowExpiryTimer
 	} = storeToRefs(payerFormStore);
 	const { getAmountRate } = payerFormStore;
 
@@ -72,6 +75,11 @@
 	<div class="screen">
 		<wrapper-block class="screen__first-block">
 			<div class="payment">
+				<invoice-countdown
+					v-if="isShowExpiryTimer && invoice?.expires_at"
+					:expires-at="invoice.expires_at"
+					:started-at="invoice.created_at"
+				/>
 				<partial-payment-notice
 					v-if="isPartiallyPaid"
 					:paid="paidAmount"

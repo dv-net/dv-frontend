@@ -21,6 +21,7 @@
 	import StepFour from "@pay-simple/views/payerForm/components/steps/stepFour/StepFour.vue";
 	import StepFive from "@pay-simple/views/payerForm/components/steps/stepFive/StepFive.vue";
 	import FormError from "@pay-shared/components/payerForm/formError/FormError.vue";
+	import InvoiceCountdownRow from "@pay-simple/views/payerForm/components/invoiceCountdown/InvoiceCountdownRow.vue";
 
 	const {
 		currentStep,
@@ -41,6 +42,7 @@
 		invoice,
 		invoiceCurrency,
 		isStaticInvoice,
+		isShowExpiryTimer,
 		returnUrl,
 		stepMap,
 		filteredBlockchains,
@@ -236,6 +238,13 @@
 					:amount="amountDue"
 					:fiat-currency="invoiceCurrency"
 				>
+					<template #rows>
+						<invoice-countdown-row
+							v-if="isShowExpiryTimer && invoice?.expires_at"
+							:expires-at="invoice.expires_at"
+							:started-at="invoice.created_at"
+						/>
+					</template>
 					<amount-editor
 						v-if="isStaticInvoice"
 						v-model:amount="amount"

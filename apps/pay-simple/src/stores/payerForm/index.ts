@@ -54,6 +54,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const arrayCurrencyIds = ref<string[]>([]);
 	const transactionsConfirmed = ref<IWalletTransactionResponse[]>([]);
 	const transactionsUnconfirmed = ref<IWalletTransactionResponse[]>([]);
+	const isTransactionsSynced = ref<boolean>(false);
 	const currentTransaction = ref<IWalletTransactionResponse | null>(null);
 	const errorStore = ref<TFormErrorType | null>(null);
 	const moneyCameAudioRef = ref<HTMLAudioElement | null>(null);
@@ -98,6 +99,21 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	});
 	const returnUrl = computed<string | null>(
 		() => getSafeUrl(invoice.value?.failure_redirect_url) || getSafeUrl(store.value?.site_url)
+	);
+
+	const isTransactionFound = computed<boolean>(
+		() =>
+			Boolean(currentTransaction.value) ||
+			transactionsConfirmed.value.length > 0 ||
+			transactionsUnconfirmed.value.length > 0
+	);
+	const isShowExpiryTimer = computed<boolean>(
+		() =>
+			!isStaticInvoice.value &&
+			Boolean(invoice.value?.expires_at) &&
+			isTransactionsSynced.value &&
+			!isTransactionFound.value &&
+			!errorStore.value
 	);
 
 	const isShowAdvertising = computed<boolean>(() => !isPaymentStage(currentStep.value));
@@ -173,9 +189,13 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		}
 	};
 
-	const syncInvoiceStatus = (status: InvoiceStatus) => {
+	const syncInvoiceStatus = (status: InvoiceStatus, expiresAt?: string | null) => {
 		if (!invoice.value) return;
-		invoice.value = { ...invoice.value, status };
+		invoice.value = {
+			...invoice.value,
+			status,
+			...(expiresAt !== undefined && { expires_at: expiresAt })
+		};
 	};
 
 	const finishAsClosed = (status: TInvoiceClosedStatus) => {
@@ -225,7 +245,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const getInvoiceStatusPoll = async (uuid: string) => {
 		try {
 			const data = await getApiInvoiceStatus(uuid);
-			syncInvoiceStatus(data.invoice.status);
+			syncInvoiceStatus(data.invoice.status, data.invoice.expires_at);
 			paidAmount.value = data.invoice.payment_amount ?? 0;
 
 			transactionsConfirmed.value = data.confirmed.map((payment) => {
@@ -238,6 +258,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 			transactionsUnconfirmed.value = data.unconfirmed.map((payment) =>
 				mapPaySimplePaymentToTransaction(payment)
 			);
+			isTransactionsSynced.value = true;
 
 			const currentHash = currentTransaction.value?.hash;
 			if (currentHash) {
@@ -442,6 +463,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		filteredBlockchains,
 		isShowAdvertising,
 		isShowBlockLatestTransactions,
+		isShowExpiryTimer,
 		stepMap,
 		filteredCurrencies,
 		moneyCameAudioRef,

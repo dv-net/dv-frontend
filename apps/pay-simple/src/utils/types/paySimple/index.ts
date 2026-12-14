@@ -28,6 +28,7 @@ export interface IPaySimpleInvoice {
 	user_contact: string | null;
 	external_id: string;
 	created_at: string;
+	expires_at?: string | null;
 }
 
 export interface IPaySimpleWallet {
@@ -54,6 +55,7 @@ export interface IPaySimpleInvoiceStatusInvoice {
 	amount: number | null;
 	currency: string;
 	payment_amount: number;
+	expires_at?: string | null;
 }
 
 export interface IPaySimplePaymentDetails {

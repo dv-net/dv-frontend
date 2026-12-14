@@ -81,6 +81,7 @@
 						<span class="row__label">{{ $t("Site") }}</span>
 						<span>{{ store.name }}</span>
 					</div>
+					<slot name="rows" />
 				</div>
 				<div class="details__bottom">
 					<span class="details__bottom-label">{{ $t("Sum") }}:</span>
