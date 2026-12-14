@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.1.18] - 2026-12-14
+
+- feat: show the time left to pay a dynamic pay-simple invoice [DNS-430]
+- feat: copy the network fee on the refund form [DNS-459]
+- change: move account linking and top-up onto the cloud account page
+- change: remove seed and private key downloads from hot wallets [DNS-423]
+
 ## [1.1.17] - 2026-12-10
 
 - feat: show when a pay-simple invoice has expired or been cancelled
