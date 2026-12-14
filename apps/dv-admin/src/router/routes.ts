@@ -20,6 +20,7 @@ import aml from "@dv-admin/router/modules/aml.ts";
 import notifications from "@dv-admin/router/modules/notifications.ts";
 import addressBook from "@dv-admin/router/modules/addressBook.ts";
 import admin from "@dv-admin/router/modules/admin.ts";
+import cloudAccount from "@dv-admin/router/modules/cloudAccount.ts";
 
 export const routes: Array<RouteRecordRaw> = [
 	...home,
@@ -42,5 +43,6 @@ export const routes: Array<RouteRecordRaw> = [
 	...aml,
 	...notifications,
 	...addressBook,
-	...admin
+	...admin,
+	...cloudAccount
 ];

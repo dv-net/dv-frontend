@@ -5,14 +5,10 @@
 	import { useLayoutStore } from "@dv-admin/stores/layout";
 	import { storeToRefs } from "pinia";
 	import OtpGlobalModal from "@dv-admin/components/common/otpGlobalModal/OtpGlobalModal.vue";
-	import CloudAccountModal from "@dv-admin/components/common/cloudAccountModal/CloudAccountModal.vue";
-	import TopUpModal from "@dv-admin/components/common/topUpModal/TopUpModal.vue";
 	import { useGeneralStore } from "@dv-admin/stores/general";
-	import { useAuthStore } from "@dv-admin/stores/auth";
 
 	const { isMenuCollapse } = storeToRefs(useLayoutStore());
 	const { isShowOtpGlobalModal } = storeToRefs(useGeneralStore());
-	const { isShowCloudAccountModal, isShowTopUpModal } = storeToRefs(useAuthStore());
 </script>
 
 <template>
@@ -31,8 +27,6 @@
 				<slot />
 			</div>
 			<otp-global-modal v-model:is-show="isShowOtpGlobalModal" />
-			<cloud-account-modal v-model:is-show="isShowCloudAccountModal" />
-			<top-up-modal v-model:is-show="isShowTopUpModal" />
 		</template>
 	</ui-layout>
 </template>

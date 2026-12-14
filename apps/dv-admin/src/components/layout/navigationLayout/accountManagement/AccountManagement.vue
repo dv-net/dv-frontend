@@ -10,8 +10,6 @@
 
 	const { isLoading, dictionary, hasNewVersion, systemVersions } = storeToRefs(useGeneralStore());
 	const { ownerData, isRootUser } = storeToRefs(useAuthStore());
-	const { openCloudAccountModal, openTopUpModal } = useAuthStore();
-
 	const router = useRouter();
 	const frontendVersion: string = import.meta.env.VITE_APP_VERSION || "unknown";
 </script>
@@ -35,10 +33,10 @@
 					</div>
 				</div>
 				<div class="body__actions">
-					<ui-button class="w-full" mode="neutral" size="sm" left-icon-name="add-circle" @click="openTopUpModal">
+					<ui-button class="w-full" mode="neutral" size="sm" left-icon-name="add-circle" @click="router.push({ name: 'cloud-account' })">
 						{{ $t("Top up") }}
 					</ui-button>
-					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" disabled>
+					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="settings" @click="router.push({ name: 'cloud-account' })">
 						{{ $t("Management") }}
 					</ui-button>
 				</div>
@@ -46,7 +44,7 @@
 			<div v-else class="body">
 				<span class="body__descr">{{ $t("Connect your DV.net account to expand your capabilities") }}</span>
 				<div class="body__info">
-					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="key" @click="openCloudAccountModal">
+					<ui-button class="w-full" type="secondary" size="sm" left-icon-name="key" @click="router.push({ name: 'cloud-account' })">
 						{{ $t("Activate account") }}
 					</ui-button>
 					<div class="body__info-link">

@@ -1,8 +1,10 @@
 <script setup lang="ts">
-	import { UiButton, UiForm, UiFormItem, UiInput, UiModal } from "@dv.net/ui-kit";
+	import { UiButton, UiForm, UiFormItem, UiInput } from "@dv.net/ui-kit";
 	import IconMailCode from "@dv-admin/components/icons/IconMailCode.vue";
+	import IconLogo from "@dv-admin/components/icons/IconLogo.vue";
 	import { computed, onUnmounted, ref, watch } from "vue";
 	import { useI18n } from "vue-i18n";
+	import { useRouter } from "vue-router";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import { EMAIL_REGEX } from "@shared/utils/constants/regex";
 	import { useAuthStore } from "@dv-admin/stores/auth";
@@ -12,9 +14,8 @@
 	const CODE_COOLDOWN_SEC = 60;
 
 	const { t } = useI18n();
+	const router = useRouter();
 	const { getOwnerData } = useAuthStore();
-
-	const isShow = defineModel<boolean>("isShow", { required: true, default: false });
 
 	const emailFormRef = ref<HTMLFormElement | null>(null);
 	const codeFormRef = ref<HTMLFormElement | null>(null);
@@ -29,6 +30,8 @@
 
 	let ticker = 0;
 
+	const currentStep = computed<number>(() => (step.value === "email" ? 1 : 2));
+
 	const timerLabel = computed(() => {
 		const minutes = Math.floor(secondsLeft.value / 60);
 		const seconds = secondsLeft.value % 60;
@@ -42,6 +45,11 @@
 	const codeRules = computed<UiFormRules>(() => ({
 		code: [{ validator: () => String(code.value).length === 6, message: t("Enter the code from email") }]
 	}));
+
+	const leavePage = () => {
+		if (typeof window.history.state?.back === "string") router.back();
+		else router.push({ name: "dashboard" });
+	};
 
 	const syncTimer = () => {
 		if (!codeSentAt.value) {
@@ -65,23 +73,6 @@
 	const markCodeSent = () => {
 		codeSentAt.value = Date.now();
 		startTicker();
-	};
-
-	const resetState = () => {
-		window.clearInterval(ticker);
-		step.value = "email";
-		email.value = "";
-		code.value = "";
-		codeError.value = "";
-		isSending.value = false;
-		isConfirming.value = false;
-		secondsLeft.value = 0;
-		codeSentAt.value = 0;
-	};
-
-	const closeModal = () => {
-		isShow.value = false;
-		resetState();
 	};
 
 	const requestCode = async () => {
@@ -115,7 +106,6 @@
 			isConfirming.value = true;
 			await postApiCloudAccountConfirm({ email: email.value, code: code.value });
 			await getOwnerData();
-			closeModal();
 		} catch (error: any) {
 			codeError.value = getApiErrorMessage(error);
 			console.error(error);
@@ -128,27 +118,37 @@
 		codeError.value = "";
 	});
 
-	watch(isShow, (open) => {
-		if (!open) resetState();
-	});
-
 	onUnmounted(() => {
 		window.clearInterval(ticker);
 	});
 </script>
 
 <template>
-	<ui-modal v-model="isShow" width="480" padding="32" @close="closeModal">
-		<div class="cloud-account-modal">
-			<h3 class="cloud-account-modal__title global-title-h3">{{ $t("Link id.dv.net account") }}</h3>
-			<p class="cloud-account-modal__text">
+	<section class="card">
+		<div class="card__head">
+			<icon-logo class="card__logo" />
+			<span class="card__step">
+				{{ $t("Step") }} {{ $t("{current} of {total}", { current: currentStep, total: 2 }) }}
+			</span>
+		</div>
+
+		<div class="card__progress">
+			<span v-for="item in 2" :key="item" class="card__progress-item" :class="{ active: item <= currentStep }" />
+		</div>
+
+		<div class="card__intro">
+			<h2 class="global-title-h3">{{ $t("Link id.dv.net account") }}</h2>
+			<p class="card__text">
 				{{ $t("Enter the email of your id.dv.net account to receive a confirmation code") }}
 			</p>
+		</div>
 
+		<transition name="step" mode="out-in">
 			<ui-form
 				v-if="step === 'email'"
+				key="email"
 				ref="emailFormRef"
-				class="cloud-account-modal__form"
+				class="card__form"
 				:model="{ email }"
 				:rules="emailRules"
 				@submit.prevent="handleEmailSubmit"
@@ -163,7 +163,7 @@
 						filled
 					/>
 				</ui-form-item>
-				<div class="cloud-account-modal__actions">
+				<div class="card__actions">
 					<ui-button
 						mode="neutral"
 						native-type="submit"
@@ -180,7 +180,7 @@
 						native-type="button"
 						left-icon-name="close"
 						left-icon-size="lg"
-						@click="closeModal"
+						@click="leavePage"
 					>
 						{{ $t("Cancel.verb") }}
 					</ui-button>
@@ -189,14 +189,15 @@
 
 			<ui-form
 				v-else
+				key="code"
 				ref="codeFormRef"
-				class="cloud-account-modal__form"
+				class="card__form"
 				:model="{ code }"
 				:rules="codeRules"
 				@submit.prevent="handleConfirm"
 			>
-				<div class="cloud-account-modal__notice">
-					<icon-mail-code class="cloud-account-modal__notice-icon" />
+				<div class="card__notice">
+					<icon-mail-code class="card__notice-icon" />
 					<span>{{ $t("Code sent to email") }}:</span>
 					<strong>{{ email }}</strong>
 				</div>
@@ -205,12 +206,13 @@
 						v-model="code"
 						name="one-time-code"
 						autocomplete="one-time-code"
+						inputmode="numeric"
 						:placeholder="$t('Enter the code')"
 						size="lg"
 						filled
 					/>
 				</ui-form-item>
-				<div class="cloud-account-modal__actions">
+				<div class="card__actions">
 					<ui-button
 						mode="neutral"
 						native-type="submit"
@@ -236,18 +238,70 @@
 					</ui-button>
 				</div>
 			</ui-form>
-		</div>
-	</ui-modal>
+		</transition>
+	</section>
 </template>
 
 <style scoped lang="scss">
-	.cloud-account-modal {
+	.card {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 24px;
+		width: 100%;
+		max-width: 520px;
+		padding: 32px;
+		border: 1px solid $grey;
+		border-radius: 20px;
+		background-color: $white;
+		box-shadow: 0 4px 24px rgba(48, 51, 69, 0.06);
 
-		&__title {
-			margin: 0;
+		@media (max-width: 768px) {
+			padding: 24px 16px;
+		}
+
+		&__head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+		}
+
+		&__logo {
+			width: 82px;
+			height: 24px;
+		}
+
+		&__step {
+			padding: 4px 10px;
+			border-radius: 100px;
+			background-color: $blue-opacity;
+			color: $secondary;
+			font-size: 12px;
+			font-weight: 500;
+			line-height: 16px;
+		}
+
+		&__progress {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 8px;
+		}
+
+		&__progress-item {
+			height: 4px;
+			border-radius: 4px;
+			background-color: $grey;
+			transition: background-color 0.3s ease;
+
+			&.active {
+				background-color: $blue;
+			}
+		}
+
+		&__intro {
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
 		}
 
 		&__text {
@@ -300,6 +354,31 @@
 			.ui-button {
 				width: 100%;
 			}
+		}
+	}
+
+	.step-enter-active,
+	.step-leave-active {
+		transition:
+			opacity 0.2s ease,
+			transform 0.2s ease;
+	}
+
+	.step-enter-from {
+		opacity: 0;
+		transform: translateX(12px);
+	}
+
+	.step-leave-to {
+		opacity: 0;
+		transform: translateX(-12px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.step-enter-active,
+		.step-leave-active,
+		.card__progress-item {
+			transition: none;
 		}
 	}
 </style>
