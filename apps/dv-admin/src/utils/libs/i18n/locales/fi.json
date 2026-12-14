@@ -1023,5 +1023,7 @@
   "Top up": "Lisää saldoa",
   "Top up balance": "Lisää saldoa",
   "Try again": "Yritä uudelleen",
-  "unknown": "tuntematon"
+  "unknown": "tuntematon",
+  "Account ID": "Tilin tunnus",
+  "DV.net account": "DV.net-tili"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "Платіж частково отримано",
   "Payment time has expired": "Термін оплати минув",
   "Return to store": "Повернутися до магазину",
-  "This payment page is not available at this address": "Ця сторінка оплати недоступна за цією адресою"
+  "This payment page is not available at this address": "Ця сторінка оплати недоступна за цією адресою",
+  "If you have already paid, keep this page open": "Якщо ви вже оплатили, залиште цю сторінку відкритою",
+  "Time to pay": "Час для оплати"
 }

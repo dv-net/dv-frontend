@@ -186,5 +186,7 @@
   "Payment partially received": "Плащането е частично получено",
   "Payment time has expired": "Времето за плащане изтече",
   "Return to store": "Връщане към магазина",
-  "This payment page is not available at this address": "Тази страница за плащане не е достъпна на този адрес"
+  "This payment page is not available at this address": "Тази страница за плащане не е достъпна на този адрес",
+  "If you have already paid, keep this page open": "Ако вече сте платили, оставете тази страница отворена",
+  "Time to pay": "Време за плащане"
 }

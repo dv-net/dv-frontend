@@ -186,5 +186,7 @@
   "Payment partially received": "تم استلام الدفعة جزئيًا",
   "Payment time has expired": "انتهت مهلة الدفع",
   "Return to store": "العودة إلى المتجر",
-  "This payment page is not available at this address": "صفحة الدفع هذه غير متاحة على هذا العنوان"
+  "This payment page is not available at this address": "صفحة الدفع هذه غير متاحة على هذا العنوان",
+  "If you have already paid, keep this page open": "إذا كنت قد دفعت بالفعل، فأبقِ هذه الصفحة مفتوحة",
+  "Time to pay": "وقت الدفع"
 }

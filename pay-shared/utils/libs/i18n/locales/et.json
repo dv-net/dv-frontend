@@ -186,5 +186,7 @@
   "Payment partially received": "Makse osaliselt laekunud",
   "Payment time has expired": "Makse aeg on aegunud",
   "Return to store": "Tagasi poodi",
-  "This payment page is not available at this address": "See makseleht ei ole sellel aadressil saadaval"
+  "This payment page is not available at this address": "See makseleht ei ole sellel aadressil saadaval",
+  "If you have already paid, keep this page open": "Kui olete juba maksnud, hoidke see leht avatuna",
+  "Time to pay": "Aeg maksmiseks"
 }

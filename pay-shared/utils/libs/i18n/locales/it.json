@@ -186,5 +186,7 @@
   "Payment partially received": "Pagamento parzialmente ricevuto",
   "Payment time has expired": "Il tempo per il pagamento è scaduto",
   "Return to store": "Torna al negozio",
-  "This payment page is not available at this address": "Questa pagina di pagamento non è disponibile a questo indirizzo"
+  "This payment page is not available at this address": "Questa pagina di pagamento non è disponibile a questo indirizzo",
+  "If you have already paid, keep this page open": "Se hai già effettuato il pagamento, tieni aperta questa pagina",
+  "Time to pay": "Tempo per pagare"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "Fizetés részben beérkezett",
   "Payment time has expired": "A fizetési idő lejárt",
   "Return to store": "Vissza az üzletbe",
-  "This payment page is not available at this address": "Ez a fizetési oldal nem érhető el ezen a címen"
+  "This payment page is not available at this address": "Ez a fizetési oldal nem érhető el ezen a címen",
+  "If you have already paid, keep this page open": "Ha már fizetett, tartsa nyitva ezt az oldalt",
+  "Time to pay": "Fizetésre rendelkezésre álló idő"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "Maksu vastaanotettu osittain",
   "Payment time has expired": "Maksuaika on umpeutunut",
   "Return to store": "Palaa kauppaan",
-  "This payment page is not available at this address": "Tämä maksusivu ei ole saatavilla tässä osoitteessa"
+  "This payment page is not available at this address": "Tämä maksusivu ei ole saatavilla tässä osoitteessa",
+  "If you have already paid, keep this page open": "Jos olet jo maksanut, pidä tämä sivu auki",
+  "Time to pay": "Aikaa maksaa"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "Betaling gedeeltelijk ontvangen",
   "Payment time has expired": "De betalingstijd is verstreken",
   "Return to store": "Terug naar winkel",
-  "This payment page is not available at this address": "Deze betaalpagina is niet beschikbaar op dit adres"
+  "This payment page is not available at this address": "Deze betaalpagina is niet beschikbaar op dit adres",
+  "If you have already paid, keep this page open": "Als u al heeft betaald, houd deze pagina open",
+  "Time to pay": "Tijd om te betalen"
 }

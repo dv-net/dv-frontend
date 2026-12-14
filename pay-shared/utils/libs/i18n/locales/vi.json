@@ -186,5 +186,7 @@
   "Payment partially received": "Khoản thanh toán đã được nhận một phần",
   "Payment time has expired": "Thời gian thanh toán đã hết hạn",
   "Return to store": "Quay lại cửa hàng",
-  "This payment page is not available at this address": "Trang thanh toán này không khả dụng tại địa chỉ này"
+  "This payment page is not available at this address": "Trang thanh toán này không khả dụng tại địa chỉ này",
+  "If you have already paid, keep this page open": "Nếu bạn đã thanh toán, hãy giữ trang này mở",
+  "Time to pay": "Thời gian để thanh toán"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "已部分收到付款",
   "Payment time has expired": "支付时间已过期",
   "Return to store": "返回商店",
-  "This payment page is not available at this address": "此付款页面在此地址不可用"
+  "This payment page is not available at this address": "此付款页面在此地址不可用",
+  "If you have already paid, keep this page open": "如果您已经付款，请保持此页面打开",
+  "Time to pay": "支付时间"
 }

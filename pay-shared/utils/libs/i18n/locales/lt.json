@@ -186,5 +186,7 @@
   "Payment partially received": "Mokėjimas iš dalies gautas",
   "Payment time has expired": "Mokėjimo laikas baigėsi",
   "Return to store": "Grįžti į parduotuvę",
-  "This payment page is not available at this address": "Šis mokėjimo puslapis šiuo adresu nepasiekiamas"
+  "This payment page is not available at this address": "Šis mokėjimo puslapis šiuo adresu nepasiekiamas",
+  "If you have already paid, keep this page open": "Jei jau sumokėjote, laikykite šį puslapį atidarytą",
+  "Time to pay": "Laikas sumokėti"
 }

@@ -186,5 +186,7 @@
   "Payment partially received": "Η πληρωμή ελήφθη μερικώς",
   "Payment time has expired": "Ο χρόνος πληρωμής έχει λήξει",
   "Return to store": "Επιστροφή στο κατάστημα",
-  "This payment page is not available at this address": "Αυτή η σελίδα πληρωμής δεν είναι διαθέσιμη σε αυτήν τη διεύθυνση"
+  "This payment page is not available at this address": "Αυτή η σελίδα πληρωμής δεν είναι διαθέσιμη σε αυτήν τη διεύθυνση",
+  "If you have already paid, keep this page open": "Αν έχετε ήδη πληρώσει, κρατήστε αυτήν τη σελίδα ανοιχτή",
+  "Time to pay": "Χρόνος για πληρωμή"
 }

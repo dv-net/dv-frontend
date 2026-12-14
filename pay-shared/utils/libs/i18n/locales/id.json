@@ -186,5 +186,7 @@
   "Payment partially received": "Pembayaran diterima sebagian",
   "Payment time has expired": "Waktu pembayaran telah kedaluwarsa",
   "Return to store": "Kembali ke toko",
-  "This payment page is not available at this address": "Halaman pembayaran ini tidak tersedia di alamat ini"
+  "This payment page is not available at this address": "Halaman pembayaran ini tidak tersedia di alamat ini",
+  "If you have already paid, keep this page open": "Jika Anda sudah membayar, biarkan halaman ini tetap terbuka",
+  "Time to pay": "Waktu untuk membayar"
 }

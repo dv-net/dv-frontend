@@ -186,5 +186,7 @@
   "Payment partially received": "Maksājums daļēji saņemts",
   "Payment time has expired": "Maksājuma laiks ir beidzies",
   "Return to store": "Atgriezties veikalā",
-  "This payment page is not available at this address": "Šī maksājuma lapa šajā adresē nav pieejama"
+  "This payment page is not available at this address": "Šī maksājuma lapa šajā adresē nav pieejama",
+  "If you have already paid, keep this page open": "Ja maksājums jau ir veikts, atstājiet šo lapu atvērtu",
+  "Time to pay": "Laiks apmaksai"
 }

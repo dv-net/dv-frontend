@@ -1023,5 +1023,7 @@
   "Top up": "Ricarica",
   "Top up balance": "Ricarica saldo",
   "Try again": "Riprova",
-  "unknown": "sconosciuto"
+  "unknown": "sconosciuto",
+  "Account ID": "ID account",
+  "DV.net account": "Account DV.net"
 }

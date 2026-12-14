@@ -186,5 +186,7 @@
   "Payment partially received": "Ödeme kısmen alındı",
   "Payment time has expired": "Ödeme süresi doldu",
   "Return to store": "Mağazaya dön",
-  "This payment page is not available at this address": "Bu ödeme sayfası bu adreste mevcut değil"
+  "This payment page is not available at this address": "Bu ödeme sayfası bu adreste mevcut değil",
+  "If you have already paid, keep this page open": "Ödemeyi zaten yaptıysanız, bu sayfayı açık tutun",
+  "Time to pay": "Ödeme süresi"
 }

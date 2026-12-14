@@ -1023,5 +1023,7 @@
   "Top up": "Recharger",
   "Top up balance": "Recharger le solde",
   "Try again": "Réessayer",
-  "unknown": "inconnu"
+  "unknown": "inconnu",
+  "Account ID": "ID du compte",
+  "DV.net account": "Compte DV.net"
 }

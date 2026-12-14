@@ -186,5 +186,7 @@
   "Payment partially received": "Malipo yamepokelewa kwa sehemu",
   "Payment time has expired": "Muda wa malipo umeisha",
   "Return to store": "Rudi dukani",
-  "This payment page is not available at this address": "Ukurasa huu wa malipo haupatikani katika anwani hii"
+  "This payment page is not available at this address": "Ukurasa huu wa malipo haupatikani katika anwani hii",
+  "If you have already paid, keep this page open": "Ikiwa tayari umelipa, acha ukurasa huu wazi",
+  "Time to pay": "Muda wa kulipa"
 }

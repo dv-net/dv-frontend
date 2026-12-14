@@ -186,5 +186,7 @@
   "Payment partially received": "পেমেন্ট আংশিকভাবে প্রাপ্ত হয়েছে",
   "Payment time has expired": "পেমেন্টের সময় শেষ হয়ে গেছে",
   "Return to store": "স্টোরে ফিরে যান",
-  "This payment page is not available at this address": "এই পেমেন্ট পেজটি এই ঠিকানায় উপলব্ধ নয়"
+  "This payment page is not available at this address": "এই পেমেন্ট পেজটি এই ঠিকানায় উপলব্ধ নয়",
+  "If you have already paid, keep this page open": "আপনি যদি ইতিমধ্যেই পেমেন্ট করে থাকেন, এই পেজটি খোলা রাখুন",
+  "Time to pay": "পেমেন্ট করার সময়"
 }

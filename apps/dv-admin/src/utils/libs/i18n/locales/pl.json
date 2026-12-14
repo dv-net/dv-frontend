@@ -1023,5 +1023,7 @@
   "Top up": "Doładuj",
   "Top up balance": "Doładuj saldo",
   "Try again": "Spróbuj ponownie",
-  "unknown": "nieznane"
+  "unknown": "nieznane",
+  "Account ID": "Identyfikator konta",
+  "DV.net account": "Konto DV.net"
 }

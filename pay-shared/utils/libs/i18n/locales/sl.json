@@ -186,5 +186,7 @@
   "Payment partially received": "Plačilo delno prejeto",
   "Payment time has expired": "Čas za plačilo je potekel",
   "Return to store": "Nazaj v trgovino",
-  "This payment page is not available at this address": "Ta plačilna stran ni na voljo na tem naslovu"
+  "This payment page is not available at this address": "Ta plačilna stran ni na voljo na tem naslovu",
+  "If you have already paid, keep this page open": "Če ste že plačali, pustite to stran odprto",
+  "Time to pay": "Čas za plačilo"
 }

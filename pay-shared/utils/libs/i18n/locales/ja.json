@@ -186,5 +186,7 @@
   "Payment partially received": "支払いを一部受領しました",
   "Payment time has expired": "支払い期限が切れました",
   "Return to store": "ストアに戻る",
-  "This payment page is not available at this address": "この支払いページはこのアドレスでは利用できません"
+  "This payment page is not available at this address": "この支払いページはこのアドレスでは利用できません",
+  "If you have already paid, keep this page open": "すでにお支払い済みの場合は、このページを開いたままにしてください",
+  "Time to pay": "支払い期限"
 }

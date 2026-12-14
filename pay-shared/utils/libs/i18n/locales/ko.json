@@ -186,5 +186,7 @@
   "Payment partially received": "결제가 일부 수신되었습니다",
   "Payment time has expired": "결제 시간이 만료되었습니다",
   "Return to store": "스토어로 돌아가기",
-  "This payment page is not available at this address": "이 결제 페이지는 이 주소에서 사용할 수 없습니다"
+  "This payment page is not available at this address": "이 결제 페이지는 이 주소에서 사용할 수 없습니다",
+  "If you have already paid, keep this page open": "이미 결제하셨다면 이 페이지를 열어 두세요",
+  "Time to pay": "결제까지 남은 시간"
 }

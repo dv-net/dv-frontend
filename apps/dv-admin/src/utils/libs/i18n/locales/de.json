@@ -1023,5 +1023,7 @@
   "Top up": "Aufladen",
   "Top up balance": "Guthaben aufladen",
   "Try again": "Erneut versuchen",
-  "unknown": "unbekannt"
+  "unknown": "unbekannt",
+  "Account ID": "Konto-ID",
+  "DV.net account": "DV.net-Konto"
 }

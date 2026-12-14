@@ -186,5 +186,7 @@
   "Payment partially received": "Betaling delvist modtaget",
   "Payment time has expired": "Betalingstiden er udløbet",
   "Return to store": "Vend tilbage til butikken",
-  "This payment page is not available at this address": "Denne betalingsside er ikke tilgængelig på denne adresse"
+  "This payment page is not available at this address": "Denne betalingsside er ikke tilgængelig på denne adresse",
+  "If you have already paid, keep this page open": "Hvis du allerede har betalt, skal du holde denne side åben",
+  "Time to pay": "Tid til at betale"
 }

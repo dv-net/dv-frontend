@@ -186,5 +186,7 @@
   "Payment partially received": "Plată primită parțial",
   "Payment time has expired": "Timpul de plată a expirat",
   "Return to store": "Înapoi la magazin",
-  "This payment page is not available at this address": "Această pagină de plată nu este disponibilă la această adresă"
+  "This payment page is not available at this address": "Această pagină de plată nu este disponibilă la această adresă",
+  "If you have already paid, keep this page open": "Dacă ai plătit deja, menține această pagină deschisă",
+  "Time to pay": "Timp pentru plată"
 }

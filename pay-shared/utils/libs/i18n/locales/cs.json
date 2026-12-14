@@ -186,5 +186,7 @@
   "Payment partially received": "Platba částečně přijata",
   "Payment time has expired": "Čas pro platbu vypršel",
   "Return to store": "Zpět do obchodu",
-  "This payment page is not available at this address": "Tato platební stránka není na této adrese dostupná"
+  "This payment page is not available at this address": "Tato platební stránka není na této adrese dostupná",
+  "If you have already paid, keep this page open": "Pokud jste již zaplatili, nechte tuto stránku otevřenou",
+  "Time to pay": "Čas na zaplacení"
 }
