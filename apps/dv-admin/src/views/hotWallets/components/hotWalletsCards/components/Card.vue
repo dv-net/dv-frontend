@@ -1,5 +1,4 @@
 <script setup lang="ts">
-	import { useHotWalletsStore } from "@dv-admin/stores/hotWallets";
 	import DisplayHash from "@shared/components/ui/displayHash/DisplayHash.vue";
 	import {
 		formatAmountBlockchain,
@@ -7,14 +6,13 @@
 		getCurrentBlockchain,
 		getCurrentCoin
 	} from "@shared/utils/helpers/general.ts";
-	import { UiCheckbox, UiIconButton, UiTooltip, UiIcon } from "@dv.net/ui-kit";
+	import { UiIconButton, UiTooltip, UiIcon } from "@dv.net/ui-kit";
 	import type { IHotWalletsItem } from "@dv-admin/utils/types/api/apiGo.ts";
 	import BlockchainIcon from "@shared/components/ui/blockchainIcon/BlockchainIcon.vue";
 	import { getLinkSearch } from "@shared/utils/helpers/linkExplorer.ts";
 	import SendButton from "@dv-admin/views/hotWallets/components/sendButton/SendButton.vue";
 
 	const item = defineModel<IHotWalletsItem>({ required: true });
-	const { handleSelectWallet } = useHotWalletsStore();
 </script>
 
 <template>
@@ -22,19 +20,7 @@
 		<div class="card__top">
 			<div class="currency">
 				<div class="currency__icon">
-					<ui-checkbox
-						v-model="item.isSelected"
-						@change="handleSelectWallet(item)"
-						:class="{ currency__icon__checkbox: true, isChecked: item.isSelected }"
-					/>
-
-					<blockchain-icon
-						v-if="!item.isSelected"
-						:type="item.currency_id"
-						width="36px"
-						height="36px"
-						class="currency__icon__blockchain"
-					/>
+					<blockchain-icon :type="item.currency_id" width="36px" height="36px" />
 				</div>
 
 				<div class="content">
@@ -129,36 +115,6 @@
 					@extend .center;
 					width: 36px;
 					height: 36px;
-
-					&:hover {
-						.currency__icon__checkbox {
-							display: block;
-						}
-
-						.currency__icon__blockchain {
-							position: absolute;
-							z-index: -1;
-						}
-					}
-
-					&__checkbox {
-						transition: opacity 0.2s;
-						display: none;
-
-						svg {
-							width: 100%;
-							height: 100%;
-						}
-
-						&.isChecked {
-							display: block;
-						}
-					}
-
-					&__blockchain {
-						display: block;
-						transition: opacity 0.2s;
-					}
 				}
 			}
 

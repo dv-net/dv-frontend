@@ -280,15 +280,6 @@ export interface IExternalWalletRequest {
 	currency: string | null;
 }
 
-export interface IWalletSeedsResponse {
-	mnemonic?: string;
-	pass_phrase?: string;
-}
-
-export interface IWalletKeysResponse {
-	keys?: any;
-}
-
 export interface IStoreHistoryWebhooks {
 	id: string;
 	created_at: string;
@@ -364,7 +355,6 @@ export interface IHotWalletsItem {
 	wallet_id: string;
 	currency_id: BlockchainType;
 	dirty: boolean;
-	isSelected: boolean;
 }
 
 export interface IHotWalletsPagination {
@@ -1176,20 +1166,6 @@ export interface INotificationsRequest {
 export interface INotificationsTypesResponse {
 	label: string;
 	value: string;
-}
-
-export interface IWithdrawMultipleRequest {
-	currency_id: string;
-	withdrawal_wallet_id?: string;
-	wallet_address_id?: string[];
-	exclude_wallet_addresses_ids?: string[];
-}
-
-export interface IWalletKeysHotRequest {
-	file_type: "json" | "csv";
-	totp: string;
-	exclude_wallet_address_ids?: string[];
-	wallet_address_ids?: string[];
 }
 
 export interface IRegularAddressesResponse {

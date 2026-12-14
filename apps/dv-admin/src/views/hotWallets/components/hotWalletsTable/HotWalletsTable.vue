@@ -4,7 +4,7 @@
 	import { useHotWalletsStore } from "@dv-admin/stores/hotWallets";
 	import DisplayHash from "@shared/components/ui/displayHash/DisplayHash.vue";
 	import SendButton from "@dv-admin/views/hotWallets/components/sendButton/SendButton.vue";
-	import { UiCheckbox, UiTable, UiTooltip, UiIcon } from "@dv.net/ui-kit";
+	import { UiTable, UiTooltip, UiIcon } from "@dv.net/ui-kit";
 	import { computed } from "vue";
 	import type { UiTableHeader } from "@dv.net/ui-kit/dist/components/UiTable/types";
 	import type { UiPaginationMeta } from "@dv.net/ui-kit/dist/components/UiPagination/types";
@@ -12,12 +12,11 @@
 	import { formatAmountBlockchain, formatDollars, getCurrentCoin } from "@shared/utils/helpers/general";
 
 	const { wallets, walletsPagination, isLoading } = storeToRefs(useHotWalletsStore());
-	const { getWallets, handleSelectWallet } = useHotWalletsStore();
+	const { getWallets } = useHotWalletsStore();
 
 	const { t } = useI18n();
 
 	const headers = computed<UiTableHeader[]>(() => [
-		{ name: "checkbox", width: "40" },
 		{
 			name: "currency_id",
 			label: t("Blockchain")
@@ -48,10 +47,6 @@
 			table-layout="fixed"
 			:isShowPerPageSelect="false"
 		>
-			<template #body-cell-checkbox="{ row }">
-				<ui-checkbox size="sm" v-model="row.isSelected" @change="handleSelectWallet(row)" />
-			</template>
-
 			<template #body-cell-currency_id="{ row }">
 				<div class="currency-cell">
 					<blockchain-card :type="row.currency_id" />

@@ -1,40 +1,17 @@
 <script setup lang="ts">
-	import { UiButton, UiDropdown, UiIcon, UiIconButton, UiInput, UiLink, UiSelect } from "@dv.net/ui-kit";
+	import { UiIcon, UiIconButton, UiInput, UiSelect } from "@dv.net/ui-kit";
 	import { storeToRefs } from "pinia";
 	import { useHotWalletsStore } from "@dv-admin/stores/hotWallets";
 	import { debounce } from "@shared/utils/helpers/debounce";
-	import { computed, ref, watch } from "vue";
-	import { useNotifications } from "@shared/utils/composables/useNotifications";
+	import { computed } from "vue";
 	import { useI18n } from "vue-i18n";
-	import DialogShowAddresses from "@dv-admin/views/hotWallets/components/filters/dialogShowAddresses/DialogShowAddresses.vue";
-	import { useGeneralStore } from "@dv-admin/stores/general";
 	import { USER } from "@dv-admin/utils/constants/user";
 
-	const { notify } = useNotifications();
 	const { t } = useI18n();
-	const {
-		walletsFilter,
-		includedWallets,
-		excludedWallets,
-		wallets,
-		currentBlockchainHotWallets,
-		allWallets,
-		balanceFiatFrom,
-		isSelectedAllWallets
-	} = storeToRefs(useHotWalletsStore());
-	const { getWallets, postWithdrawMultipleManualOrProcessing, postWalletKeysHot } = useHotWalletsStore();
-	const { bitcoinLikeNetworks } = storeToRefs(useGeneralStore());
-	const { openOtpGlobalModal } = useGeneralStore();
+	const { walletsFilter, balanceFiatFrom } = storeToRefs(useHotWalletsStore());
+	const { getWallets } = useHotWalletsStore();
 
 	const toggleView = defineModel<boolean>("toggleView", { required: true, default: false });
-	const isShowDropdownKeys = ref<boolean>(false);
-	const isShowDropdown = ref<boolean>(false);
-	const isOpenModalSendWallets = ref<boolean>(false);
-
-	const isShowBtnSend = computed<boolean>(
-		() => bitcoinLikeNetworks.value.includes(currentBlockchainHotWallets.value) && !!includedWallets.value.length
-	);
-	const isShowBtnDownloadKeys = computed<boolean>(() => !!includedWallets.value.length);
 
 	const debouncedSearch = debounce(getWallets, 500);
 
@@ -61,64 +38,6 @@
 		walletsFilter.value.is_sort_by_balance = !walletsFilter.value.is_sort_by_balance;
 		await getWallets();
 	};
-
-	const handleSendWallet = async (type: "rules" | "processing") => {
-		isShowDropdown.value = false;
-		if (type === "processing") {
-			await postWithdrawMultipleManualOrProcessing("processing", currentBlockchainHotWallets.value);
-			notify(t("Success"), "success");
-		}
-		if (type === "rules") {
-			isOpenModalSendWallets.value = true;
-		}
-	};
-
-	const handleDownloadKeys = (typeFile: "json" | "csv") => {
-		isShowDropdownKeys.value = false;
-		openOtpGlobalModal(() => postWalletKeysHot(typeFile));
-	};
-
-	const handleClearSelectedElements = () => {
-		includedWallets.value = [];
-		wallets.value.forEach((item) => (item.isSelected = false));
-	};
-
-	const handleChangeSelectOnPage = () => {
-		wallets.value.forEach((item) => (item.isSelected = true));
-		const allElementsOnPage = wallets.value.map((item) => item.id);
-		if (isSelectedAllWallets.value)
-			excludedWallets.value = excludedWallets.value.filter((el) => !allElementsOnPage.includes(el));
-		else includedWallets.value = Array.from(new Set([...includedWallets.value, ...allElementsOnPage]));
-	};
-
-	const handleChangeSelectAll = () => {
-		wallets.value.forEach((item) => (item.isSelected = true));
-		excludedWallets.value = [];
-		isSelectedAllWallets.value = true;
-	};
-
-	watch(
-		() => includedWallets.value,
-		(newVal, prevVal) => {
-			// if selected nothing turn off "selecting all wallets"
-			if (includedWallets.value.length === 0) isSelectedAllWallets.value = false;
-
-			// check some item at the table body
-			if (
-				isSelectedAllWallets.value &&
-				(newVal.length === prevVal.length - 1 || newVal.length - 1 === prevVal.length)
-			) {
-				const diffVal =
-					newVal.filter((item) => !prevVal.includes(item))[0] || prevVal.filter((item) => !newVal.includes(item))[0];
-
-				if (excludedWallets.value.includes(diffVal)) {
-					excludedWallets.value = excludedWallets.value.filter((item) => item !== diffVal);
-				} else {
-					excludedWallets.value.push(diffVal);
-				}
-			}
-		}
-	);
 </script>
 
 <template>
@@ -187,85 +106,7 @@
 				</div>
 			</div>
 		</div>
-
-		<div v-show="includedWallets.length" class="filters__bottom">
-			<div class="inner">
-				<div class="left">
-					<ui-link @click="handleChangeSelectOnPage">{{ $t("Select all on page") }}</ui-link>
-					<span class="left__line" />
-					<div class="left__select">
-						<span>
-							{{
-								$t("Selected: {numberSelected} of {numberAll}", {
-									numberSelected: isSelectedAllWallets ? allWallets - excludedWallets.length : includedWallets.length,
-									numberAll: allWallets
-								})
-							}}
-						</span>
-						<ui-icon-button icon-name="close" class="pointer" @click="handleClearSelectedElements" container-small />
-					</div>
-
-					<ui-link @click="handleChangeSelectAll"> {{ $t("Select all") }} ({{ allWallets }})</ui-link>
-				</div>
-
-				<div class="right">
-					<ui-dropdown
-						v-if="isShowBtnSend"
-						trigger="click"
-						popper-class="global-dropdown__wallets"
-						placement="bottom-end"
-						v-model="isShowDropdown"
-					>
-						<template #reference>
-							<ui-button type="outline" size="md">
-								{{ $t("Send") }}
-							</ui-button>
-						</template>
-
-						<template #default>
-							<div class="global-dropdown__wallets-list">
-								<div class="global-dropdown__wallets-item" @click="handleSendWallet('rules')">
-									<span>{{ $t("According to the withdrawal rules") }}</span>
-								</div>
-
-								<div class="global-dropdown__wallets-item" @click="handleSendWallet('processing')">
-									<span>{{ $t("To the processing") }}</span>
-								</div>
-							</div>
-						</template>
-					</ui-dropdown>
-
-					<ui-dropdown
-						v-if="isShowBtnDownloadKeys"
-						trigger="click"
-						popper-class="global-dropdown__wallets"
-						placement="bottom-end"
-						v-model="isShowDropdownKeys"
-					>
-						<template #reference>
-							<ui-button type="outline" size="md">
-								{{ $t("Download keys") }}
-							</ui-button>
-						</template>
-
-						<template #default>
-							<div class="global-dropdown__wallets-list">
-								<div class="global-dropdown__wallets-item" @click="handleDownloadKeys('json')">
-									<span>{{ $t("In JSON format") }}</span>
-								</div>
-
-								<div class="global-dropdown__wallets-item" @click="handleDownloadKeys('csv')">
-									<span>{{ $t("In CSV format") }}</span>
-								</div>
-							</div>
-						</template>
-					</ui-dropdown>
-				</div>
-			</div>
-		</div>
 	</div>
-
-	<dialog-show-addresses v-model:is-open="isOpenModalSendWallets" :currency-id="currentBlockchainHotWallets" />
 </template>
 
 <style scoped lang="scss">
@@ -344,60 +185,6 @@
 						}
 					}
 				}
-			}
-		}
-
-		&__bottom {
-			min-height: 56px;
-			display: flex;
-			padding: 8px 24px;
-			background-color: #eef2f7;
-			border-top: 1px solid $grey;
-			border-bottom: 1px solid $grey;
-
-			.inner {
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				gap: 20px;
-				flex-grow: 1;
-			}
-
-			.left {
-				display: flex;
-				align-items: center;
-				gap: 16px;
-
-				&__line {
-					width: 1px;
-					height: 20px;
-					background-color: $grey-light;
-				}
-
-				&__select {
-					display: flex;
-					align-items: center;
-					gap: 4px;
-					color: $secondary;
-					font-size: 14px;
-					font-weight: 500;
-					line-height: 16px;
-				}
-
-				&__select-all {
-					display: flex;
-					align-items: center;
-					color: $blue;
-					font-size: 14px;
-					font-weight: 500;
-					line-height: 16px;
-				}
-			}
-
-			.right {
-				display: flex;
-				align-items: center;
-				gap: 8px;
 			}
 		}
 	}

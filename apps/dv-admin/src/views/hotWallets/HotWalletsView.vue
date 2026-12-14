@@ -1,8 +1,7 @@
 <script setup lang="ts">
-	import { UiButton, UiSkeleton, UiSwitch } from "@dv.net/ui-kit";
+	import { UiSkeleton, UiSwitch } from "@dv.net/ui-kit";
 	import Balances from "@dv-admin/views/hotWallets/components/balances/Balances.vue";
 	import HotWalletsTable from "@dv-admin/views/hotWallets/components/hotWalletsTable/HotWalletsTable.vue";
-	import SavePhrasesDialog from "@dv-admin/views/hotWallets/components/savePhrasesDialog/SavePhrasesDialog.vue";
 	import { onMounted, onUnmounted, ref } from "vue";
 	import { useHotWalletsStore } from "@dv-admin/stores/hotWallets";
 	import { checkIsJSON } from "@shared/utils/helpers/general";
@@ -16,7 +15,6 @@
 	const { getWallets, getWalletSummary, resetDataHotWallets } = useHotWalletsStore();
 	const { isHideLowBalance, isLoading, walletSummary, isLoadingWalletSummary } = storeToRefs(useHotWalletsStore());
 
-	const isOpenModalSeeds = ref<boolean>(false);
 	const toggleView = ref<boolean>(false);
 
 	const handleChangeVisibleBalance = async () => {
@@ -41,14 +39,6 @@
 	<div class="page">
 		<div class="page__title">
 			<h1 class="global-title-h1">{{ $t("Hot wallets") }}</h1>
-			<ui-button class="button-gap-4" type="secondary" @click="isOpenModalSeeds = true">
-				{{ $t("Download seed phrases") }}
-				<tooltip-helper
-					:title="$t('Download seed phrases')"
-					:text="$t('Used to restore access to your wallets. We recommend storing them in a safe place')"
-				/>
-			</ui-button>
-			<save-phrases-dialog v-model="isOpenModalSeeds" type="seeds" />
 		</div>
 
 		<template v-if="!walletSummary.length && (isLoading || isLoadingWalletSummary)">
@@ -102,12 +92,6 @@
 			justify-content: space-between;
 			gap: 20px;
 			margin: 0 0 32px;
-
-			.button-gap-4 {
-				:deep(.ui-button__content) {
-					gap: 4px;
-				}
-			}
 		}
 
 		.wallets {
