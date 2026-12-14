@@ -84,8 +84,11 @@
 		return formatCrypto(current.fee_balance, current.fee_currency_id, true);
 	});
 
+	const hasEstimatedFee = (current: IRefundEstimate) =>
+		current.estimated_fee !== null && current.estimated_fee !== undefined && current.estimated_fee !== "";
+
 	const networkFeeLabel = (current: IRefundEstimate) => {
-		if (current.estimated_fee !== null && current.estimated_fee !== undefined && current.estimated_fee !== "") {
+		if (hasEstimatedFee(current)) {
 			return formatCrypto(current.estimated_fee, current.fee_currency_id, true);
 		}
 		if (current.fee_from_amount) return t("Taken from the refund amount");
@@ -203,7 +206,15 @@
 										<circle class="claim-form__timer-value" cx="10" cy="10" r="7" />
 									</svg>
 								</dt>
-								<dd>{{ networkFeeLabel(estimate) }}</dd>
+								<dd class="claim-form__fee">
+									<span>{{ networkFeeLabel(estimate) }}</span>
+									<ui-copy-text
+										v-if="hasEstimatedFee(estimate)"
+										:copied-text="String(estimate.estimated_fee)"
+										color-icon="#A4A5B1"
+										size-icon="sm"
+									/>
+								</dd>
 							</div>
 						</dl>
 					</div>
@@ -499,6 +510,12 @@
 					overflow-wrap: anywhere;
 				}
 			}
+		}
+
+		&__fee {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
 		}
 
 		&__actions {
