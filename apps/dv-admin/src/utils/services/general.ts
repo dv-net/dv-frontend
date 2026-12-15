@@ -14,9 +14,3 @@ export const getApiSystemVersions = async (suppressNotify: boolean): Promise<ISy
 export const postApiNotificationsTest = async (recipient: string) => {
 	await api.post("/dv-admin/notifications/test", { recipient });
 };
-
-export const getApiMnemonicGenerate = async (length: string): Promise<string> => {
-	const config = { params: { length } };
-	const resp = await api.get("/public/mnemonic/generate", config);
-	return resp.data.data.mnemonic;
-};

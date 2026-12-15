@@ -69,6 +69,20 @@ export interface IUser2FaResponse {
 	secret: string;
 }
 
+export interface IOwnerMnemonicResponse {
+	words: string[];
+	/** 1-based word positions to confirm */
+	check_positions: number[];
+	expires_at: string;
+}
+
+export interface IOwnerCheckWord {
+	position: number;
+	word: string;
+}
+
+export type IRegisterOwnerRequest = { check_words: IOwnerCheckWord[] } | { mnemonic: string };
+
 export interface IOwnerDataResponse {
 	is_authorized: boolean;
 	balance: string | null;

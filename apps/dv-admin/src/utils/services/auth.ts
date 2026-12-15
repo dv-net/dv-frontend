@@ -5,6 +5,8 @@ import type {
 	IChangePasswordRequest,
 	INotificationsListResponse,
 	IOwnerDataResponse,
+	IOwnerMnemonicResponse,
+	IRegisterOwnerRequest,
 	IResetPasswordRequest,
 	ITopUpAddressResponse,
 	ISignInRequest,
@@ -46,8 +48,13 @@ export async function postRegisterUser(body = {} as ISignUpRequest): Promise<str
 	return resp.data.data.token;
 }
 
-export const postApiProcessingRegisterOwner = async (mnemonic: string) => {
-	await api.post("/dv-admin/processing/register-owner", { mnemonic });
+export const postApiProcessingOwnerMnemonic = async (): Promise<IOwnerMnemonicResponse> => {
+	const resp = await api.post("/dv-admin/processing/owner-mnemonic", undefined, { suppressNotify: true });
+	return resp.data.data;
+};
+
+export const postApiProcessingRegisterOwner = async (body: IRegisterOwnerRequest) => {
+	await api.post("/dv-admin/processing/register-owner", body, { suppressNotify: true });
 };
 
 export async function getApiUser(): Promise<IUserResponse> {
