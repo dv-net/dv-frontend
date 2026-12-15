@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.1.19] - 2026-12-15
+
+- feat: register the owner with a server-generated seed phrase confirmed by check words [DNS-474]
+- feat: show how long the generated seed phrase stays valid [DNS-474]
+- change: always generate a 24-word seed phrase; 12 words only when importing your own [DNS-474]
+- change: drop the public mnemonic generator [DNS-474]
+
 ## [1.1.18] - 2026-12-14
 
 - feat: show the time left to pay a dynamic pay-simple invoice [DNS-430]
