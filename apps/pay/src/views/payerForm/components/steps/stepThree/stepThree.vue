@@ -2,7 +2,6 @@
 	import { usePayerFormStore } from "@pay/stores/payerForm";
 	import { storeToRefs } from "pinia";
 	import { computed, onMounted, ref } from "vue";
-	import type { CurrencyType } from "@shared/utils/types/blockchain";
 	import WrapperBlock from "@pay-shared/components/payerForm/wrapperBlock/WrapperBlock.vue";
 	import WalletTronConnect from "@pay-shared/components/payerForm/walletTronConnect/WalletTronConnect.vue";
 	import { evmArray } from "@pay-shared/utils/constants/connectWallet/evm.ts";
@@ -34,7 +33,8 @@
 	const isEvmConnected = computed(() => walletEvmConnectRef.value?.isConnected || false);
 	const isLoadingEvmBtn = computed(() => walletEvmConnectRef.value?.isLoadingBtn || false);
 
-	const currentPrice = computed<string>(() => getAmountRate(currentCurrency.value as CurrencyType));
+	const currentPrice = computed(() => getAmountRate(currentCurrencyChainId.value));
+	const paymentAddress = computed(() => (currentPrice.value ? currentAddress.value : null));
 	const isTronSupported = computed<boolean>(() => currentChain.value === "Tron");
 	const isEvmSupported = computed<boolean>(() => Boolean(currentChain.value) && evmArray.includes(currentChain.value!));
 	const infoCurrentChain = computed(() => {
@@ -64,7 +64,7 @@
 		<wrapper-block class="screen__first-block">
 			<div class="payment">
 				<payment-top-block
-					:current-address="currentAddress"
+					:current-address="paymentAddress"
 					:current-currency="currentCurrency"
 					:current-chain="currentChain"
 					:current-currency-chain-id="currentCurrencyChainId"
@@ -76,23 +76,23 @@
 					@open-evm-modal="walletEvmConnectRef?.openConnectModal()"
 				/>
 				<wallet-tron-connect
-					v-if="isTronSupported"
+					v-if="paymentAddress && isTronSupported"
 					v-model:is-show-modal-tron-wallets="isShowModalTronWallets"
-					:recipient-address="currentAddress"
+					:recipient-address="paymentAddress"
 					:amount="currentPrice"
 					:token="currentCurrency"
 				/>
 				<wallet-evm-connect
 					ref="walletEvmConnectRef"
-					v-else-if="isEvmSupported"
-					:recipient-address="currentAddress"
+					v-else-if="paymentAddress && isEvmSupported"
+					:recipient-address="paymentAddress"
 					:amount="currentPrice"
 					:token="currentCurrency"
 					:chain="currentChain"
 					:addresses="addresses"
 				/>
 				<payment-info-block
-					:current-address="currentAddress"
+					:current-address="paymentAddress"
 					:current-currency="currentCurrency"
 					:current-chain="currentChain"
 					:current-price="currentPrice"

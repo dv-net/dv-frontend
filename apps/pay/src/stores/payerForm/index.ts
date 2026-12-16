@@ -158,7 +158,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		try {
 			const data = await getApiPayerInfo(id, locale.value);
 			if (data.store) store.value = data.store;
-			if (data.rates) rates.value = data.rates;
+			rates.value = data.rates ?? null;
 			if (data.addresses) {
 				addresses.value = data.addresses;
 				arrayCurrencyIds.value = addresses.value.map((item) => item.currency.id).filter(Boolean);
@@ -173,7 +173,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		try {
 			const data = await getApiStoreTopup(slug, external_id, locale.value, email);
 			if (data.store) store.value = data.store;
-			if (data.rates) rates.value = data.rates;
+			rates.value = data.rates ?? null;
 			if (data.wallet_id) payerId.value = data.wallet_id;
 			if (data.addresses) {
 				addresses.value = data.addresses;
@@ -479,12 +479,19 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		return Array.from(unique.values());
 	});
 
-	const getAmountRate = (currency: CurrencyType): string => {
-		if (!amount.value || !rates.value || !currency) return "0";
-		const find = Object.entries(rates.value).find((item) => item[0].includes(currency));
-		if (!find) return "0";
-		const result: number = amount.value / parseFloat(find[1]);
-		return formatAmountBlockchain(result, { currencyId: find[0], errorValue: "0" });
+	const getAmountRate = (currency: string | null): string => {
+		if (!currency || !rates.value || !amount.value || amount.value <= 0) return "";
+
+		// Use the store's currency order for previews. A selected network requires its own rate.
+		const currencyId = getCurrentBlockchain(currency)
+			? currency
+			: arrayCurrencyIds.value.find((id) => getCurrentCoin(id) === currency);
+		if (!currencyId) return "";
+
+		const rate = Number(rates.value[currencyId]);
+		if (!Number.isFinite(rate) || rate <= 0) return "";
+		const result = formatAmountBlockchain(amount.value / rate, { currencyId, errorValue: "" });
+		return result === "0" ? "" : result;
 	};
 
 	const checkValidationCurrencyAndChain = (

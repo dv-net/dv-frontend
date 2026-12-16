@@ -4,18 +4,28 @@
 	import { storeToRefs } from "pinia";
 	import { getCurrentBlockchain } from "@shared/utils/helpers/general.ts";
 	import { useRouter, useRoute } from "vue-router";
-	import type { CurrencyType } from "@shared/utils/types/blockchain";
 	import { computed } from "vue";
 	import { PAYER_STEP } from "@pay-shared/utils/constants/payerForm";
 
-	const { filteredBlockchains, isLoading, currentStep, currentCurrency, currentChain, addresses } =
-		storeToRefs(usePayerFormStore());
-	const { getAmountRate } = usePayerFormStore();
+	const payerFormStore = usePayerFormStore();
+	const {
+		filteredBlockchains,
+		isLoading,
+		currentStep,
+		currentCurrency,
+		currentChain,
+		currentCurrencyChainId,
+		addresses
+	} = storeToRefs(payerFormStore);
+	const { getAmountRate } = payerFormStore;
 
 	const router = useRouter();
 	const route = useRoute();
 
-	const amountRate = computed(() => getAmountRate(currentCurrency.value as CurrencyType));
+	const selectedCurrencyId = computed(
+		() => filteredBlockchains.value.find((item) => item.currency.id === currentCurrencyChainId.value)?.currency.id
+	);
+	const amountRate = computed(() => getAmountRate(currentCurrencyChainId.value ?? currentCurrency.value));
 
 	const setBlockchain = async (currencyId: string) => {
 		if (!currencyId) return;
@@ -38,6 +48,7 @@
 		:current-currency="currentCurrency"
 		:current-chain="currentChain"
 		:addresses="addresses"
+		:currency-id="selectedCurrencyId"
 		:amount-rate="amountRate"
 		@select-blockchain="setBlockchain"
 		@change-currency="changeCurrency"
