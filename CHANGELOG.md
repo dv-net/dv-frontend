@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [1.1.20] - 2026-12-16
+
+- feat: lock the exchange rate while a pay-simple invoice is payable [DNS-470]
+- feat: show the pay-until time and an expired invoice screen [DNS-454]
+- fix: keep the payment timer after a partial payment [DNS-477]
+- feat: copy the amount still needed for the refund network fee
+
 ## [1.1.19] - 2026-12-15
 
 - feat: register the owner with a server-generated seed phrase confirmed by check words [DNS-474]
