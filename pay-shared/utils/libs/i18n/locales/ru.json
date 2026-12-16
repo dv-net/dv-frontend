@@ -100,7 +100,6 @@
 	"Order number": "Номер заказа",
 	"Partial payment description": "Мы получили {paid} из {total}. Доплатите оставшуюся сумму, чтобы завершить оплату",
 	"Pay": "Оплатить",
-	"Pay until": "Оплатить до",
 	"Payment blocked by AML": "Платёж заблокирован AML",
 	"Payment by cryptocurrency": "Оплата криптовалютой",
 	"Payment by cryptocurrency in": "Оплата криптовалютой в",

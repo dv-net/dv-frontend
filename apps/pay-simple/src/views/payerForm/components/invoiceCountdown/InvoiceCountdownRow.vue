@@ -1,8 +1,6 @@
 <script setup lang="ts">
-	import { computed } from "vue";
 	import IconClock from "@pay-simple/components/icons/IconClock.vue";
 	import { useInvoiceCountdown } from "@pay-simple/views/payerForm/composables/useInvoiceCountdown";
-	import { formatDeadline } from "@pay-simple/utils/helpers/date";
 
 	const { expiresAt, startedAt } = defineProps<{
 		expiresAt: string;
@@ -13,16 +11,10 @@
 		() => expiresAt,
 		() => startedAt
 	);
-
-	const deadline = computed<string>(() => formatDeadline(expiresAt));
 </script>
 
 <template>
 	<template v-if="isVisible">
-		<div v-if="deadline" class="row">
-			<span class="row__label">{{ $t("Pay until") }}</span>
-			<time class="row__value" :datetime="expiresAt">{{ deadline }}</time>
-		</div>
 		<div class="row">
 			<span class="row__label">{{ isOver ? $t("Payment time has expired") : $t("Time to pay") }}</span>
 			<span
@@ -59,10 +51,6 @@
 			@include mediamax(480) {
 				opacity: 0.6;
 			}
-		}
-		&__value {
-			color: $main-title-color;
-			font-variant-numeric: tabular-nums;
 		}
 		&__timer {
 			--accent: #{$main-text-link-and-price-color};
