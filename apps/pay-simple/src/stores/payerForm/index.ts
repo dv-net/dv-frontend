@@ -253,6 +253,39 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 			: null
 	);
 
+	/**
+	 * The in-memory lock still quotes the amount from before this payment.
+	 * A full invoice read is what a refresh does, and it carries the remainder.
+	 */
+	const reloadRateLock = async (uuid: string) => {
+		const requestId = ++rateLockRequestId;
+		rateLockRequestCurrency = null;
+		isRateLocking.value = false;
+		try {
+			const data = await getApiInvoice(uuid);
+			if (requestId !== rateLockRequestId) return;
+			if (!isInvoiceHostAllowed(window.location.hostname, data.shop.allowed_hosts)) {
+				rejectForeignHost();
+				return;
+			}
+			rateLock.value = pickRateLock(data.invoice);
+			if (data.wallets.length) rates.value = mapPaySimpleInvoiceToPayerResponse(data).rates;
+			if (invoice.value) {
+				const { locked_currency, locked_amount, locked_rate, locked_until, locked_at } = data.invoice;
+				invoice.value = {
+					...invoice.value,
+					locked_currency,
+					locked_amount,
+					locked_rate,
+					locked_until,
+					locked_at
+				};
+			}
+		} catch {
+			// The fiat remainder is already applied from the status poll
+		}
+	};
+
 	/** Same currency inside the window returns the same lock; otherwise the backend starts a new one */
 	const lockRate = async () => {
 		const uuid = invoiceUuid.value;
@@ -354,8 +387,14 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const getInvoiceStatusPoll = async (uuid: string) => {
 		try {
 			const data = await getApiInvoiceStatus(uuid);
+			const wasPartiallyPaid = isPartiallyPaid.value;
+			const prevPaid = paidAmount.value;
 			syncInvoiceStatus(data.invoice.status, data.invoice.expires_at, data.invoice.locked_until);
 			applyStatusPayments(data);
+			// Status carries the paid fiat, but the crypto sum stays on the previous lock until the invoice is reread
+			if (isPartiallyPaid.value && (!wasPartiallyPaid || paidAmount.value > prevPaid)) {
+				await reloadRateLock(uuid);
+			}
 
 			const currentHash = currentTransaction.value?.hash;
 			if (currentHash) {
