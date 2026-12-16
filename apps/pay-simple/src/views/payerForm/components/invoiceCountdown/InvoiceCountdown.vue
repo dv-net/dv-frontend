@@ -1,6 +1,7 @@
 <script setup lang="ts">
 	import { computed } from "vue";
 	import { useInvoiceCountdown } from "@pay-simple/views/payerForm/composables/useInvoiceCountdown";
+	import { formatDeadline } from "@pay-simple/utils/helpers/date";
 
 	const { expiresAt, startedAt } = defineProps<{
 		expiresAt: string;
@@ -13,8 +14,8 @@
 		() => expiresAt,
 		() => startedAt
 	);
-
 	const filledSegments = computed<number>(() => Math.ceil(progress.value * SEGMENTS));
+	const deadline = computed<string>(() => formatDeadline(expiresAt));
 </script>
 
 <template>
@@ -27,6 +28,7 @@
 	>
 		<span class="countdown__label" aria-live="polite">
 			{{ isOver ? $t("Payment time has expired") : $t("Time to pay") }}
+			<span v-if="deadline" class="countdown__until">{{ $t("Until {date}", { date: deadline }) }}</span>
 		</span>
 		<div class="countdown__scale" aria-hidden="true">
 			<span
@@ -41,6 +43,9 @@
 		</div>
 		<time class="countdown__time" :datetime="expiresAt">{{ formattedTime }}</time>
 		<span v-if="isOver" class="countdown__hint">{{ $t("If you have already paid, keep this page open") }}</span>
+		<div v-if="$slots.footer" class="countdown__footer">
+			<slot name="footer" />
+		</div>
 	</section>
 </template>
 
@@ -57,6 +62,9 @@
 		border-radius: 12px;
 		transition: border-color 0.4s ease;
 		animation: countdown-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+		@include mediamax(680) {
+			background-color: $form-background;
+		}
 		@include mediamax(480) {
 			padding: 10px 12px;
 		}
@@ -74,6 +82,13 @@
 			font-weight: 500;
 			line-height: 20px;
 		}
+		&__until {
+			margin-left: 6px;
+			color: $main-subtitle-color;
+			font-weight: 400;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
 		&__hint {
 			order: 4;
 			flex-basis: 100%;
@@ -81,6 +96,21 @@
 			font-size: 13px;
 			font-weight: 400;
 			line-height: 18px;
+		}
+		&__footer {
+			order: 5;
+			flex-basis: 100%;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 4px 8px;
+			padding-top: 8px;
+			border-top: 1px solid $main-border-color;
+			color: $main-text-grey-color;
+			font-size: 13px;
+			font-weight: 400;
+			line-height: 18px;
+			animation: countdown-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 		}
 		&__time {
 			flex-shrink: 0;
@@ -93,7 +123,7 @@
 			letter-spacing: -0.01em;
 			font-variant-numeric: tabular-nums;
 			transition: color 0.4s ease;
-			@include mediamax(480) {
+			@include mediamax(680) {
 				margin-left: auto;
 			}
 		}
@@ -107,9 +137,8 @@
 			gap: 2px;
 			height: 6px;
 			min-width: 120px;
-			@include mediamax(480) {
-				order: 3;
-				flex-basis: 100%;
+			@include mediamax(680) {
+				display: none;
 			}
 		}
 		&__segment {
@@ -129,6 +158,9 @@
 		}
 		@media (prefers-reduced-motion: reduce) {
 			animation: none;
+			&__footer {
+				animation: none;
+			}
 			&__segment--live {
 				animation: none;
 			}

@@ -1,7 +1,6 @@
 <script setup lang="ts">
-	import { computed } from "vue";
+	import { computed, useId } from "vue";
 	import { formatFiatAmount } from "@pay-shared/utils/helpers/fiat";
-	import IconPartialPayment from "@pay-simple/components/icons/IconPartialPayment.vue";
 
 	const { paid, total, due, currency } = defineProps<{
 		paid: number;
@@ -10,82 +9,94 @@
 		currency: string;
 	}>();
 
+	const RING_SIZE = 40;
+	const RING_STROKE = 4;
+	const RING_RADIUS = (RING_SIZE - RING_STROKE) / 2;
+	const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
+
+	const gradientId = `partial-ring-${useId()}`;
+
 	const progress = computed<number>(() => {
 		if (!total) return 0;
 		return Math.min(Math.max(paid / total, 0), 1);
 	});
+	const percent = computed<number>(() => Math.floor(progress.value * 100));
+	const dashOffset = computed<number>(() => RING_LENGTH * (1 - progress.value));
 </script>
 
 <template>
 	<section class="notice" role="status">
-		<div class="notice__head">
-			<div class="notice__icon">
-				<icon-partial-payment :progress="progress" />
-			</div>
-			<div class="notice__info">
-				<h3 class="notice__title">{{ $t("Payment partially received") }}</h3>
-				<p class="notice__text">
-					{{
-						$t("Partial payment description", {
-							paid: formatFiatAmount(paid, currency),
-							total: formatFiatAmount(total, currency)
-						})
-					}}
-				</p>
-			</div>
-			<div class="notice__due">
-				<span class="notice__due-label">{{ $t("Left to pay") }}</span>
-				<span class="notice__due-amount">{{ formatFiatAmount(due, currency) }}</span>
-			</div>
-		</div>
 		<div
-			class="notice__progress"
+			class="ring"
 			role="progressbar"
 			:aria-label="$t('Payment partially received')"
 			aria-valuemin="0"
 			aria-valuemax="100"
-			:aria-valuenow="Math.round(progress * 100)"
+			:aria-valuenow="percent"
 		>
-			<div class="notice__progress-fill" :style="{ '--progress': progress }" />
+			<svg class="ring__svg" :viewBox="`0 0 ${RING_SIZE} ${RING_SIZE}`" aria-hidden="true">
+				<defs>
+					<linearGradient :id="gradientId" x1="0" y1="0" x2="1" y2="1">
+						<stop offset="0%" stop-color="#4b8df8" />
+						<stop offset="100%" stop-color="#1968e5" />
+					</linearGradient>
+				</defs>
+				<circle
+					class="ring__track"
+					:cx="RING_SIZE / 2"
+					:cy="RING_SIZE / 2"
+					:r="RING_RADIUS"
+					:stroke-width="RING_STROKE"
+				/>
+				<circle
+					class="ring__arc"
+					:cx="RING_SIZE / 2"
+					:cy="RING_SIZE / 2"
+					:r="RING_RADIUS"
+					:stroke="`url(#${gradientId})`"
+					:stroke-width="RING_STROKE"
+					:stroke-dasharray="RING_LENGTH"
+					:stroke-dashoffset="dashOffset"
+					:style="{ '--ring-length': RING_LENGTH }"
+				/>
+			</svg>
+			<span class="ring__value">{{ percent }}%</span>
+		</div>
+		<div class="notice__info">
+			<h3 class="notice__title">{{ $t("Payment partially received") }}</h3>
+			<p class="notice__text">
+				{{
+					$t("Partial payment description", {
+						paid: formatFiatAmount(paid, currency),
+						total: formatFiatAmount(total, currency)
+					})
+				}}
+			</p>
+		</div>
+		<div class="notice__due">
+			<span class="notice__due-label">{{ $t("Left to pay") }}</span>
+			<span class="notice__due-amount">{{ formatFiatAmount(due, currency) }}</span>
 		</div>
 	</section>
 </template>
 
 <style scoped lang="scss">
+	$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
 	.notice {
 		display: flex;
-		flex-direction: column;
-		gap: 16px;
-		padding: 20px;
+		align-items: center;
+		gap: 14px;
+		padding: 10px 10px 10px 16px;
 		border-radius: 14px;
-		border: 1px solid rgba(25, 104, 229, 0.16);
-		background: linear-gradient(135deg, rgba(25, 104, 229, 0.08) 0%, rgba(25, 104, 229, 0.02) 100%);
-		@include mediamax(480) {
-			padding: 16px;
-			gap: 14px;
-		}
-		&__head {
-			display: flex;
-			align-items: center;
-			gap: 16px;
-			@include mediamax(576) {
-				flex-wrap: wrap;
-				gap: 12px;
-			}
-		}
-		&__icon {
-			@extend .center;
-			flex-shrink: 0;
-			width: 44px;
-			height: 44px;
-			border-radius: 12px;
-			background-color: $form-background;
-			color: $main-text-link-and-price-color;
-			box-shadow: 0 2px 8px rgba(25, 104, 229, 0.12);
-			@include mediamax(480) {
-				width: 40px;
-				height: 40px;
-			}
+		border: 1px solid $main-border-color;
+		background-color: $form-background;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+		animation: notice-in 0.45s $ease-out backwards;
+		@include mediamax(576) {
+			flex-wrap: wrap;
+			gap: 10px 12px;
+			padding: 12px;
 		}
 		&__info {
 			display: flex;
@@ -94,84 +105,110 @@
 			flex: 1;
 			min-width: 0;
 			@include mediamax(576) {
-				flex-basis: calc(100% - 56px);
+				flex-basis: calc(100% - 52px);
 			}
 		}
 		&__title {
 			color: $main-title-color;
-			font-size: 16px;
+			font-size: 15px;
 			font-weight: 600;
-			line-height: 22px;
+			line-height: 20px;
 		}
 		&__text {
 			color: $main-text-grey-color;
-			font-size: 14px;
+			font-size: 13px;
 			font-weight: 400;
-			line-height: 20px;
+			line-height: 18px;
 		}
 		&__due {
 			display: flex;
 			flex-direction: column;
 			align-items: flex-end;
 			flex-shrink: 0;
-			gap: 2px;
-			padding-left: 16px;
-			border-left: 1px solid rgba(25, 104, 229, 0.16);
+			gap: 0;
+			padding: 6px 14px;
+			border-radius: 10px;
+			background-color: color-mix(in srgb, $main-text-link-and-price-color 7%, transparent);
 			@include mediamax(576) {
 				flex-direction: row;
 				align-items: baseline;
 				justify-content: space-between;
 				width: 100%;
-				padding: 12px 0 0;
-				border-left: unset;
-				border-top: 1px solid rgba(25, 104, 229, 0.16);
 			}
 		}
 		&__due-label {
 			color: $main-text-grey-color;
-			font-size: 12px;
+			font-size: 11px;
 			font-weight: 500;
-			line-height: 16px;
+			line-height: 14px;
 			white-space: nowrap;
 			@include mediamax(576) {
-				font-size: 14px;
+				font-size: 13px;
 			}
 		}
 		&__due-amount {
 			color: $main-text-link-and-price-color;
-			font-size: 24px;
+			font-size: 20px;
 			font-weight: 600;
-			line-height: 32px;
+			line-height: 26px;
+			letter-spacing: -0.01em;
 			white-space: nowrap;
 			font-variant-numeric: tabular-nums;
-			@include mediamax(480) {
-				font-size: 20px;
-				line-height: 28px;
-			}
-		}
-		&__progress {
-			height: 6px;
-			border-radius: 100px;
-			background-color: rgba(25, 104, 229, 0.12);
-			overflow: hidden;
-		}
-		&__progress-fill {
-			height: 100%;
-			border-radius: inherit;
-			background: linear-gradient(90deg, #1968e5 0%, #4b8df8 100%);
-			width: calc(var(--progress) * 100%);
-			transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-			animation: progress-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s backwards;
-			@media (prefers-reduced-motion: reduce) {
-				transition: none;
-				animation: none;
-			}
 		}
 	}
 
-	@keyframes progress-in {
+	.ring {
+		position: relative;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		&__svg {
+			width: 100%;
+			height: 100%;
+			transform: rotate(-90deg);
+			fill: none;
+		}
+		&__track {
+			stroke: color-mix(in srgb, $main-text-link-and-price-color 12%, transparent);
+		}
+		&__arc {
+			stroke-linecap: round;
+			transition: stroke-dashoffset 0.8s $ease-out;
+			animation: ring-draw 1s $ease-out 0.15s backwards;
+		}
+		&__value {
+			position: absolute;
+			inset: 0;
+			@extend .center;
+			color: $main-title-color;
+			font-size: 11px;
+			font-weight: 600;
+			line-height: 1;
+			letter-spacing: -0.02em;
+			font-variant-numeric: tabular-nums;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.notice {
+			animation: none;
+		}
+		.ring__arc {
+			transition: none;
+			animation: none;
+		}
+	}
+
+	@keyframes notice-in {
 		from {
-			width: 0;
+			opacity: 0;
+			transform: translateY(-4px);
+		}
+	}
+
+	@keyframes ring-draw {
+		from {
+			stroke-dashoffset: var(--ring-length);
 		}
 	}
 </style>

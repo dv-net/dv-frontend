@@ -4,7 +4,11 @@ const URGENT_THRESHOLD_MS = 5 * 60 * 1000;
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-export const useInvoiceCountdown = (expiresAt: MaybeRefOrGetter<string>, startedAt: MaybeRefOrGetter<string>) => {
+export const useInvoiceCountdown = (
+	expiresAt: MaybeRefOrGetter<string>,
+	startedAt: MaybeRefOrGetter<string>,
+	{ urgentThresholdMs = URGENT_THRESHOLD_MS }: { urgentThresholdMs?: number } = {}
+) => {
 	const now = ref<number>(Date.now());
 	const deadline = computed<number>(() => Date.parse(toValue(expiresAt)));
 	const remainingMs = computed<number>(() => Math.max(deadline.value - now.value, 0));
@@ -13,7 +17,7 @@ export const useInvoiceCountdown = (expiresAt: MaybeRefOrGetter<string>, started
 	);
 	const progress = computed<number>(() => Math.min(remainingMs.value / totalMs.value, 1));
 	const isOver = computed<boolean>(() => remainingMs.value === 0);
-	const isUrgent = computed<boolean>(() => !isOver.value && remainingMs.value <= URGENT_THRESHOLD_MS);
+	const isUrgent = computed<boolean>(() => !isOver.value && remainingMs.value <= urgentThresholdMs);
 	/** Shown only if the deadline was still ahead on mount; reaching zero keeps it visible */
 	const isVisible = ref<boolean>(Number.isFinite(deadline.value) && deadline.value > now.value);
 

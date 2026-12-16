@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
-import { computed, ref } from "vue";
-import { getApiInvoice, getApiInvoiceStatus } from "@pay-simple/utils/services/payerForm.ts";
+import { computed, ref, watch } from "vue";
+import { getApiInvoice, getApiInvoiceStatus, postApiInvoiceLock } from "@pay-simple/utils/services/payerForm.ts";
 import type { IPayerAddressResponse, IPayerStoreResponse } from "@pay-shared/utils/types/payer";
 import type { ITransactionsLsSnapshot, IWalletTransactionResponse } from "@pay-shared/utils/types/transaction";
 import {
@@ -20,9 +20,16 @@ import { PAYER_STEP } from "@pay-shared/utils/constants/payerForm";
 import { isPaymentDetected, isPaymentStage } from "@pay-shared/utils/helpers/payerStep";
 import {
 	mapPaySimpleInvoiceToPayerResponse,
-	mapPaySimplePaymentToTransaction
+	mapPaySimplePaymentToTransaction,
+	parseFiatAmount
 } from "@pay-simple/utils/helpers/mapPaySimpleInvoice";
-import type { IPaySimpleInvoice, InvoiceStatus, TInvoiceClosedStatus } from "@pay-simple/utils/types/paySimple";
+import type {
+	IPaySimpleInvoice,
+	IPaySimpleInvoiceStatusResponse,
+	IPaySimpleRateLock,
+	InvoiceStatus,
+	TInvoiceClosedStatus
+} from "@pay-simple/utils/types/paySimple";
 import {
 	isInvoiceClosedStatus,
 	isInvoiceFinalStatus,
@@ -57,6 +64,13 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const isTransactionsSynced = ref<boolean>(false);
 	const currentTransaction = ref<IWalletTransactionResponse | null>(null);
 	const errorStore = ref<TFormErrorType | null>(null);
+	const rateLock = ref<IPaySimpleRateLock | null>(null);
+	const isRateLocking = ref<boolean>(false);
+	const isRateLockFailed = ref<boolean>(false);
+	/** `locked_until` has passed; the amount falls back to the live rate */
+	const isRateLockOverdue = ref<boolean>(false);
+	let rateLockRequestId = 0;
+	let rateLockRequestCurrency: string | null = null;
 	const moneyCameAudioRef = ref<HTMLAudioElement | null>(null);
 	const paymentFoundAudioRef = ref<HTMLAudioElement | null>(null);
 	/** Form step → timeline item id */
@@ -107,12 +121,32 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 			transactionsConfirmed.value.length > 0 ||
 			transactionsUnconfirmed.value.length > 0
 	);
+	/** `expires_at` has passed; flips on time, not on the next poll */
+	const isInvoiceOverdue = ref<boolean>(false);
+	let overdueTimeout: ReturnType<typeof setTimeout> | null = null;
+	watch(
+		() => invoice.value?.expires_at,
+		(expiresAt) => {
+			if (overdueTimeout) clearTimeout(overdueTimeout);
+			overdueTimeout = null;
+			const leftMs = expiresAt ? Date.parse(expiresAt) - Date.now() : NaN;
+			isInvoiceOverdue.value = Number.isFinite(leftMs) && leftMs <= 0;
+			if (leftMs > 0) overdueTimeout = setTimeout(() => (isInvoiceOverdue.value = true), Math.min(leftMs, 2 ** 31 - 1));
+		},
+		{ immediate: true }
+	);
+	/** Backend never expires a partially paid invoice: the rest is still accepted at the live rate */
+	const isPartiallyPaidOverdue = computed<boolean>(() => isPartiallyPaid.value && isInvoiceOverdue.value);
+
+	/** Partially paid invoice still waits for the rest, so earlier payments must not hide the timer */
 	const isShowExpiryTimer = computed<boolean>(
 		() =>
 			!isStaticInvoice.value &&
 			Boolean(invoice.value?.expires_at) &&
 			isTransactionsSynced.value &&
-			!isTransactionFound.value &&
+			!currentTransaction.value &&
+			!isPartiallyPaidOverdue.value &&
+			(isPartiallyPaid.value || !isTransactionFound.value) &&
 			!errorStore.value
 	);
 
@@ -130,7 +164,14 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		addresses.value = mapped.addresses;
 		arrayCurrencyIds.value = mapped.addresses.map((item) => item.currency.id).filter(Boolean);
 		invoice.value = invoiceData;
-		amount.value = invoiceData.amount;
+		amount.value = parseFiatAmount(invoiceData.amount);
+		rateLock.value = pickRateLock(invoiceData);
+	};
+
+	const pickRateLock = (data: IPaySimpleInvoice): IPaySimpleRateLock | null => {
+		const { locked_currency, locked_amount, locked_rate, locked_until, locked_at } = data;
+		if (!locked_currency || !locked_amount || !locked_rate || !locked_until) return null;
+		return { locked_currency, locked_amount, locked_rate, locked_until, locked_at };
 	};
 
 	const rejectForeignHost = () => {
@@ -189,20 +230,88 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		}
 	};
 
-	const syncInvoiceStatus = (status: InvoiceStatus, expiresAt?: string | null) => {
+	const syncInvoiceStatus = (status: InvoiceStatus, expiresAt?: string | null, lockedUntil?: string | null) => {
 		if (!invoice.value) return;
 		invoice.value = {
 			...invoice.value,
 			status,
 			...(expiresAt !== undefined && { expires_at: expiresAt })
 		};
+		if (lockedUntil && rateLock.value && rateLock.value.locked_until !== lockedUntil) {
+			rateLock.value = { ...rateLock.value, locked_until: lockedUntil };
+		}
 	};
+
+	/** Static invoices have a payer-editable amount; after `expires_at` the backend refuses to lock */
+	const isRateLockEnabled = computed<boolean>(
+		() => Boolean(invoice.value) && !isStaticInvoice.value && !isInvoiceOverdue.value
+	);
+
+	const currentRateLock = computed<IPaySimpleRateLock | null>(() =>
+		rateLock.value && !isRateLockOverdue.value && rateLock.value.locked_currency === currentCurrencyChainId.value
+			? rateLock.value
+			: null
+	);
+
+	/** Same currency inside the window returns the same lock; otherwise the backend starts a new one */
+	const lockRate = async () => {
+		const uuid = invoiceUuid.value;
+		const currency = currentCurrencyChainId.value;
+		if (!uuid || !currency || !isRateLockEnabled.value) return;
+		if (isRateLocking.value && rateLockRequestCurrency === currency) return;
+		const requestId = ++rateLockRequestId;
+		rateLockRequestCurrency = currency;
+		isRateLocking.value = true;
+		isRateLockFailed.value = false;
+		try {
+			const data = await postApiInvoiceLock(uuid, { currency });
+			if (requestId !== rateLockRequestId) return;
+			const lock = pickRateLock(data.invoice);
+			if (!lock) throw new Error("Rate lock is missing in the response");
+			invoice.value = data.invoice;
+			rates.value = mapPaySimpleInvoiceToPayerResponse(data).rates;
+			rateLock.value = lock;
+		} catch {
+			if (requestId === rateLockRequestId) isRateLockFailed.value = true;
+		} finally {
+			if (requestId === rateLockRequestId) isRateLocking.value = false;
+		}
+	};
+
+	const applyStatusPayments = (data: IPaySimpleInvoiceStatusResponse) => {
+		paidAmount.value = parseFiatAmount(data.invoice.payment_amount) ?? 0;
+		transactionsConfirmed.value = data.confirmed.map((payment) => {
+			const mapped = mapPaySimplePaymentToTransaction(payment);
+			return {
+				...mapped,
+				is_less_than_1_hour: isLessThan1Hour(mapped.created_at, new Date().toISOString())
+			};
+		});
+		transactionsUnconfirmed.value = data.unconfirmed.map((payment) => mapPaySimplePaymentToTransaction(payment));
+		isTransactionsSynced.value = true;
+	};
+
+	/** Polling stops on a closed invoice, so payments are fetched once to tell "expired" from "expired but paid" */
+	const loadExpiredInvoicePayments = async (uuid: string) => {
+		try {
+			applyStatusPayments(await getApiInvoiceStatus(uuid));
+		} catch {
+			// The closed screen still renders without the paid hint
+		}
+	};
+
+	const hasExpiredInvoicePayment = computed<boolean>(
+		() => paidAmount.value > 0 || isTransactionFound.value
+	);
 
 	const finishAsClosed = (status: TInvoiceClosedStatus) => {
 		isPoolingProgress.value = false;
 		errorStore.value = status;
 		timeline.value.forEach((item) => (item.isActive = false));
 		if (invoiceUuid.value) clearTransactionsSnapshot(TRANSACTIONS_LS_PREFIX, invoiceUuid.value);
+		if (status === "expired" && invoiceUuid.value && !isTransactionsSynced.value) {
+			void loadExpiredInvoicePayments(invoiceUuid.value);
+		}
 	};
 
 	const finishWithSuccess = (tx?: IWalletTransactionResponse | null, options?: { redirect?: boolean }) => {
@@ -245,20 +354,8 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const getInvoiceStatusPoll = async (uuid: string) => {
 		try {
 			const data = await getApiInvoiceStatus(uuid);
-			syncInvoiceStatus(data.invoice.status, data.invoice.expires_at);
-			paidAmount.value = data.invoice.payment_amount ?? 0;
-
-			transactionsConfirmed.value = data.confirmed.map((payment) => {
-				const mapped = mapPaySimplePaymentToTransaction(payment);
-				return {
-					...mapped,
-					is_less_than_1_hour: isLessThan1Hour(mapped.created_at, new Date().toISOString())
-				};
-			});
-			transactionsUnconfirmed.value = data.unconfirmed.map((payment) =>
-				mapPaySimplePaymentToTransaction(payment)
-			);
-			isTransactionsSynced.value = true;
+			syncInvoiceStatus(data.invoice.status, data.invoice.expires_at, data.invoice.locked_until);
+			applyStatusPayments(data);
 
 			const currentHash = currentTransaction.value?.hash;
 			if (currentHash) {
@@ -324,6 +421,27 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		if (!currentCurrency.value || !currentChain.value) return null;
 		return `${currentCurrency.value}.${currentChain.value}`;
 	});
+
+	let rateLockTimeout: ReturnType<typeof setTimeout> | null = null;
+	watch(
+		() => (rateLock.value?.locked_currency === currentCurrencyChainId.value ? rateLock.value.locked_until : null),
+		(lockedUntil) => {
+			if (rateLockTimeout) clearTimeout(rateLockTimeout);
+			rateLockTimeout = null;
+			const leftMs = lockedUntil ? Date.parse(lockedUntil) - Date.now() : NaN;
+			isRateLockOverdue.value = Number.isFinite(leftMs) && leftMs <= 0;
+			if (leftMs > 0) {
+				rateLockTimeout = setTimeout(() => (isRateLockOverdue.value = true), Math.min(leftMs, 2 ** 31 - 1));
+			}
+		},
+		{ immediate: true }
+	);
+
+	/** Locks when the selected currency has no active lock */
+	const ensureRateLock = () => {
+		if (!currentCurrencyChainId.value || errorStore.value || currentRateLock.value) return;
+		void lockRate();
+	};
 
 	const currentAddress = computed<string | null>(() => {
 		if (!currentCurrencyChainId.value) return null;
@@ -464,6 +582,12 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		isShowAdvertising,
 		isShowBlockLatestTransactions,
 		isShowExpiryTimer,
+		isPartiallyPaidOverdue,
+		hasExpiredInvoicePayment,
+		isRateLockEnabled,
+		currentRateLock,
+		isRateLocking,
+		isRateLockFailed,
 		stepMap,
 		filteredCurrencies,
 		moneyCameAudioRef,
@@ -474,6 +598,8 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		getInvoiceStatusPoll,
 		checkValidationCurrencyAndChain,
 		getStartInfo,
-		pollWalletsInfo
+		pollWalletsInfo,
+		lockRate,
+		ensureRateLock
 	};
 });

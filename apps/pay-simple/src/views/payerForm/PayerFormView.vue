@@ -21,7 +21,9 @@
 	import StepFour from "@pay-simple/views/payerForm/components/steps/stepFour/StepFour.vue";
 	import StepFive from "@pay-simple/views/payerForm/components/steps/stepFive/StepFive.vue";
 	import FormError from "@pay-shared/components/payerForm/formError/FormError.vue";
+	import ExpiredInvoice from "@pay-simple/views/payerForm/components/expiredInvoice/ExpiredInvoice.vue";
 	import InvoiceCountdownRow from "@pay-simple/views/payerForm/components/invoiceCountdown/InvoiceCountdownRow.vue";
+	import { parseFiatAmount } from "@pay-simple/utils/helpers/mapPaySimpleInvoice";
 
 	const {
 		currentStep,
@@ -43,6 +45,7 @@
 		invoiceCurrency,
 		isStaticInvoice,
 		isShowExpiryTimer,
+		hasExpiredInvoicePayment,
 		returnUrl,
 		stepMap,
 		filteredBlockchains,
@@ -135,7 +138,7 @@
 				toPositiveNumber(invoice.value?.amount, toPositiveNumber(store.value?.minimal_payment, 1))
 			);
 		} else {
-			amount.value = invoice.value?.amount ?? null;
+			amount.value = parseFiatAmount(invoice.value?.amount);
 			if (route.query.amount != null) void router.replace({ query: queryWithoutAmount() });
 		}
 		if (token && checkValidationCurrencyAndChain(token)) currentCurrency.value = token;
@@ -222,7 +225,16 @@
 		<step-transition :step="formLayout">
 			<div class="form__inner">
 				<div class="form__body">
-					<form-error v-if="errorStore" :type="errorStore" :return-url="returnUrl" />
+					<expired-invoice
+						v-if="errorStore === 'expired'"
+						:order-id="invoice?.external_id"
+						:amount="amount"
+						:currency="invoiceCurrency"
+						:expires-at="invoice?.expires_at"
+						:return-url="returnUrl"
+						:is-paid="hasExpiredInvoicePayment"
+					/>
+					<form-error v-else-if="errorStore" :type="errorStore" :return-url="returnUrl" />
 					<step-transition v-else :step="currentStep">
 						<component :is="currentStepComponent" />
 					</step-transition>

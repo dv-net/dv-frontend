@@ -28,6 +28,13 @@ const NATIVE_BY_CHAIN: Record<string, string> = {
 	Dogecoin: "DOGE"
 };
 
+/** Backend sends fiat amounts as decimal strings */
+export const parseFiatAmount = (value: string | null | undefined): number | null => {
+	if (value == null || value.trim() === "") return null;
+	const num = Number(value);
+	return Number.isFinite(num) ? num : null;
+};
+
 const toCurrencyId = (walletCurrency: string): string => {
 	if (walletCurrency.includes(".")) return walletCurrency;
 	return walletCurrency;

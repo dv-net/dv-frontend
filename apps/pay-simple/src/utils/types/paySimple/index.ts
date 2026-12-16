@@ -20,7 +20,7 @@ export interface IPaySimpleShop {
 export interface IPaySimpleInvoice {
 	type: InvoiceType;
 	status: InvoiceStatus;
-	amount: number | null;
+	amount: string | null;
 	currency: string;
 	description: string;
 	success_redirect_url: string | null;
@@ -29,6 +29,24 @@ export interface IPaySimpleInvoice {
 	external_id: string;
 	created_at: string;
 	expires_at?: string | null;
+	locked_currency?: string | null;
+	locked_amount?: string | null;
+	locked_rate?: string | null;
+	locked_until?: string | null;
+	locked_at?: string | null;
+}
+
+export interface IPaySimpleRateLockRequest {
+	currency: string;
+}
+
+/** Lock fields as read from the invoice */
+export interface IPaySimpleRateLock {
+	locked_currency: string;
+	locked_amount: string;
+	locked_rate: string;
+	locked_until: string;
+	locked_at?: string | null;
 }
 
 export interface IPaySimpleWallet {
@@ -52,10 +70,11 @@ export interface IPaySimpleInvoiceResponse {
 export interface IPaySimpleInvoiceStatusInvoice {
 	status: InvoiceStatus;
 	type: InvoiceType;
-	amount: number | null;
+	amount: string | null;
 	currency: string;
-	payment_amount: number;
+	payment_amount: string;
 	expires_at?: string | null;
+	locked_until?: string | null;
 }
 
 export interface IPaySimplePaymentDetails {
