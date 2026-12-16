@@ -110,6 +110,10 @@ export const postApiCloudAccountConfirm = async (body: { email: string; code: st
 	await api.post("/dv-admin/console/cloud-account/confirm", body, { suppressNotify: true });
 };
 
+export const postApiCloudAccountUnlink = async () => {
+	await api.post("/dv-admin/console/cloud-account/unlink");
+};
+
 export const postApiInitEmailConfirmation = async () => {
 	await api.post(`/dv-admin/user/init-email-confirmation`);
 };
