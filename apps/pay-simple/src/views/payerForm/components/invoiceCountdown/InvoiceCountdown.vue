@@ -1,7 +1,6 @@
 <script setup lang="ts">
 	import { computed } from "vue";
 	import { useInvoiceCountdown } from "@pay-simple/views/payerForm/composables/useInvoiceCountdown";
-	import { formatDeadline } from "@pay-simple/utils/helpers/date";
 
 	const { expiresAt, startedAt } = defineProps<{
 		expiresAt: string;
@@ -15,7 +14,6 @@
 		() => startedAt
 	);
 	const filledSegments = computed<number>(() => Math.ceil(progress.value * SEGMENTS));
-	const deadline = computed<string>(() => formatDeadline(expiresAt));
 </script>
 
 <template>
@@ -28,7 +26,6 @@
 	>
 		<span class="countdown__label" aria-live="polite">
 			{{ isOver ? $t("Payment time has expired") : $t("Time to pay") }}
-			<span v-if="deadline" class="countdown__until">{{ $t("Until {date}", { date: deadline }) }}</span>
 		</span>
 		<div class="countdown__scale" aria-hidden="true">
 			<span
@@ -81,13 +78,6 @@
 			font-size: 14px;
 			font-weight: 500;
 			line-height: 20px;
-		}
-		&__until {
-			margin-left: 6px;
-			color: $main-subtitle-color;
-			font-weight: 400;
-			font-variant-numeric: tabular-nums;
-			white-space: nowrap;
 		}
 		&__hint {
 			order: 4;
