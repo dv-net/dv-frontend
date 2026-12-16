@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.1.21] - 2026-12-16
+
+- feat: delete withdrawal addresses in one request [DNS-498]
+
 ## [1.1.20] - 2026-12-16
 
 - feat: lock the exchange rate while a pay-simple invoice is payable [DNS-470]
