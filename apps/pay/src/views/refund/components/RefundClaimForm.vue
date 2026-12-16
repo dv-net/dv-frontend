@@ -233,7 +233,14 @@
 						<dl v-if="shortageLabel || feeBalanceLabel" class="claim-form__rows">
 							<div v-if="shortageLabel" class="claim-form__row">
 								<dt>{{ $t("Still needed") }}</dt>
-								<dd>{{ shortageLabel }}</dd>
+								<dd class="claim-form__fee">
+									<span>{{ shortageLabel }}</span>
+									<ui-copy-text
+										:copied-text="String(estimate.fee_shortage)"
+										color-icon="#A4A5B1"
+										size-icon="sm"
+									/>
+								</dd>
 							</div>
 							<div v-if="feeBalanceLabel" class="claim-form__row">
 								<dt>{{ $t("Fee balance") }}</dt>
