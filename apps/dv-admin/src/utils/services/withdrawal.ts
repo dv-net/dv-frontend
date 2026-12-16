@@ -46,6 +46,13 @@ export const deleteApiWithdrawalWalletAddresses = async (
 	return resp.data.data;
 };
 
+export const deleteApiWithdrawalAddresses = async (
+	body: IBatchDeleteWithdrawalAddressRequest
+): Promise<IBatchDeleteWithdrawalAddressResponse> => {
+	const resp = await api.delete("/dv-admin/withdrawal-wallet/addresses", { data: body });
+	return resp.data.data;
+};
+
 export const getApiExchangeDepositAddresses = async (): Promise<IDepositAddressesResponse[]> => {
 	const config = { suppressNotify: true };
 	const resp = await api.get(`/dv-admin/exchange/deposit-addresses`, config);

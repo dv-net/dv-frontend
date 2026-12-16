@@ -1,7 +1,7 @@
 import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 import {
-	deleteApiWithdrawalWalletAddresses,
+	deleteApiWithdrawalAddresses,
 	getApiExchangeDepositAddresses,
 	getApiWithdrawalCurrencyRules,
 	getApiWithdrawalRules,
@@ -9,7 +9,6 @@ import {
 	postApiSetExchange
 } from "@dv-admin/utils/services/withdrawal";
 import type {
-	IBatchDeleteWithdrawalAddressRequest,
 	IDepositAddressesResponse,
 	IExchangeList,
 	IWithdrawalAddressItemRequest,
@@ -225,21 +224,19 @@ export const useWithdrawalStore = defineStore("withdrawal", () => {
 	};
 
 	const openDeleteAuthentication = (groups: IPendingDeleteWalletGroup[], reloadList = false) => {
+		const seen = new Set<string>();
 		const normalizedGroups = groups
 			.map((group) => ({
 				...group,
-				addresses: group.addresses.filter((item) => Boolean(item.id && item.address))
+				addresses: group.addresses.filter((item) => {
+					if (!item.id || !item.address || seen.has(item.id)) return false;
+					seen.add(item.id);
+					return true;
+				})
 			}))
 			.filter((group) => group.walletId && group.addresses.length);
 
 		if (!normalizedGroups.length) return;
-
-		for (const group of normalizedGroups) {
-			if (group.addresses.length > MAX_BATCH_DELETE_ADDRESSES) {
-				notify(t("You can select up to {count} addresses", { count: MAX_BATCH_DELETE_ADDRESSES }));
-				return;
-			}
-		}
 
 		resetAddressAuthentication();
 		pendingDeleteGroups.value = normalizedGroups;
@@ -285,13 +282,8 @@ export const useWithdrawalStore = defineStore("withdrawal", () => {
 			isLoadingDeleteAddresses.value = true;
 			const groups = pendingDeleteGroups.value;
 			const reloadList = pendingDeleteReloadList.value;
-			for (const group of groups) {
-				const body: IBatchDeleteWithdrawalAddressRequest = {
-					address_ids: group.addresses.map((item) => item.id),
-					totp
-				};
-				await deleteApiWithdrawalWalletAddresses(group.walletId, body);
-			}
+			const addressIds = groups.flatMap((group) => group.addresses.map((item) => item.id));
+			await deleteApiWithdrawalAddresses({ address_ids: addressIds, totp });
 			if (reloadList) {
 				await getWithdrawalRules();
 			} else {
