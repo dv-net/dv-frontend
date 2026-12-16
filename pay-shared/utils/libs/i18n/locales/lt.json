@@ -188,5 +188,21 @@
   "Return to store": "Grįžti į parduotuvę",
   "This payment page is not available at this address": "Šis mokėjimo puslapis šiuo adresu nepasiekiamas",
   "If you have already paid, keep this page open": "Jei jau sumokėjote, laikykite šį puslapį atidarytą",
-  "Time to pay": "Laikas sumokėti"
+  "Time to pay": "Laikas sumokėti",
+  "Could not lock the rate": "Nepavyko užfiksuoti kurso",
+  "Expired invoice paid hint": "Gavome pervedimą pagal šią sąskaitą. Susisiekite su parduotuvės palaikymo tarnyba ir pateikite užsakymo numerį",
+  "Invoice has expired": "Sąskaitos galiojimo laikas baigėsi",
+  "Locking the rate": "Kurso fiksavimas",
+  "Overdue partial payment note": "Vis dar galite atsiųsti likusią dalį: ją įskaitysime pagal kursą gavimo metu",
+  "Order number": "Užsakymo numeris",
+  "Pay until": "Apmokėti iki",
+  "Payment received": "Mokėjimas gautas",
+  "Rate lock time is over": "Kurso fiksavimo laikas baigėsi",
+  "Rate locked for": "Kursas užfiksuotas laikotarpiui",
+  "Rate locked until the end of payment": "Kursas užfiksuotas iki mokėjimo pabaigos",
+  "Send the transfer before the timer ends": "Atlikite pervedimą prieš pasibaigiant laikmačiui",
+  "The amount follows the current rate": "Suma apskaičiuojama pagal dabartinį kursą",
+  "Try again": "Bandykite dar kartą",
+  "Until {date}": "iki {date}",
+  "Valid until": "Galioja iki"
 }

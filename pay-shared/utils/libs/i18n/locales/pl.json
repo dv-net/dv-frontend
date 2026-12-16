@@ -188,5 +188,21 @@
   "Return to store": "Powrót do sklepu",
   "This payment page is not available at this address": "Ta strona płatności nie jest dostępna pod tym adresem",
   "If you have already paid, keep this page open": "Jeśli już zapłaciłeś, pozostaw tę stronę otwartą",
-  "Time to pay": "Czas na płatność"
+  "Time to pay": "Czas na płatność",
+  "Could not lock the rate": "Nie udało się zablokować kursu",
+  "Expired invoice paid hint": "Otrzymaliśmy przelew dotyczący tej faktury. Skontaktuj się z obsługą sklepu i podaj numer zamówienia",
+  "Invoice has expired": "Faktura wygasła",
+  "Locking the rate": "Blokowanie kursu",
+  "Overdue partial payment note": "Nadal możesz wysłać resztę: zaksięgujemy ją po kursie obowiązującym w momencie otrzymania",
+  "Order number": "Numer zamówienia",
+  "Pay until": "Zapłać do",
+  "Payment received": "Otrzymano płatność",
+  "Rate lock time is over": "Czas blokady kursu minął",
+  "Rate locked for": "Kurs zablokowany na",
+  "Rate locked until the end of payment": "Kurs zablokowany do zakończenia płatności",
+  "Send the transfer before the timer ends": "Wyślij przelew, zanim upłynie czas",
+  "The amount follows the current rate": "Kwota odpowiada aktualnemu kursowi",
+  "Try again": "Spróbuj ponownie",
+  "Until {date}": "do {date}",
+  "Valid until": "Ważne do"
 }

@@ -188,5 +188,21 @@
   "Return to store": "Vissza az üzletbe",
   "This payment page is not available at this address": "Ez a fizetési oldal nem érhető el ezen a címen",
   "If you have already paid, keep this page open": "Ha már fizetett, tartsa nyitva ezt az oldalt",
-  "Time to pay": "Fizetésre rendelkezésre álló idő"
+  "Time to pay": "Fizetésre rendelkezésre álló idő",
+  "Could not lock the rate": "Nem sikerült rögzíteni az árfolyamot",
+  "Expired invoice paid hint": "Erre a számlára átutalás érkezett. Lépj kapcsolatba az üzlet ügyfélszolgálatával, és add meg a rendelési számot",
+  "Invoice has expired": "A számla lejárt",
+  "Locking the rate": "Árfolyam rögzítése",
+  "Overdue partial payment note": "Még elküldheti a fennmaradó részt: az érkezéskor érvényes árfolyamon írjuk jóvá",
+  "Order number": "Rendelésszám",
+  "Pay until": "Fizetés eddig",
+  "Payment received": "Fizetés beérkezett",
+  "Rate lock time is over": "Az árfolyamrögzítés ideje lejárt",
+  "Rate locked for": "Árfolyam zárolva ennyi ideig",
+  "Rate locked until the end of payment": "Az árfolyam a fizetés végéig rögzítve",
+  "Send the transfer before the timer ends": "Küldje el az átutalást, mielőtt lejár az időzítő",
+  "The amount follows the current rate": "Az összeg az aktuális árfolyamot követi",
+  "Try again": "Próbálja újra",
+  "Until {date}": "{date}-ig",
+  "Valid until": "Érvényes eddig"
 }

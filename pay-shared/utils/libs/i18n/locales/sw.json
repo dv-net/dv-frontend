@@ -188,5 +188,21 @@
   "Return to store": "Rudi dukani",
   "This payment page is not available at this address": "Ukurasa huu wa malipo haupatikani katika anwani hii",
   "If you have already paid, keep this page open": "Ikiwa tayari umelipa, acha ukurasa huu wazi",
-  "Time to pay": "Muda wa kulipa"
+  "Time to pay": "Muda wa kulipa",
+  "Could not lock the rate": "Haikuwezekana kufunga kiwango cha ubadilishaji",
+  "Expired invoice paid hint": "Tumepokea uhamisho kwa ankara hii. Wasiliana na usaidizi wa duka na utoe nambari ya agizo",
+  "Invoice has expired": "Ankara imekwisha muda",
+  "Locking the rate": "Kufunga kiwango cha ubadilishaji",
+  "Overdue partial payment note": "Bado unaweza kutuma kilichosalia: tutakiweka kwenye salio kwa kiwango cha ubadilishaji wakati kitakapowasili",
+  "Order number": "Nambari ya agizo",
+  "Pay until": "Lipa hadi",
+  "Payment received": "Malipo yamepokelewa",
+  "Rate lock time is over": "Muda wa kufunga kiwango umeisha",
+  "Rate locked for": "Kiwango kimefungwa kwa muda wa",
+  "Rate locked until the end of payment": "Kiwango kimefungwa hadi mwisho wa malipo",
+  "Send the transfer before the timer ends": "Tuma uhamisho kabla kipima muda hakijaisha",
+  "The amount follows the current rate": "Kiasi kinafuata kiwango cha sasa",
+  "Try again": "Jaribu tena",
+  "Until {date}": "hadi {date}",
+  "Valid until": "Halali hadi"
 }

@@ -188,5 +188,21 @@
   "Return to store": "Tagasi poodi",
   "This payment page is not available at this address": "See makseleht ei ole sellel aadressil saadaval",
   "If you have already paid, keep this page open": "Kui olete juba maksnud, hoidke see leht avatuna",
-  "Time to pay": "Aeg maksmiseks"
+  "Time to pay": "Aeg maksmiseks",
+  "Could not lock the rate": "Kurssi ei õnnestunud lukustada",
+  "Expired invoice paid hint": "Saime selle arve eest ülekande. Võtke ühendust poe klienditoega ja esitage tellimuse number",
+  "Invoice has expired": "Arve on aegunud",
+  "Locking the rate": "Kursi lukustamine",
+  "Overdue partial payment note": "Saate ülejäänu siiski veel saata: krediteerime selle saabumisel kehtiva kursi alusel",
+  "Order number": "Tellimuse number",
+  "Pay until": "Maksa kuni",
+  "Payment received": "Makse laekus",
+  "Rate lock time is over": "Kursi lukustusaeg on läbi",
+  "Rate locked for": "Kurss lukustatud veel",
+  "Rate locked until the end of payment": "Kurss on lukustatud kuni makse lõpuni",
+  "Send the transfer before the timer ends": "Saatke ülekanne enne taimeri lõppemist",
+  "The amount follows the current rate": "Summa järgib praegust kurssi",
+  "Try again": "Proovi uuesti",
+  "Until {date}": "kuni {date}",
+  "Valid until": "Kehtib kuni"
 }

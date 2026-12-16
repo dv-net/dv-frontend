@@ -188,5 +188,21 @@
   "Return to store": "스토어로 돌아가기",
   "This payment page is not available at this address": "이 결제 페이지는 이 주소에서 사용할 수 없습니다",
   "If you have already paid, keep this page open": "이미 결제하셨다면 이 페이지를 열어 두세요",
-  "Time to pay": "결제까지 남은 시간"
+  "Time to pay": "결제까지 남은 시간",
+  "Could not lock the rate": "환율을 고정할 수 없습니다",
+  "Expired invoice paid hint": "이 인보이스에 대한 이체를 받았습니다. 스토어 지원팀에 연락하여 주문 번호를 제공하세요",
+  "Invoice has expired": "인보이스가 만료되었습니다",
+  "Locking the rate": "환율 고정 중",
+  "Overdue partial payment note": "나머지는 계속 보내실 수 있습니다. 도착 시점의 환율로 입금 처리됩니다",
+  "Order number": "주문 번호",
+  "Pay until": "결제 기한",
+  "Payment received": "결제가 수신되었습니다",
+  "Rate lock time is over": "환율 고정 시간이 종료되었습니다",
+  "Rate locked for": "환율 고정 기간",
+  "Rate locked until the end of payment": "결제가 끝날 때까지 환율이 고정됩니다",
+  "Send the transfer before the timer ends": "타이머가 끝나기 전에 송금을 보내세요",
+  "The amount follows the current rate": "금액은 현재 환율을 기준으로 합니다",
+  "Try again": "다시 시도",
+  "Until {date}": "{date}까지",
+  "Valid until": "유효 기한"
 }

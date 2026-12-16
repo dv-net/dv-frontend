@@ -188,5 +188,21 @@
   "Return to store": "Επιστροφή στο κατάστημα",
   "This payment page is not available at this address": "Αυτή η σελίδα πληρωμής δεν είναι διαθέσιμη σε αυτήν τη διεύθυνση",
   "If you have already paid, keep this page open": "Αν έχετε ήδη πληρώσει, κρατήστε αυτήν τη σελίδα ανοιχτή",
-  "Time to pay": "Χρόνος για πληρωμή"
+  "Time to pay": "Χρόνος για πληρωμή",
+  "Could not lock the rate": "Δεν ήταν δυνατή η κλείδωση της ισοτιμίας",
+  "Expired invoice paid hint": "Λάβαμε μια μεταφορά για αυτό το τιμολόγιο. Επικοινωνήστε με την υποστήριξη του καταστήματος και δώστε τον αριθμό παραγγελίας",
+  "Invoice has expired": "Το τιμολόγιο έχει λήξει",
+  "Locking the rate": "Κλείδωμα της ισοτιμίας",
+  "Overdue partial payment note": "Μπορείτε ακόμα να στείλετε το υπόλοιπο: θα το πιστώσουμε με την ισοτιμία κατά την άφιξη",
+  "Order number": "Αριθμός παραγγελίας",
+  "Pay until": "Πληρώστε έως",
+  "Payment received": "Η πληρωμή ελήφθη",
+  "Rate lock time is over": "Ο χρόνος κλειδώματος ισοτιμίας έληξε",
+  "Rate locked for": "Ισοτιμία κλειδωμένη για",
+  "Rate locked until the end of payment": "Η ισοτιμία είναι κλειδωμένη μέχρι το τέλος της πληρωμής",
+  "Send the transfer before the timer ends": "Στείλτε τη μεταφορά πριν λήξει το χρονόμετρο",
+  "The amount follows the current rate": "Το ποσό ακολουθεί την τρέχουσα ισοτιμία",
+  "Try again": "Δοκιμάστε ξανά",
+  "Until {date}": "έως {date}",
+  "Valid until": "Ισχύει έως"
 }

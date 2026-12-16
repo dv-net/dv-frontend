@@ -188,5 +188,21 @@
   "Return to store": "Nazaj v trgovino",
   "This payment page is not available at this address": "Ta plačilna stran ni na voljo na tem naslovu",
   "If you have already paid, keep this page open": "Če ste že plačali, pustite to stran odprto",
-  "Time to pay": "Čas za plačilo"
+  "Time to pay": "Čas za plačilo",
+  "Could not lock the rate": "Tečaja ni bilo mogoče zakleniti",
+  "Expired invoice paid hint": "Za ta račun smo prejeli nakazilo. Obrnite se na podporo trgovine in navedite številko naročila",
+  "Invoice has expired": "Račun je potekel",
+  "Locking the rate": "Zaklepanje tečaja",
+  "Overdue partial payment note": "Preostanek lahko še vedno pošljete: pripisali ga bomo po tečaju ob prejemu",
+  "Order number": "Številka naročila",
+  "Pay until": "Plačajte do",
+  "Payment received": "Plačilo prejeto",
+  "Rate lock time is over": "Čas zaklepa tečaja je potekel",
+  "Rate locked for": "Tečaj zaklenjen za",
+  "Rate locked until the end of payment": "Tečaj je zaklenjen do zaključka plačila",
+  "Send the transfer before the timer ends": "Pošljite nakazilo, preden se časovnik izteče",
+  "The amount follows the current rate": "Znesek sledi trenutnemu tečaju",
+  "Try again": "Poskusite znova",
+  "Until {date}": "do {date}",
+  "Valid until": "Velja do"
 }

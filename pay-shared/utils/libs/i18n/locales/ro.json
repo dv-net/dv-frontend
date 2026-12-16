@@ -188,5 +188,21 @@
   "Return to store": "Înapoi la magazin",
   "This payment page is not available at this address": "Această pagină de plată nu este disponibilă la această adresă",
   "If you have already paid, keep this page open": "Dacă ai plătit deja, menține această pagină deschisă",
-  "Time to pay": "Timp pentru plată"
+  "Time to pay": "Timp pentru plată",
+  "Could not lock the rate": "Nu s-a putut bloca cursul",
+  "Expired invoice paid hint": "Am primit un transfer pentru această factură. Contactați asistența magazinului și furnizați numărul comenzii",
+  "Invoice has expired": "Factura a expirat",
+  "Locking the rate": "Blocarea cursului",
+  "Overdue partial payment note": "Poți trimite în continuare restul: îl vom credita la cursul de schimb la sosire",
+  "Order number": "Număr comandă",
+  "Pay until": "Plătește până la",
+  "Payment received": "Plată primită",
+  "Rate lock time is over": "Perioada de blocare a cursului a expirat",
+  "Rate locked for": "Curs blocat pentru",
+  "Rate locked until the end of payment": "Curs blocat până la finalizarea plății",
+  "Send the transfer before the timer ends": "Trimite transferul înainte ca timpul să expire",
+  "The amount follows the current rate": "Suma urmează cursul curent",
+  "Try again": "Încearcă din nou",
+  "Until {date}": "până la {date}",
+  "Valid until": "Valabil până la"
 }

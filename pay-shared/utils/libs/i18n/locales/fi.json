@@ -188,5 +188,21 @@
   "Return to store": "Palaa kauppaan",
   "This payment page is not available at this address": "Tämä maksusivu ei ole saatavilla tässä osoitteessa",
   "If you have already paid, keep this page open": "Jos olet jo maksanut, pidä tämä sivu auki",
-  "Time to pay": "Aikaa maksaa"
+  "Time to pay": "Aikaa maksaa",
+  "Could not lock the rate": "Kurssia ei voitu lukita",
+  "Expired invoice paid hint": "Saimme siirron tälle laskulle. Ota yhteyttä kaupan tukeen ja ilmoita tilausnumero",
+  "Invoice has expired": "Lasku on vanhentunut",
+  "Locking the rate": "Kurssin lukitseminen",
+  "Overdue partial payment note": "Voit silti lähettää loput: hyvitämme sen saapumishetken kurssin mukaan",
+  "Order number": "Tilausnumero",
+  "Pay until": "Maksa viimeistään",
+  "Payment received": "Maksu vastaanotettu",
+  "Rate lock time is over": "Kurssilukituksen aika on päättynyt",
+  "Rate locked for": "Kurssi lukittu ajaksi",
+  "Rate locked until the end of payment": "Kurssi lukittu maksun loppuun asti",
+  "Send the transfer before the timer ends": "Lähetä siirto ennen kuin ajastin päättyy",
+  "The amount follows the current rate": "Summa seuraa nykyistä kurssia",
+  "Try again": "Yritä uudelleen",
+  "Until {date}": "{date} asti",
+  "Valid until": "Voimassa asti"
 }

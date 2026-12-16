@@ -188,5 +188,21 @@
   "Return to store": "Quay lại cửa hàng",
   "This payment page is not available at this address": "Trang thanh toán này không khả dụng tại địa chỉ này",
   "If you have already paid, keep this page open": "Nếu bạn đã thanh toán, hãy giữ trang này mở",
-  "Time to pay": "Thời gian để thanh toán"
+  "Time to pay": "Thời gian để thanh toán",
+  "Could not lock the rate": "Không thể khóa tỷ giá",
+  "Expired invoice paid hint": "Chúng tôi đã nhận được một khoản chuyển khoản cho hóa đơn này. Liên hệ với bộ phận hỗ trợ của cửa hàng và cung cấp số đơn hàng",
+  "Invoice has expired": "Hóa đơn đã hết hạn",
+  "Locking the rate": "Khóa tỷ giá",
+  "Overdue partial payment note": "Bạn vẫn có thể gửi phần còn lại: chúng tôi sẽ ghi có theo tỷ giá tại thời điểm nhận được",
+  "Order number": "Số đơn hàng",
+  "Pay until": "Thanh toán trước",
+  "Payment received": "Đã nhận thanh toán",
+  "Rate lock time is over": "Thời gian khóa tỷ giá đã hết",
+  "Rate locked for": "Tỷ giá được khóa trong",
+  "Rate locked until the end of payment": "Tỷ giá được khóa cho đến khi kết thúc thanh toán",
+  "Send the transfer before the timer ends": "Gửi khoản chuyển trước khi bộ đếm giờ kết thúc",
+  "The amount follows the current rate": "Số tiền theo tỷ giá hiện tại",
+  "Try again": "Thử lại",
+  "Until {date}": "cho đến {date}",
+  "Valid until": "Có hiệu lực đến"
 }

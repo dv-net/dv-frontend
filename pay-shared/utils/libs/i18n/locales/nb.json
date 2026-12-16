@@ -188,5 +188,21 @@
   "Return to store": "Tilbake til butikken",
   "This payment page is not available at this address": "Denne betalingssiden er ikke tilgjengelig på denne adressen",
   "If you have already paid, keep this page open": "Hvis du allerede har betalt, hold denne siden åpen",
-  "Time to pay": "Tid til å betale"
+  "Time to pay": "Tid til å betale",
+  "Could not lock the rate": "Kunne ikke låse kursen",
+  "Expired invoice paid hint": "Vi har mottatt en overføring for denne fakturaen. Kontakt butikkens kundestøtte og oppgi ordrenummeret",
+  "Invoice has expired": "Fakturaen har utløpt",
+  "Locking the rate": "Låser kursen",
+  "Overdue partial payment note": "Du kan fortsatt sende resten: vi godskriver det til kursen ved ankomst",
+  "Order number": "Ordrenummer",
+  "Pay until": "Betal innen",
+  "Payment received": "Betaling mottatt",
+  "Rate lock time is over": "Kurslåstiden er ute",
+  "Rate locked for": "Kurs låst i",
+  "Rate locked until the end of payment": "Kursen er låst til betalingen er fullført",
+  "Send the transfer before the timer ends": "Send overføringen før tiden går ut",
+  "The amount follows the current rate": "Beløpet følger gjeldende kurs",
+  "Try again": "Prøv igjen",
+  "Until {date}": "til {date}",
+  "Valid until": "Gyldig til"
 }

@@ -188,5 +188,21 @@
   "Return to store": "ストアに戻る",
   "This payment page is not available at this address": "この支払いページはこのアドレスでは利用できません",
   "If you have already paid, keep this page open": "すでにお支払い済みの場合は、このページを開いたままにしてください",
-  "Time to pay": "支払い期限"
+  "Time to pay": "支払い期限",
+  "Could not lock the rate": "レートをロックできませんでした",
+  "Expired invoice paid hint": "この請求書に対する送金を受領しました。ストアのサポートに連絡し、注文番号を伝えてください",
+  "Invoice has expired": "請求書の有効期限が切れました",
+  "Locking the rate": "レートを固定中",
+  "Overdue partial payment note": "残りは引き続き送金できます。着金時のレートで反映します",
+  "Order number": "注文番号",
+  "Pay until": "支払い期限",
+  "Payment received": "支払いを受領しました",
+  "Rate lock time is over": "レート固定時間が終了しました",
+  "Rate locked for": "レート固定時間",
+  "Rate locked until the end of payment": "支払い完了までレートは固定されます",
+  "Send the transfer before the timer ends": "タイマーが終了する前に送金してください",
+  "The amount follows the current rate": "金額は現在のレートに従います",
+  "Try again": "再試行",
+  "Until {date}": "{date}まで",
+  "Valid until": "有効期限"
 }

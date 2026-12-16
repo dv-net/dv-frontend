@@ -188,5 +188,21 @@
   "Return to store": "العودة إلى المتجر",
   "This payment page is not available at this address": "صفحة الدفع هذه غير متاحة على هذا العنوان",
   "If you have already paid, keep this page open": "إذا كنت قد دفعت بالفعل، فأبقِ هذه الصفحة مفتوحة",
-  "Time to pay": "وقت الدفع"
+  "Time to pay": "وقت الدفع",
+  "Could not lock the rate": "تعذر تثبيت السعر",
+  "Expired invoice paid hint": "لقد تلقينا تحويلاً لهذه الفاتورة. تواصل مع دعم المتجر وقدّم رقم الطلب",
+  "Invoice has expired": "انتهت صلاحية الفاتورة",
+  "Locking the rate": "جارٍ تثبيت السعر",
+  "Overdue partial payment note": "لا يزال بإمكانك إرسال الباقي: سنضيفه إلى رصيدك بالسعر عند وصوله",
+  "Order number": "رقم الطلب",
+  "Pay until": "ادفع حتى",
+  "Payment received": "تم استلام الدفعة",
+  "Rate lock time is over": "انتهى وقت تثبيت السعر",
+  "Rate locked for": "السعر مثبت لمدة",
+  "Rate locked until the end of payment": "السعر ثابت حتى انتهاء الدفع",
+  "Send the transfer before the timer ends": "أرسل التحويل قبل انتهاء المؤقّت",
+  "The amount follows the current rate": "يعتمد المبلغ على السعر الحالي",
+  "Try again": "حاول مرة أخرى",
+  "Until {date}": "حتى {date}",
+  "Valid until": "صالح حتى"
 }

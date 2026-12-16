@@ -188,5 +188,21 @@
   "Return to store": "Повернутися до магазину",
   "This payment page is not available at this address": "Ця сторінка оплати недоступна за цією адресою",
   "If you have already paid, keep this page open": "Якщо ви вже оплатили, залиште цю сторінку відкритою",
-  "Time to pay": "Час для оплати"
+  "Time to pay": "Час для оплати",
+  "Could not lock the rate": "Не вдалося зафіксувати курс",
+  "Expired invoice paid hint": "Ми отримали переказ за цим рахунком. Зверніться до служби підтримки магазину та надайте номер замовлення",
+  "Invoice has expired": "Термін дії інвойсу закінчився",
+  "Locking the rate": "Фіксація курсу",
+  "Overdue partial payment note": "Ви все ще можете надіслати решту: ми зарахуємо її за курсом на момент надходження",
+  "Order number": "Номер замовлення",
+  "Pay until": "Сплатити до",
+  "Payment received": "Платіж отримано",
+  "Rate lock time is over": "Час фіксації курсу минув",
+  "Rate locked for": "Курс зафіксовано на",
+  "Rate locked until the end of payment": "Курс зафіксовано до завершення платежу",
+  "Send the transfer before the timer ends": "Надішліть переказ до завершення таймера",
+  "The amount follows the current rate": "Сума відповідає поточному курсу",
+  "Try again": "Спробуйте ще раз",
+  "Until {date}": "до {date}",
+  "Valid until": "Дійсний до"
 }

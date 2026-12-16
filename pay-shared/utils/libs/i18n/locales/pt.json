@@ -188,5 +188,21 @@
   "Return to store": "Voltar à loja",
   "This payment page is not available at this address": "Esta página de pagamento não está disponível neste endereço",
   "If you have already paid, keep this page open": "Se você já pagou, mantenha esta página aberta",
-  "Time to pay": "Tempo para pagar"
+  "Time to pay": "Tempo para pagar",
+  "Could not lock the rate": "Não foi possível fixar a taxa",
+  "Expired invoice paid hint": "Recebemos uma transferência para esta fatura. Entre em contato com o suporte da loja e forneça o número do pedido",
+  "Invoice has expired": "A fatura expirou",
+  "Locking the rate": "Fixando a taxa",
+  "Overdue partial payment note": "Você ainda pode enviar o restante: nós o creditaremos à taxa no momento da chegada",
+  "Order number": "Número do pedido",
+  "Pay until": "Pagar até",
+  "Payment received": "Pagamento recebido",
+  "Rate lock time is over": "O tempo de bloqueio da taxa terminou",
+  "Rate locked for": "Taxa bloqueada por",
+  "Rate locked until the end of payment": "Cotação bloqueada até o fim do pagamento",
+  "Send the transfer before the timer ends": "Envie a transferência antes que o temporizador termine",
+  "The amount follows the current rate": "O valor segue a cotação atual",
+  "Try again": "Tentar novamente",
+  "Until {date}": "até {date}",
+  "Valid until": "Válido até"
 }

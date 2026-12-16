@@ -188,5 +188,21 @@
   "Return to store": "Vrátiť sa do obchodu",
   "This payment page is not available at this address": "Táto platobná stránka nie je dostupná na tejto adrese",
   "If you have already paid, keep this page open": "Ak ste už zaplatili, nechajte túto stránku otvorenú",
-  "Time to pay": "Čas na zaplatenie"
+  "Time to pay": "Čas na zaplatenie",
+  "Could not lock the rate": "Nepodarilo sa uzamknúť kurz",
+  "Expired invoice paid hint": "Prijali sme prevod k tejto faktúre. Kontaktujte podporu obchodu a uveďte číslo objednávky",
+  "Invoice has expired": "Platnosť faktúry vypršala",
+  "Locking the rate": "Uzamknutie kurzu",
+  "Overdue partial payment note": "Zvyšok môžete ešte poslať: pripíšeme ho kurzom platným pri prijatí",
+  "Order number": "Číslo objednávky",
+  "Pay until": "Zaplaťte do",
+  "Payment received": "Platba prijatá",
+  "Rate lock time is over": "Čas uzamknutia kurzu uplynul",
+  "Rate locked for": "Kurz uzamknutý na",
+  "Rate locked until the end of payment": "Kurz je uzamknutý do konca platby",
+  "Send the transfer before the timer ends": "Odošlite prevod skôr, než vyprší časovač",
+  "The amount follows the current rate": "Suma sa riadi aktuálnym kurzom",
+  "Try again": "Skúsiť znova",
+  "Until {date}": "do {date}",
+  "Valid until": "Platné do"
 }

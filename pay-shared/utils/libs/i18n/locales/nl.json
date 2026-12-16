@@ -188,5 +188,21 @@
   "Return to store": "Terug naar winkel",
   "This payment page is not available at this address": "Deze betaalpagina is niet beschikbaar op dit adres",
   "If you have already paid, keep this page open": "Als u al heeft betaald, houd deze pagina open",
-  "Time to pay": "Tijd om te betalen"
+  "Time to pay": "Tijd om te betalen",
+  "Could not lock the rate": "Kon de koers niet vastzetten",
+  "Expired invoice paid hint": "We hebben een overboeking voor deze factuur ontvangen. Neem contact op met de klantenservice van de winkel en geef het ordernummer door",
+  "Invoice has expired": "Factuur is verlopen",
+  "Locking the rate": "De koers vastzetten",
+  "Overdue partial payment note": "Je kunt de rest nog steeds sturen: we crediteren het tegen de koers bij aankomst",
+  "Order number": "Bestelnummer",
+  "Pay until": "Betalen tot",
+  "Payment received": "Betaling ontvangen",
+  "Rate lock time is over": "De tijd voor koersvergrendeling is verstreken",
+  "Rate locked for": "Koers vastgezet voor",
+  "Rate locked until the end of payment": "Koers vastgezet tot het einde van de betaling",
+  "Send the transfer before the timer ends": "Verstuur de overboeking voordat de timer afloopt",
+  "The amount follows the current rate": "Het bedrag volgt de huidige koers",
+  "Try again": "Probeer opnieuw",
+  "Until {date}": "tot {date}",
+  "Valid until": "Geldig tot"
 }

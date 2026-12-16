@@ -188,5 +188,21 @@
   "Return to store": "Atgriezties veikalā",
   "This payment page is not available at this address": "Šī maksājuma lapa šajā adresē nav pieejama",
   "If you have already paid, keep this page open": "Ja maksājums jau ir veikts, atstājiet šo lapu atvērtu",
-  "Time to pay": "Laiks apmaksai"
+  "Time to pay": "Laiks apmaksai",
+  "Could not lock the rate": "Neizdevās fiksēt kursu",
+  "Expired invoice paid hint": "Mēs saņēmām pārskaitījumu par šo rēķinu. Sazinieties ar veikala atbalsta dienestu un norādiet pasūtījuma numuru",
+  "Invoice has expired": "Rēķinam ir beidzies derīguma termiņš",
+  "Locking the rate": "Kursa fiksēšana",
+  "Overdue partial payment note": "Jūs joprojām varat nosūtīt atlikušo summu: mēs to ieskaitīsim pēc kursa saņemšanas brīdī",
+  "Order number": "Pasūtījuma numurs",
+  "Pay until": "Maksāt līdz",
+  "Payment received": "Maksājums saņemts",
+  "Rate lock time is over": "Kursa fiksācijas laiks ir beidzies",
+  "Rate locked for": "Kurss fiksēts uz",
+  "Rate locked until the end of payment": "Kurss fiksēts līdz maksājuma beigām",
+  "Send the transfer before the timer ends": "Nosūtiet pārskaitījumu, pirms beidzas taimeris",
+  "The amount follows the current rate": "Summa atbilst pašreizējam kursam",
+  "Try again": "Mēģināt vēlreiz",
+  "Until {date}": "līdz {date}",
+  "Valid until": "Derīgs līdz"
 }

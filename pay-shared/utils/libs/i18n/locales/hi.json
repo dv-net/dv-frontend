@@ -188,5 +188,21 @@
   "Return to store": "स्टोर पर वापस जाएँ",
   "This payment page is not available at this address": "यह भुगतान पेज इस पते पर उपलब्ध नहीं है",
   "If you have already paid, keep this page open": "यदि आपने पहले ही भुगतान कर दिया है, तो इस पेज को खुला रखें",
-  "Time to pay": "भुगतान करने का समय"
+  "Time to pay": "भुगतान करने का समय",
+  "Could not lock the rate": "दर लॉक नहीं की जा सकी",
+  "Expired invoice paid hint": "हमें इस इनवॉइस के लिए एक ट्रांसफ़र प्राप्त हुआ है। स्टोर सपोर्ट से संपर्क करें और ऑर्डर नंबर प्रदान करें",
+  "Invoice has expired": "इनवॉइस की समय-सीमा समाप्त हो गई है",
+  "Locking the rate": "दर लॉक की जा रही है",
+  "Overdue partial payment note": "आप बाकी राशि अब भी भेज सकते हैं: हम इसे प्राप्त होने पर उस समय की दर पर क्रेडिट करेंगे",
+  "Order number": "ऑर्डर नंबर",
+  "Pay until": "तक भुगतान करें",
+  "Payment received": "भुगतान प्राप्त हुआ",
+  "Rate lock time is over": "रेट लॉक समय समाप्त हो गया है",
+  "Rate locked for": "दर लॉक है",
+  "Rate locked until the end of payment": "भुगतान पूरा होने तक दर लॉक है",
+  "Send the transfer before the timer ends": "टाइमर समाप्त होने से पहले ट्रांसफर भेजें",
+  "The amount follows the current rate": "राशि वर्तमान दर के अनुसार है",
+  "Try again": "फिर से प्रयास करें",
+  "Until {date}": "{date} तक",
+  "Valid until": "तक मान्य"
 }
