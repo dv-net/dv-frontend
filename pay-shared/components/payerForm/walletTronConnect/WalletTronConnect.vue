@@ -26,6 +26,7 @@
 	const walletList = ref<any[]>([]);
 	const okxWallet = ref<any>(null);
 	const tronLinkWallet = ref<any>(null);
+	const sendingWalletId = ref<string | null>(null);
 
 	const isContractTron = computed<boolean>(() => Boolean(token) && Object.keys(TRON_CONTRACTS).includes(token!));
 	const connectedWallets = computed(() => walletList.value.filter((item) => item.initialized));
@@ -57,6 +58,8 @@
 	};
 
 	const handleSendTransaction = async (walletId: string) => {
+		if (sendingWalletId.value) return;
+		sendingWalletId.value = walletId;
 		try {
 			const numericAmount = typeof amount === "string" ? parseFloat(amount) : amount;
 			if (!amount || !numericAmount || Number.isNaN(numericAmount)) throw new Error(t("Invalid amount"));
@@ -103,6 +106,8 @@
 				notify(error.message);
 			}
 			console.error(error);
+		} finally {
+			sendingWalletId.value = null;
 		}
 	};
 
@@ -236,7 +241,13 @@
 					>
 						<icon-disconnect-wallet />
 					</ui-button>
-					<ui-button class="info__btn" @click="handleSendTransaction(item.id)" size="lg" mode="neutral">
+					<ui-button
+						class="info__btn"
+						@click="handleSendTransaction(item.id)"
+						size="lg"
+						mode="neutral"
+						:loading="sendingWalletId === item.id"
+					>
 						{{ $t("Pay") }}
 					</ui-button>
 				</div>

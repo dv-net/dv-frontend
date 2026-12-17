@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { computed, watch } from "vue";
+	import { computed, ref, watch } from "vue";
 	import {
 		useAccount,
 		useDisconnect,
@@ -64,7 +64,11 @@
 		return { type: "default", src: "" };
 	});
 
-	const isLoadingBtn = computed<boolean>(() => isPendingSendTransaction.value || isPendingContract.value);
+	/** Covers balance, decimals and chain switch, before wagmi marks the request pending */
+	const isPaymentInFlight = ref(false);
+	const isLoadingBtn = computed<boolean>(
+		() => isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value
+	);
 
 	const tokenInfo = computed(() => {
 		if (!token || !chain) return null;
@@ -94,6 +98,9 @@
 	};
 
 	const handlePayment = async () => {
+		if (isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value) return;
+		isPaymentInFlight.value = true;
+		let handedToWallet = false;
 		try {
 			if (!recipientAddress || !amount || !token || !chain || !tokenInfo.value) return;
 			const targetChainId = chainIdMap[chain];
@@ -124,6 +131,7 @@
 					to: recipientAddress as Address,
 					value: needed
 				});
+				handedToWallet = true;
 				return;
 			}
 			if (!tokenInfo.value.contract_address) {
@@ -150,9 +158,12 @@
 				functionName: "transfer",
 				args: [recipientAddress as Address, tokenAmount]
 			});
+			handedToWallet = true;
 		} catch (error: any) {
 			console.error(error);
 			notify(error?.message || t("Transaction failed"));
+		} finally {
+			if (!handedToWallet) isPaymentInFlight.value = false;
 		}
 	};
 
@@ -172,12 +183,17 @@
 		}
 	};
 
+	watch([isPendingSendTransaction, isPendingContract], ([sendPending, contractPending], [wasSend, wasContract]) => {
+		if ((wasSend || wasContract) && !sendPending && !contractPending) isPaymentInFlight.value = false;
+	});
 	watch(errorSendTransaction, (error) => {
 		if (!error) return;
+		isPaymentInFlight.value = false;
 		getError(error.message);
 	});
 	watch(errorWriteContract, (error) => {
 		if (!error) return;
+		isPaymentInFlight.value = false;
 		getError(error.message);
 	});
 	watch(transactionHash, (hash) => {
