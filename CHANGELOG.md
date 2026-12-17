@@ -2,6 +2,17 @@
 
 ## [Unreleased]
 
+## [1.1.22] - 2026-12-17
+
+- fix: use the selected network rate
+- fix: remove the pay-until row from payment details
+- fix: reload the locked amount after a partial payment
+- fix: drop the deadline from the payment timer
+- feat: disconnect a linked DV.net account [DNS-500]
+- fix: align quoted and transferred amounts
+- fix: keep a scientific withdrawal amount from becoming a whole number
+- fix: keep the pay button loading until the wallet takes the transfer
+
 ## [1.1.21] - 2026-12-16
 
 - feat: delete withdrawal addresses in one request [DNS-498]
