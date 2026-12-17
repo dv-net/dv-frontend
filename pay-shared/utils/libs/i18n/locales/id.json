@@ -195,7 +195,6 @@
   "Locking the rate": "Mengunci kurs",
   "Overdue partial payment note": "Anda masih dapat mengirim sisanya: kami akan mengkreditkannya sesuai kurs saat diterima",
   "Order number": "Nomor pesanan",
-  "Pay until": "Bayar hingga",
   "Payment received": "Pembayaran diterima",
   "Rate lock time is over": "Waktu penguncian kurs telah berakhir",
   "Rate locked for": "Kurs dikunci selama",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Kirim transfer sebelum penghitung waktu berakhir",
   "The amount follows the current rate": "Jumlah mengikuti kurs saat ini",
   "Try again": "Coba lagi",
-  "Until {date}": "hingga {date}",
-  "Valid until": "Berlaku hingga"
+  "Valid until": "Berlaku hingga",
+  "Payment address": "Alamat pembayaran"
 }

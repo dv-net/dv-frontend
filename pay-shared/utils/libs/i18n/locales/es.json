@@ -195,7 +195,6 @@
   "Locking the rate": "Fijando el tipo de cambio",
   "Overdue partial payment note": "Aún puedes enviar el resto: lo acreditaremos al tipo de cambio vigente al llegar",
   "Order number": "Número de pedido",
-  "Pay until": "Pagar antes de",
   "Payment received": "Pago recibido",
   "Rate lock time is over": "El tiempo de bloqueo del tipo de cambio ha terminado",
   "Rate locked for": "Tipo de cambio bloqueado durante",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Envía la transferencia antes de que termine el temporizador",
   "The amount follows the current rate": "El importe sigue la tasa actual",
   "Try again": "Intentar de nuevo",
-  "Until {date}": "hasta {date}",
-  "Valid until": "Válido hasta"
+  "Valid until": "Válido hasta",
+  "Payment address": "Dirección de pago"
 }

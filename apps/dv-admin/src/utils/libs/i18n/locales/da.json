@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Frasen er blevet nulstillet",
   "The phrase has expired": "Frasen er udløbet",
   "The words do not match, check your record and try again": "Ordene stemmer ikke overens, tjek dine oplysninger, og prøv igen",
-  "Word #{number}": "Ord #{number}"
+  "Word #{number}": "Ord #{number}",
+  "Disconnect": "Afbryd forbindelse",
+  "Disconnect DV.net account": "Frakobl DV.net-konto",
+  "This disconnects the DV.net account and keeps the merchant session": "Dette frakobler DV.net-kontoen og bevarer forhandlersessionen"
 }

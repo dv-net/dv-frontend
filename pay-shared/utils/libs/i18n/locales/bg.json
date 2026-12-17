@@ -195,7 +195,6 @@
   "Locking the rate": "Заключване на курса",
   "Overdue partial payment note": "Все още можете да изпратите остатъка: ще го зачислим по курса при получаване",
   "Order number": "Номер на поръчка",
-  "Pay until": "Платете до",
   "Payment received": "Плащането е получено",
   "Rate lock time is over": "Времето за фиксиране на курса изтече",
   "Rate locked for": "Курсът е заключен за",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Изпратете превода, преди таймерът да изтече",
   "The amount follows the current rate": "Сумата следва текущия курс",
   "Try again": "Опитайте отново",
-  "Until {date}": "до {date}",
-  "Valid until": "Валидно до"
+  "Valid until": "Валидно до",
+  "Payment address": "Адрес за плащане"
 }

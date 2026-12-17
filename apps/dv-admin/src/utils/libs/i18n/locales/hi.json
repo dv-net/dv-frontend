@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "वाक्यांश रीसेट कर दिया गया है",
   "The phrase has expired": "वाक्यांश की समय-सीमा समाप्त हो गई है",
   "The words do not match, check your record and try again": "शब्द मेल नहीं खाते, अपना रिकॉर्ड जाँचें और फिर से प्रयास करें",
-  "Word #{number}": "शब्द #{number}"
+  "Word #{number}": "शब्द #{number}",
+  "Disconnect": "डिस्कनेक्ट करें",
+  "Disconnect DV.net account": "DV.net खाते को डिस्कनेक्ट करें",
+  "This disconnects the DV.net account and keeps the merchant session": "यह DV.net खाते को डिस्कनेक्ट करता है और मर्चेंट सत्र को बनाए रखता है"
 }

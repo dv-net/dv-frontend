@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "De zin is gereset",
   "The phrase has expired": "De zin is verlopen",
   "The words do not match, check your record and try again": "De woorden komen niet overeen, controleer uw gegevens en probeer het opnieuw",
-  "Word #{number}": "Woord #{number}"
+  "Word #{number}": "Woord #{number}",
+  "Disconnect": "Verbinding verbreken",
+  "Disconnect DV.net account": "DV.net-account ontkoppelen",
+  "This disconnects the DV.net account and keeps the merchant session": "Dit koppelt het DV.net-account los en behoudt de merchant-sessie"
 }

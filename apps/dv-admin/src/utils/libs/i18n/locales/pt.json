@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "A frase foi redefinida",
   "The phrase has expired": "A frase expirou",
   "The words do not match, check your record and try again": "As palavras não correspondem, verifique seu registro e tente novamente",
-  "Word #{number}": "Palavra #{number}"
+  "Word #{number}": "Palavra #{number}",
+  "Disconnect": "Desconectar",
+  "Disconnect DV.net account": "Desconectar conta DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Isso desconecta a conta DV.net e mantém a sessão do comerciante"
 }

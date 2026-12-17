@@ -195,7 +195,6 @@
   "Locking the rate": "Khóa tỷ giá",
   "Overdue partial payment note": "Bạn vẫn có thể gửi phần còn lại: chúng tôi sẽ ghi có theo tỷ giá tại thời điểm nhận được",
   "Order number": "Số đơn hàng",
-  "Pay until": "Thanh toán trước",
   "Payment received": "Đã nhận thanh toán",
   "Rate lock time is over": "Thời gian khóa tỷ giá đã hết",
   "Rate locked for": "Tỷ giá được khóa trong",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Gửi khoản chuyển trước khi bộ đếm giờ kết thúc",
   "The amount follows the current rate": "Số tiền theo tỷ giá hiện tại",
   "Try again": "Thử lại",
-  "Until {date}": "cho đến {date}",
-  "Valid until": "Có hiệu lực đến"
+  "Valid until": "Có hiệu lực đến",
+  "Payment address": "Địa chỉ thanh toán"
 }

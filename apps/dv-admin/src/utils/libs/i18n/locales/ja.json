@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "フレーズがリセットされました",
   "The phrase has expired": "フレーズの有効期限が切れました",
   "The words do not match, check your record and try again": "単語が一致しません。記録を確認して、もう一度お試しください",
-  "Word #{number}": "単語 #{number}"
+  "Word #{number}": "単語 #{number}",
+  "Disconnect": "切断する",
+  "Disconnect DV.net account": "DV.netアカウントの接続を解除",
+  "This disconnects the DV.net account and keeps the merchant session": "これによりDV.netアカウントの接続が解除され、マーチャントセッションは維持されます"
 }

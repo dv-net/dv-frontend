@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Фразу було скинуто",
   "The phrase has expired": "Термін дії фрази минув",
   "The words do not match, check your record and try again": "Слова не збігаються, перевірте свій запис і спробуйте ще раз",
-  "Word #{number}": "Слово #{number}"
+  "Word #{number}": "Слово #{number}",
+  "Disconnect": "Відключити",
+  "Disconnect DV.net account": "Від’єднати обліковий запис DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Це від’єднує обліковий запис DV.net і зберігає сесію мерчанта"
 }

@@ -195,7 +195,6 @@
   "Locking the rate": "Kurso fiksavimas",
   "Overdue partial payment note": "Vis dar galite atsiųsti likusią dalį: ją įskaitysime pagal kursą gavimo metu",
   "Order number": "Užsakymo numeris",
-  "Pay until": "Apmokėti iki",
   "Payment received": "Mokėjimas gautas",
   "Rate lock time is over": "Kurso fiksavimo laikas baigėsi",
   "Rate locked for": "Kursas užfiksuotas laikotarpiui",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Atlikite pervedimą prieš pasibaigiant laikmačiui",
   "The amount follows the current rate": "Suma apskaičiuojama pagal dabartinį kursą",
   "Try again": "Bandykite dar kartą",
-  "Until {date}": "iki {date}",
-  "Valid until": "Galioja iki"
+  "Valid until": "Galioja iki",
+  "Payment address": "Mokėjimo adresas"
 }

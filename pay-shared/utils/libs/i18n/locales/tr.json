@@ -195,7 +195,6 @@
   "Locking the rate": "Kuru sabitleme",
   "Overdue partial payment note": "Kalanı yine de gönderebilirsiniz: ulaştığında geçerli kurdan hesabınıza yansıtacağız",
   "Order number": "Sipariş numarası",
-  "Pay until": "Şu tarihe kadar ödein",
   "Payment received": "Ödeme alındı",
   "Rate lock time is over": "Kur sabitleme süresi doldu",
   "Rate locked for": "Kur sabitleme süresi",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Zamanlayıcı sona ermeden önce transferi gönderin",
   "The amount follows the current rate": "Tutar güncel kuru takip eder",
   "Try again": "Tekrar deneyin",
-  "Until {date}": "{date} tarihine kadar",
-  "Valid until": "Şu tarihe kadar geçerli"
+  "Valid until": "Şu tarihe kadar geçerli",
+  "Payment address": "Ödeme adresi"
 }

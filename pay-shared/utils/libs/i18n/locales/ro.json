@@ -195,7 +195,6 @@
   "Locking the rate": "Blocarea cursului",
   "Overdue partial payment note": "Poți trimite în continuare restul: îl vom credita la cursul de schimb la sosire",
   "Order number": "Număr comandă",
-  "Pay until": "Plătește până la",
   "Payment received": "Plată primită",
   "Rate lock time is over": "Perioada de blocare a cursului a expirat",
   "Rate locked for": "Curs blocat pentru",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Trimite transferul înainte ca timpul să expire",
   "The amount follows the current rate": "Suma urmează cursul curent",
   "Try again": "Încearcă din nou",
-  "Until {date}": "până la {date}",
-  "Valid until": "Valabil până la"
+  "Valid until": "Valabil până la",
+  "Payment address": "Adresă de plată"
 }

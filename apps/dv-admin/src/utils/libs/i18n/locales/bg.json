@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Фразата е нулирана",
   "The phrase has expired": "Фразата е изтекла",
   "The words do not match, check your record and try again": "Думите не съвпадат, проверете записа си и опитайте отново",
-  "Word #{number}": "Дума #{number}"
+  "Word #{number}": "Дума #{number}",
+  "Disconnect": "Прекъсни връзката",
+  "Disconnect DV.net account": "Прекъсване на връзката с акаунта в DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Това прекъсва връзката с акаунта в DV.net и запазва сесията на търговеца"
 }

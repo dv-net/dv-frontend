@@ -195,7 +195,6 @@
   "Locking the rate": "Låser kursen",
   "Overdue partial payment note": "Du kan fortfarande skicka resten: vi tillgodoräknar den till kursen vid ankomst",
   "Order number": "Ordernummer",
-  "Pay until": "Betala senast",
   "Payment received": "Betalning mottagen",
   "Rate lock time is over": "Tiden för kurslåsning är över",
   "Rate locked for": "Kursen är låst i",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Skicka överföringen innan timern går ut",
   "The amount follows the current rate": "Beloppet följer aktuell kurs",
   "Try again": "Försök igen",
-  "Until {date}": "till {date}",
-  "Valid until": "Giltig till"
+  "Valid until": "Giltig till",
+  "Payment address": "Betalningsadress"
 }

@@ -195,7 +195,6 @@
   "Locking the rate": "Kufunga kiwango cha ubadilishaji",
   "Overdue partial payment note": "Bado unaweza kutuma kilichosalia: tutakiweka kwenye salio kwa kiwango cha ubadilishaji wakati kitakapowasili",
   "Order number": "Nambari ya agizo",
-  "Pay until": "Lipa hadi",
   "Payment received": "Malipo yamepokelewa",
   "Rate lock time is over": "Muda wa kufunga kiwango umeisha",
   "Rate locked for": "Kiwango kimefungwa kwa muda wa",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Tuma uhamisho kabla kipima muda hakijaisha",
   "The amount follows the current rate": "Kiasi kinafuata kiwango cha sasa",
   "Try again": "Jaribu tena",
-  "Until {date}": "hadi {date}",
-  "Valid until": "Halali hadi"
+  "Valid until": "Halali hadi",
+  "Payment address": "Anwani ya malipo"
 }

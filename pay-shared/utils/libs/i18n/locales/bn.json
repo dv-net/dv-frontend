@@ -195,7 +195,6 @@
   "Locking the rate": "রেট লক করা হচ্ছে",
   "Overdue partial payment note": "আপনি এখনও বাকি অংশ পাঠাতে পারেন: আমরা এটি পৌঁছানোর সময়ের রেটে ক্রেডিট করব",
   "Order number": "অর্ডার নম্বর",
-  "Pay until": "পেমেন্টের শেষ সময়",
   "Payment received": "পেমেন্ট গৃহীত হয়েছে",
   "Rate lock time is over": "রেট লকের সময় শেষ হয়েছে",
   "Rate locked for": "রেট লক করা হয়েছে",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "টাইমার শেষ হওয়ার আগে ট্রান্সফারটি পাঠান",
   "The amount follows the current rate": "পরিমাণটি বর্তমান রেট অনুসরণ করে",
   "Try again": "আবার চেষ্টা করুন",
-  "Until {date}": "{date} পর্যন্ত",
-  "Valid until": "পর্যন্ত বৈধ"
+  "Valid until": "পর্যন্ত বৈধ",
+  "Payment address": "পেমেন্ট ঠিকানা"
 }

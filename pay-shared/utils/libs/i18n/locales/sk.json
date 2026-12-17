@@ -195,7 +195,6 @@
   "Locking the rate": "Uzamknutie kurzu",
   "Overdue partial payment note": "Zvyšok môžete ešte poslať: pripíšeme ho kurzom platným pri prijatí",
   "Order number": "Číslo objednávky",
-  "Pay until": "Zaplaťte do",
   "Payment received": "Platba prijatá",
   "Rate lock time is over": "Čas uzamknutia kurzu uplynul",
   "Rate locked for": "Kurz uzamknutý na",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Odošlite prevod skôr, než vyprší časovač",
   "The amount follows the current rate": "Suma sa riadi aktuálnym kurzom",
   "Try again": "Skúsiť znova",
-  "Until {date}": "do {date}",
-  "Valid until": "Platné do"
+  "Valid until": "Platné do",
+  "Payment address": "Platobná adresa"
 }

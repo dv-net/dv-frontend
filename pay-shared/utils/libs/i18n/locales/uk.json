@@ -195,7 +195,6 @@
   "Locking the rate": "Фіксація курсу",
   "Overdue partial payment note": "Ви все ще можете надіслати решту: ми зарахуємо її за курсом на момент надходження",
   "Order number": "Номер замовлення",
-  "Pay until": "Сплатити до",
   "Payment received": "Платіж отримано",
   "Rate lock time is over": "Час фіксації курсу минув",
   "Rate locked for": "Курс зафіксовано на",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Надішліть переказ до завершення таймера",
   "The amount follows the current rate": "Сума відповідає поточному курсу",
   "Try again": "Спробуйте ще раз",
-  "Until {date}": "до {date}",
-  "Valid until": "Дійсний до"
+  "Valid until": "Дійсний до",
+  "Payment address": "Платіжна адреса"
 }

@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Frāze ir atiestatīta",
   "The phrase has expired": "Frāzes derīguma termiņš ir beidzies",
   "The words do not match, check your record and try again": "Vārdi nesakrīt, pārbaudiet savu ierakstu un mēģiniet vēlreiz",
-  "Word #{number}": "Vārds #{number}"
+  "Word #{number}": "Vārds #{number}",
+  "Disconnect": "Atvienot",
+  "Disconnect DV.net account": "Atvienot DV.net kontu",
+  "This disconnects the DV.net account and keeps the merchant session": "Tas atvieno DV.net kontu un saglabā tirgotāja sesiju"
 }

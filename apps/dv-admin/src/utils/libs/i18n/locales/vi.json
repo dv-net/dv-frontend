@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Cụm từ đã được đặt lại",
   "The phrase has expired": "Cụm từ đã hết hạn",
   "The words do not match, check your record and try again": "Các từ không khớp, hãy kiểm tra hồ sơ của bạn và thử lại",
-  "Word #{number}": "Từ #{number}"
+  "Word #{number}": "Từ #{number}",
+  "Disconnect": "Ngắt kết nối",
+  "Disconnect DV.net account": "Ngắt kết nối tài khoản DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Thao tác này ngắt kết nối tài khoản DV.net và giữ nguyên phiên thương nhân"
 }

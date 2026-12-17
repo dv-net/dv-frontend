@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "短语已重置",
   "The phrase has expired": "该短语已过期",
   "The words do not match, check your record and try again": "这些词不匹配，请检查您的记录并重试",
-  "Word #{number}": "单词 #{number}"
+  "Word #{number}": "单词 #{number}",
+  "Disconnect": "断开连接",
+  "Disconnect DV.net account": "断开 DV.net 账户连接",
+  "This disconnects the DV.net account and keeps the merchant session": "这将断开 DV.net 账户连接并保留商户会话"
 }

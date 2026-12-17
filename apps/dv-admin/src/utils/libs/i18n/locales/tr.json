@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "İfade sıfırlandı",
   "The phrase has expired": "İfadenin süresi doldu",
   "The words do not match, check your record and try again": "Kelimeler eşleşmiyor, kaydınızı kontrol edin ve tekrar deneyin",
-  "Word #{number}": "Kelime #{number}"
+  "Word #{number}": "Kelime #{number}",
+  "Disconnect": "Bağlantıyı Kes",
+  "Disconnect DV.net account": "DV.net hesabının bağlantısını kes",
+  "This disconnects the DV.net account and keeps the merchant session": "Bu, DV.net hesabının bağlantısını keser ve satıcı oturumunu korur"
 }

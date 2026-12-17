@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "문구가 재설정되었습니다",
   "The phrase has expired": "해당 문구가 만료되었습니다",
   "The words do not match, check your record and try again": "단어가 일치하지 않습니다. 기록을 확인하고 다시 시도하세요",
-  "Word #{number}": "단어 #{number}"
+  "Word #{number}": "단어 #{number}",
+  "Disconnect": "연결 해제",
+  "Disconnect DV.net account": "DV.net 계정 연결 해제",
+  "This disconnects the DV.net account and keeps the merchant session": "이 작업은 DV.net 계정 연결을 해제하고 판매자 세션은 유지합니다"
 }

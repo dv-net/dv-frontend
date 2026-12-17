@@ -195,7 +195,6 @@
   "Locking the rate": "Kursa fiksēšana",
   "Overdue partial payment note": "Jūs joprojām varat nosūtīt atlikušo summu: mēs to ieskaitīsim pēc kursa saņemšanas brīdī",
   "Order number": "Pasūtījuma numurs",
-  "Pay until": "Maksāt līdz",
   "Payment received": "Maksājums saņemts",
   "Rate lock time is over": "Kursa fiksācijas laiks ir beidzies",
   "Rate locked for": "Kurss fiksēts uz",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Nosūtiet pārskaitījumu, pirms beidzas taimeris",
   "The amount follows the current rate": "Summa atbilst pašreizējam kursam",
   "Try again": "Mēģināt vēlreiz",
-  "Until {date}": "līdz {date}",
-  "Valid until": "Derīgs līdz"
+  "Valid until": "Derīgs līdz",
+  "Payment address": "Maksājuma adrese"
 }

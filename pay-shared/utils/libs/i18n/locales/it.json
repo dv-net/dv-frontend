@@ -195,7 +195,6 @@
   "Locking the rate": "Blocco del tasso",
   "Overdue partial payment note": "Puoi comunque inviare il resto: lo accrediteremo al tasso vigente all'arrivo",
   "Order number": "Numero ordine",
-  "Pay until": "Paga entro",
   "Payment received": "Pagamento ricevuto",
   "Rate lock time is over": "Il tempo di blocco del tasso è scaduto",
   "Rate locked for": "Tasso bloccato per",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Invia il trasferimento prima che il timer scada",
   "The amount follows the current rate": "L'importo segue il tasso attuale",
   "Try again": "Riprova",
-  "Until {date}": "fino al {date}",
-  "Valid until": "Valido fino al"
+  "Valid until": "Valido fino al",
+  "Payment address": "Indirizzo di pagamento"
 }

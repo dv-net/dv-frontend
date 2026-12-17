@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Fraza a fost resetată",
   "The phrase has expired": "Fraza a expirat",
   "The words do not match, check your record and try again": "Cuvintele nu se potrivesc, verifică-ți înregistrarea și încearcă din nou",
-  "Word #{number}": "Cuvântul #{number}"
+  "Word #{number}": "Cuvântul #{number}",
+  "Disconnect": "Deconectați",
+  "Disconnect DV.net account": "Deconectează contul DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Aceasta deconectează contul DV.net și păstrează sesiunea comerciantului"
 }

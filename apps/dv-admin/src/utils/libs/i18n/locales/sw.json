@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Kifungu kimewekwa upya",
   "The phrase has expired": "Kifungu cha maneno kimekwisha muda wake",
   "The words do not match, check your record and try again": "Maneno hayalingani, angalia rekodi yako na ujaribu tena",
-  "Word #{number}": "Neno #{number}"
+  "Word #{number}": "Neno #{number}",
+  "Disconnect": "Tenganisha",
+  "Disconnect DV.net account": "Tenganisha akaunti ya DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Hii hutenganisha akaunti ya DV.net na kubakiza kipindi cha mfanyabiashara"
 }

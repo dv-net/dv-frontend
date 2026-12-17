@@ -195,7 +195,6 @@
   "Locking the rate": "Kurssin lukitseminen",
   "Overdue partial payment note": "Voit silti lähettää loput: hyvitämme sen saapumishetken kurssin mukaan",
   "Order number": "Tilausnumero",
-  "Pay until": "Maksa viimeistään",
   "Payment received": "Maksu vastaanotettu",
   "Rate lock time is over": "Kurssilukituksen aika on päättynyt",
   "Rate locked for": "Kurssi lukittu ajaksi",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Lähetä siirto ennen kuin ajastin päättyy",
   "The amount follows the current rate": "Summa seuraa nykyistä kurssia",
   "Try again": "Yritä uudelleen",
-  "Until {date}": "{date} asti",
-  "Valid until": "Voimassa asti"
+  "Valid until": "Voimassa asti",
+  "Payment address": "Maksuosoite"
 }

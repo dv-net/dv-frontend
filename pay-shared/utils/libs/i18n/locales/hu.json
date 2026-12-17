@@ -195,7 +195,6 @@
   "Locking the rate": "Árfolyam rögzítése",
   "Overdue partial payment note": "Még elküldheti a fennmaradó részt: az érkezéskor érvényes árfolyamon írjuk jóvá",
   "Order number": "Rendelésszám",
-  "Pay until": "Fizetés eddig",
   "Payment received": "Fizetés beérkezett",
   "Rate lock time is over": "Az árfolyamrögzítés ideje lejárt",
   "Rate locked for": "Árfolyam zárolva ennyi ideig",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Küldje el az átutalást, mielőtt lejár az időzítő",
   "The amount follows the current rate": "Az összeg az aktuális árfolyamot követi",
   "Try again": "Próbálja újra",
-  "Until {date}": "{date}-ig",
-  "Valid until": "Érvényes eddig"
+  "Valid until": "Érvényes eddig",
+  "Payment address": "Fizetési cím"
 }

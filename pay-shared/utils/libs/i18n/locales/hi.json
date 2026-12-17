@@ -195,7 +195,6 @@
   "Locking the rate": "दर लॉक की जा रही है",
   "Overdue partial payment note": "आप बाकी राशि अब भी भेज सकते हैं: हम इसे प्राप्त होने पर उस समय की दर पर क्रेडिट करेंगे",
   "Order number": "ऑर्डर नंबर",
-  "Pay until": "तक भुगतान करें",
   "Payment received": "भुगतान प्राप्त हुआ",
   "Rate lock time is over": "रेट लॉक समय समाप्त हो गया है",
   "Rate locked for": "दर लॉक है",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "टाइमर समाप्त होने से पहले ट्रांसफर भेजें",
   "The amount follows the current rate": "राशि वर्तमान दर के अनुसार है",
   "Try again": "फिर से प्रयास करें",
-  "Until {date}": "{date} तक",
-  "Valid until": "तक मान्य"
+  "Valid until": "तक मान्य",
+  "Payment address": "भुगतान पता"
 }

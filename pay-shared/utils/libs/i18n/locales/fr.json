@@ -195,7 +195,6 @@
   "Locking the rate": "Verrouillage du taux",
   "Overdue partial payment note": "Vous pouvez encore envoyer le reste : nous le créditerons au taux en vigueur à son arrivée",
   "Order number": "Numéro de commande",
-  "Pay until": "Payer jusqu’à",
   "Payment received": "Paiement reçu",
   "Rate lock time is over": "Le délai de verrouillage du taux est écoulé",
   "Rate locked for": "Taux verrouillé pendant",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Envoyez le transfert avant la fin du minuteur",
   "The amount follows the current rate": "Le montant suit le taux actuel",
   "Try again": "Réessayer",
-  "Until {date}": "jusqu’au {date}",
-  "Valid until": "Valable jusqu’au"
+  "Valid until": "Valable jusqu’au",
+  "Payment address": "Adresse de paiement"
 }

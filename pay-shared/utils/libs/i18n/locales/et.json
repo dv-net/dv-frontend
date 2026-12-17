@@ -195,7 +195,6 @@
   "Locking the rate": "Kursi lukustamine",
   "Overdue partial payment note": "Saate ülejäänu siiski veel saata: krediteerime selle saabumisel kehtiva kursi alusel",
   "Order number": "Tellimuse number",
-  "Pay until": "Maksa kuni",
   "Payment received": "Makse laekus",
   "Rate lock time is over": "Kursi lukustusaeg on läbi",
   "Rate locked for": "Kurss lukustatud veel",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Saatke ülekanne enne taimeri lõppemist",
   "The amount follows the current rate": "Summa järgib praegust kurssi",
   "Try again": "Proovi uuesti",
-  "Until {date}": "kuni {date}",
-  "Valid until": "Kehtib kuni"
+  "Valid until": "Kehtib kuni",
+  "Payment address": "Makseaadress"
 }

@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Lause on nollattu",
   "The phrase has expired": "Lauseke on vanhentunut",
   "The words do not match, check your record and try again": "Sanat eivät täsmää, tarkista tietosi ja yritä uudelleen",
-  "Word #{number}": "Sana #{number}"
+  "Word #{number}": "Sana #{number}",
+  "Disconnect": "Katkaise yhteys",
+  "Disconnect DV.net account": "Katkaise DV.net-tilin yhteys",
+  "This disconnects the DV.net account and keeps the merchant session": "Tämä katkaisee yhteyden DV.net-tiliin ja pitää kauppiaan istunnon voimassa"
 }

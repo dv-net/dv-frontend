@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Frazė buvo nustatyta iš naujo",
   "The phrase has expired": "Frazės galiojimas baigėsi",
   "The words do not match, check your record and try again": "Žodžiai nesutampa, patikrinkite savo įrašą ir bandykite dar kartą",
-  "Word #{number}": "Žodis #{number}"
+  "Word #{number}": "Žodis #{number}",
+  "Disconnect": "Atjungti",
+  "Disconnect DV.net account": "Atjungti DV.net paskyrą",
+  "This disconnects the DV.net account and keeps the merchant session": "Tai atjungia DV.net paskyrą ir išlaiko prekybininko sesiją"
 }

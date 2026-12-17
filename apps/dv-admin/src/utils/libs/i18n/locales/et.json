@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Fraas on lähtestatud",
   "The phrase has expired": "Fraas on aegunud",
   "The words do not match, check your record and try again": "Sõnad ei ühti, kontrollige oma kirjet ja proovige uuesti",
-  "Word #{number}": "Sõna #{number}"
+  "Word #{number}": "Sõna #{number}",
+  "Disconnect": "Katkesta ühendus",
+  "Disconnect DV.net account": "Ühenda DV.net konto lahti",
+  "This disconnects the DV.net account and keeps the merchant session": "See katkestab ühenduse DV.net kontoga ja säilitab kaupmehe seansi"
 }

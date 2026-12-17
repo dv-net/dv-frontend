@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "Fráza bola resetovaná",
   "The phrase has expired": "Platnosť frázy vypršala",
   "The words do not match, check your record and try again": "Slová sa nezhodujú, skontrolujte svoj záznam a skúste to znova",
-  "Word #{number}": "Slovo #{number}"
+  "Word #{number}": "Slovo #{number}",
+  "Disconnect": "Odpojiť",
+  "Disconnect DV.net account": "Odpojiť účet DV.net",
+  "This disconnects the DV.net account and keeps the merchant session": "Týmto sa odpojí účet DV.net a zachová sa relácia obchodníka"
 }

@@ -195,7 +195,6 @@
   "Locking the rate": "De koers vastzetten",
   "Overdue partial payment note": "Je kunt de rest nog steeds sturen: we crediteren het tegen de koers bij aankomst",
   "Order number": "Bestelnummer",
-  "Pay until": "Betalen tot",
   "Payment received": "Betaling ontvangen",
   "Rate lock time is over": "De tijd voor koersvergrendeling is verstreken",
   "Rate locked for": "Koers vastgezet voor",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Verstuur de overboeking voordat de timer afloopt",
   "The amount follows the current rate": "Het bedrag volgt de huidige koers",
   "Try again": "Probeer opnieuw",
-  "Until {date}": "tot {date}",
-  "Valid until": "Geldig tot"
+  "Valid until": "Geldig tot",
+  "Payment address": "Betaaladres"
 }

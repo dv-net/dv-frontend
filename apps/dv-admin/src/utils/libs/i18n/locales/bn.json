@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "ফ্রেজটি রিসেট করা হয়েছে",
   "The phrase has expired": "ফ্রেজটির মেয়াদ শেষ হয়ে গেছে",
   "The words do not match, check your record and try again": "শব্দগুলো মেলেনি, আপনার রেকর্ড পরীক্ষা করে আবার চেষ্টা করুন",
-  "Word #{number}": "শব্দ #{number}"
+  "Word #{number}": "শব্দ #{number}",
+  "Disconnect": "সংযোগ বিচ্ছিন্ন করুন",
+  "Disconnect DV.net account": "DV.net অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করুন",
+  "This disconnects the DV.net account and keeps the merchant session": "এটি DV.net অ্যাকাউন্টটি সংযোগ বিচ্ছিন্ন করে এবং মার্চেন্ট সেশন বজায় রাখে"
 }

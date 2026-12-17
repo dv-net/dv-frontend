@@ -1039,5 +1039,8 @@
   "The phrase has been reset": "A kifejezés alaphelyzetbe lett állítva",
   "The phrase has expired": "A kifejezés lejárt",
   "The words do not match, check your record and try again": "A szavak nem egyeznek, ellenőrizze a feljegyzését, és próbálja újra",
-  "Word #{number}": "Szó #{number}"
+  "Word #{number}": "Szó #{number}",
+  "Disconnect": "Leválasztás",
+  "Disconnect DV.net account": "DV.net-fiók leválasztása",
+  "This disconnects the DV.net account and keeps the merchant session": "Ez leválasztja a DV.net-fiókot, és megtartja a kereskedői munkamenetet"
 }

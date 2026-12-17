@@ -195,7 +195,6 @@
   "Locking the rate": "Kurs wird fixiert",
   "Overdue partial payment note": "Sie können den Rest trotzdem noch senden: Wir schreiben ihn zum Kurs bei Eingang gut",
   "Order number": "Bestellnummer",
-  "Pay until": "Zahlen bis",
   "Payment received": "Zahlung erhalten",
   "Rate lock time is over": "Die Kursbindung ist abgelaufen",
   "Rate locked for": "Kurs gesichert für",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Senden Sie die Überweisung, bevor der Timer abläuft",
   "The amount follows the current rate": "Der Betrag richtet sich nach dem aktuellen Kurs",
   "Try again": "Erneut versuchen",
-  "Until {date}": "bis {date}",
-  "Valid until": "Gültig bis"
+  "Valid until": "Gültig bis",
+  "Payment address": "Zahlungsadresse"
 }

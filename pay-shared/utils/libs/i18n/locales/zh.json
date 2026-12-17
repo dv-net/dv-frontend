@@ -195,7 +195,6 @@
   "Locking the rate": "锁定汇率",
   "Overdue partial payment note": "您仍然可以发送剩余部分：我们将按到账时的汇率入账",
   "Order number": "订单号",
-  "Pay until": "请在此之前付款",
   "Payment received": "已收到付款",
   "Rate lock time is over": "汇率锁定时间已结束",
   "Rate locked for": "汇率锁定时长为",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "请在计时器结束前发送转账",
   "The amount follows the current rate": "金额按当前汇率计算",
   "Try again": "重试",
-  "Until {date}": "截至 {date}",
-  "Valid until": "有效期至"
+  "Valid until": "有效期至",
+  "Payment address": "支付地址"
 }

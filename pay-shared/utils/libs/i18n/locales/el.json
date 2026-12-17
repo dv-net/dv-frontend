@@ -195,7 +195,6 @@
   "Locking the rate": "Κλείδωμα της ισοτιμίας",
   "Overdue partial payment note": "Μπορείτε ακόμα να στείλετε το υπόλοιπο: θα το πιστώσουμε με την ισοτιμία κατά την άφιξη",
   "Order number": "Αριθμός παραγγελίας",
-  "Pay until": "Πληρώστε έως",
   "Payment received": "Η πληρωμή ελήφθη",
   "Rate lock time is over": "Ο χρόνος κλειδώματος ισοτιμίας έληξε",
   "Rate locked for": "Ισοτιμία κλειδωμένη για",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "Στείλτε τη μεταφορά πριν λήξει το χρονόμετρο",
   "The amount follows the current rate": "Το ποσό ακολουθεί την τρέχουσα ισοτιμία",
   "Try again": "Δοκιμάστε ξανά",
-  "Until {date}": "έως {date}",
-  "Valid until": "Ισχύει έως"
+  "Valid until": "Ισχύει έως",
+  "Payment address": "Διεύθυνση πληρωμής"
 }

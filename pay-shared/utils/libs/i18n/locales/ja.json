@@ -195,7 +195,6 @@
   "Locking the rate": "レートを固定中",
   "Overdue partial payment note": "残りは引き続き送金できます。着金時のレートで反映します",
   "Order number": "注文番号",
-  "Pay until": "支払い期限",
   "Payment received": "支払いを受領しました",
   "Rate lock time is over": "レート固定時間が終了しました",
   "Rate locked for": "レート固定時間",
@@ -203,6 +202,6 @@
   "Send the transfer before the timer ends": "タイマーが終了する前に送金してください",
   "The amount follows the current rate": "金額は現在のレートに従います",
   "Try again": "再試行",
-  "Until {date}": "{date}まで",
-  "Valid until": "有効期限"
+  "Valid until": "有効期限",
+  "Payment address": "支払いアドレス"
 }
