@@ -36,19 +36,26 @@
 		if (input && input.value !== value) input.value = value;
 	};
 
+	/** A comma is a decimal separator. Anything else, including 1e-6, stays unchanged so it cannot become 16. */
 	const sanitizeAmount = (value: string) => {
-		const normalized = value.replace(",", ".").replace(/[^\d.]/g, "");
-		const dotIndex = normalized.indexOf(".");
-		if (dotIndex === -1) return normalized;
-		return `${normalized.slice(0, dotIndex + 1)}${normalized.slice(dotIndex + 1).replace(/\./g, "")}`;
+		const normalized = value.trim().replace(/,/g, ".");
+		if (!/^\d*\.?\d*$/.test(normalized)) return value;
+		return normalized;
+	};
+
+	const decimalAmount = (value: string): number | null => {
+		const normalized = value.trim().replace(/,/g, ".");
+		if (!/^(?:\d+\.?\d*|\.\d+)$/.test(normalized)) return null;
+		const num = Number(normalized);
+		return Number.isFinite(num) ? num : null;
 	};
 
 	const sanitizeTotp = (value: string) => value.replace(/\D/g, "").slice(0, 6);
 
-	const amountValue = computed(() => Number(form.value.amount.trim()));
+	const amountValue = computed(() => decimalAmount(form.value.amount));
 	const amountUsd = computed(() => {
 		const balance = Number(wallet.amount);
-		if (!Number.isFinite(amountValue.value) || amountValue.value <= 0 || !balance) return null;
+		if (amountValue.value === null || amountValue.value <= 0 || !balance) return null;
 		return convertCurrencyInUsd(amountValue.value, Number(wallet.amount_usd) / balance);
 	});
 
@@ -62,7 +69,7 @@
 			{ required: true, message: t("Enter the amount") },
 			{
 				validator: () =>
-					Number.isFinite(amountValue.value) && amountValue.value > 0 && amountValue.value <= Number(wallet.amount),
+					amountValue.value !== null && amountValue.value > 0 && amountValue.value <= Number(wallet.amount),
 				message: t("Enter correct amount")
 			}
 		],
