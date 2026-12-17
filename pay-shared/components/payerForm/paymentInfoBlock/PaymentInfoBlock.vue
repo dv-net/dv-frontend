@@ -21,7 +21,8 @@
 		currencyLabel = "",
 		showChangeChain = false,
 		payerId = null,
-		store = null
+		store = null,
+		permanentAddress = true
 	} = defineProps<{
 		currentAddress?: string | null;
 		currentCurrency?: string | null;
@@ -32,6 +33,7 @@
 		showChangeChain?: boolean;
 		payerId?: string | null;
 		store?: IPayerStoreResponse | null;
+		permanentAddress?: boolean;
 	}>();
 
 	const emit = defineEmits<{
@@ -86,9 +88,13 @@
 			<div class="info__card">
 				<div class="info__inputs">
 					<row-template
-						:label="$t('Permanent address')"
-						:description-title="$t('Permanent address')"
-						:description-text="$t('Your permanent wallet — funds are credited to it automatically upon receipt')"
+						:label="permanentAddress ? $t('Permanent address') : $t('Payment address')"
+						:description-title="permanentAddress ? $t('Permanent address') : undefined"
+						:description-text="
+							permanentAddress
+								? $t('Your permanent wallet — funds are credited to it automatically upon receipt')
+								: undefined
+						"
 					>
 						<ui-input type="text" :model-value="currentAddress ?? ''" readonly-interactive filled>
 							<template #append>

@@ -12,4 +12,6 @@ export interface ICardCurrencyProps {
 	isShowPrice?: boolean;
 	/** Precomputed display rate from the app store */
 	amountRate?: string;
+	/** Chain used for the estimate, so the preview keeps that chain's precision */
+	currencyId?: string;
 }

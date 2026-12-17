@@ -100,6 +100,7 @@
 	"Order number": "Order number",
 	"Partial payment description": "We received {paid} of {total}. Pay the remaining amount to complete the payment",
 	"Pay": "Pay",
+	"Payment address": "Payment address",
 	"Payment blocked by AML": "Payment blocked by AML",
 	"Payment by cryptocurrency": "Payment by cryptocurrency",
 	"Payment by cryptocurrency in": "Payment by cryptocurrency in",

@@ -16,7 +16,8 @@
 		selected = false,
 		isHoverActive = true,
 		isShowPrice = true,
-		amountRate = "0"
+		amountRate = "0",
+		currencyId
 	} = defineProps<ICardCurrencyProps>();
 </script>
 
@@ -53,7 +54,7 @@
 			</div>
 		</div>
 		<span v-if="isShowPrice" class="card__price">
-			≈ {{ formatAmountBlockchain(amountRate, { thousandSeparator: "," }) }}
+			≈ {{ formatAmountBlockchain(amountRate, { currencyId, thousandSeparator: "," }) }}
 		</span>
 	</div>
 </template>

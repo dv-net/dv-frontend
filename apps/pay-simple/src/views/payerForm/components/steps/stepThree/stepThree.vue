@@ -198,6 +198,7 @@
 					:show-change-chain="infoCurrentChain.isSingleNativeChain"
 					:payer-id="payerId"
 					:store="store"
+					:permanent-address="isStaticInvoice"
 					@change-step="currentStep = $event"
 				>
 					<template #amount>

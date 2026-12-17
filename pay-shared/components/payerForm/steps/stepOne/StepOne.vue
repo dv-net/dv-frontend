@@ -2,7 +2,8 @@
 	import { UiIcon, UiInput, UiSkeleton } from "@dv.net/ui-kit";
 	import { computed, ref, onMounted, onUnmounted } from "vue";
 	import type { IPayerAddressResponse } from "@pay-shared/utils/types/payer";
-	import { getCurrentCoin } from "@shared/utils/helpers/general.ts";
+	import { getCurrentBlockchain, getCurrentCoin } from "@shared/utils/helpers/general.ts";
+	import { SORT_CHAIN } from "@pay-shared/utils/constants/blockchain";
 	import type { CurrencyType } from "@shared/utils/types/blockchain";
 	import CardCurrency from "@pay-shared/components/payerForm/cardCurrency/CardCurrency.vue";
 	import NotFound from "@pay-shared/components/payerForm/notFound/NotFound.vue";
@@ -25,13 +26,29 @@
 		isLoading?: boolean;
 		isPreparingWallets?: boolean;
 		currentCurrency?: string | null;
-		getAmountRate: (currency: CurrencyType) => string;
+		getAmountRate: (currency: string) => string;
 	}>();
 
 	const emit = defineEmits<{ selectCurrency: [currencyId: string] }>();
 
 	const { locale } = useI18n();
 	const searchCurrency = ref<string | null>(null);
+
+	/** First network in the same order as the chain step, so both previews quote one estimate */
+	const previewCurrencyId = (coin: string): string => {
+		const match = addresses
+			.filter((item) => getCurrentCoin(item.currency.id) === coin)
+			.sort((a, b) => {
+				const aChain = getCurrentBlockchain(a.currency.id);
+				const bChain = getCurrentBlockchain(b.currency.id);
+				const ia = SORT_CHAIN.indexOf(aChain);
+				const ib = SORT_CHAIN.indexOf(bChain);
+				const ra = ia === -1 ? Number.MAX_SAFE_INTEGER : ia;
+				const rb = ib === -1 ? Number.MAX_SAFE_INTEGER : ib;
+				return ra === rb ? aChain.localeCompare(bChain) : ra - rb;
+			})[0];
+		return match?.currency.id ?? coin;
+	};
 
 	const currenciesList = computed<IPayerAddressResponse[]>(() => {
 		const searchValue = searchCurrency.value?.trim();
@@ -111,7 +128,8 @@
 							:currency-label="item.currency.currency_label"
 							:blockchains="item.currency.blockchains"
 							:selected="currentCurrency === getCurrentCoin(item.currency.id)"
-							:amount-rate="getAmountRate(getCurrentCoin(item.currency.id) as CurrencyType)"
+							:currency-id="previewCurrencyId(getCurrentCoin(item.currency.id))"
+							:amount-rate="getAmountRate(previewCurrencyId(getCurrentCoin(item.currency.id)))"
 							@click="emit('selectCurrency', item.currency.id)"
 						/>
 					</div>

@@ -2,6 +2,8 @@
 	import { ref, onMounted, computed } from "vue";
 	import type { IProps } from "./IProps";
 	import { formatAmountBlockchain } from "@shared/utils/helpers/general.ts";
+	import { DEFAULT_CURRENCIES_INFO } from "@shared/utils/constants/blockchain";
+	import type { BlockchainType } from "@shared/utils/types/blockchain";
 	import okxWalletImage from "@pay-shared/assets/images/wallets/okx.png";
 	import tronLinkWalletImage from "@pay-shared/assets/images/wallets/tronLink.png";
 	import { usePolling } from "@shared/utils/composables/usePolling.ts";
@@ -9,6 +11,7 @@
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
 	import { useI18n } from "vue-i18n";
 	import { UiButton, UiCopyText, UiInput } from "@dv.net/ui-kit";
+	import { formatUnits, parseUnits } from "viem";
 	import WalletTronModal from "./walletTronModal/WalletTronModal.vue";
 	import IconDisconnectWallet from "@pay-shared/components/icons/IconDisconnectWallet.vue";
 
@@ -27,10 +30,36 @@
 	const isContractTron = computed<boolean>(() => Boolean(token) && Object.keys(TRON_CONTRACTS).includes(token!));
 	const connectedWallets = computed(() => walletList.value.filter((item) => item.initialized));
 
+	/** USDT is 6, USDD and USD1 are 18. TRX itself stays in sun. */
+	const tronTokenDecimals = (symbol: string): number => {
+		const currencyId = `${symbol}.Tron`;
+		if (!(currencyId in DEFAULT_CURRENCIES_INFO)) {
+			throw new Error(t("This currency or blockchain is not supported"));
+		}
+		return DEFAULT_CURRENCIES_INFO[currencyId as BlockchainType].precision;
+	};
+
+	const toRawBalance = (balance: unknown): bigint => {
+		if (typeof balance === "bigint") return balance;
+		if (typeof balance === "number") {
+			if (!Number.isSafeInteger(balance)) throw new Error(t("Transaction failed"));
+			return BigInt(balance);
+		}
+		const hex = balance && typeof balance === "object" ? (balance as { _hex?: unknown })._hex : undefined;
+		const fixed =
+			balance && typeof balance === "object" && "toFixed" in balance
+				? String((balance as { toFixed: (digits: number) => string }).toFixed(0))
+				: undefined;
+		const text = typeof balance === "string" ? balance : (fixed ?? (typeof hex === "string" ? hex : ""));
+		if (/^\d+$/.test(text)) return BigInt(text);
+		if (/^0x[0-9a-fA-F]+$/.test(text)) return BigInt(text);
+		throw new Error(t("Transaction failed"));
+	};
+
 	const handleSendTransaction = async (walletId: string) => {
 		try {
 			const numericAmount = typeof amount === "string" ? parseFloat(amount) : amount;
-			if (!numericAmount || Number.isNaN(numericAmount)) throw new Error(t("Invalid amount"));
+			if (!amount || !numericAmount || Number.isNaN(numericAmount)) throw new Error(t("Invalid amount"));
 			const tronWeb = walletId === "okx" ? okxWallet.value : tronLinkWallet.value.tronWeb;
 			if (!tronWeb) throw new Error("TronWeb not found for the selected wallet");
 			const fromAddress = tronWeb.defaultAddress.base58;
@@ -39,12 +68,14 @@
 			const balanceTRX = balanceSun / 1_000_000;
 			const estimatedFee = 0.01;
 			if (isContractTron.value) {
+				const decimals = tronTokenDecimals(token!);
+				const currencyId = `${token}.Tron`;
+				const amountRaw = parseUnits(amount, decimals);
 				const contract = await tronWeb.contract().at(TRON_CONTRACTS[token!]);
-				const balance = await contract.balanceOf(fromAddress).call();
-				const balanceFormatted = Number(balance) / 1_000_000;
-				if (balanceFormatted < numericAmount) {
+				const balanceRaw = toRawBalance(await contract.balanceOf(fromAddress).call());
+				if (balanceRaw < amountRaw) {
 					throw new Error(
-						`Insufficient ${token}. Available: ${formatAmountBlockchain(balanceFormatted, { currencyId: `${token}.Tron` })} ${token}, required: ${formatAmountBlockchain(numericAmount, { currencyId: `${token}.Tron` })} ${token}`
+						`Insufficient ${token}. Available: ${formatAmountBlockchain(formatUnits(balanceRaw, decimals), { currencyId })} ${token}, required: ${formatAmountBlockchain(amount, { currencyId })} ${token}`
 					);
 				}
 				if (balanceTRX < estimatedFee) {
@@ -52,8 +83,7 @@
 						`Insufficient TRX for fees. Available: ${formatAmountBlockchain(balanceTRX, { currencyId: "TRX.Tron" })} TRX, required: ${formatAmountBlockchain(estimatedFee, { currencyId: "TRX.Tron" })} TRX`
 					);
 				}
-				const amountInSmallestUnit = BigInt(Math.floor(numericAmount * 1_000_000));
-				await contract.transfer(recipientAddress, amountInSmallestUnit).send();
+				await contract.transfer(recipientAddress, amountRaw.toString()).send();
 			} else {
 				const requiredTRX = numericAmount + estimatedFee;
 				if (balanceTRX < requiredTRX) {

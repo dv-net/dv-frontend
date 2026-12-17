@@ -67,6 +67,8 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const rateLock = ref<IPaySimpleRateLock | null>(null);
 	const isRateLocking = ref<boolean>(false);
 	const isRateLockFailed = ref<boolean>(false);
+	/** Fiat remainder is already shown; the crypto lock stays old until a full invoice read succeeds */
+	const rateLockReloadPending = ref<boolean>(false);
 	/** `locked_until` has passed; the amount falls back to the live rate */
 	const isRateLockOverdue = ref<boolean>(false);
 	let rateLockRequestId = 0;
@@ -257,16 +259,17 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	 * The in-memory lock still quotes the amount from before this payment.
 	 * A full invoice read is what a refresh does, and it carries the remainder.
 	 */
-	const reloadRateLock = async (uuid: string) => {
+	const reloadRateLock = async (uuid: string): Promise<boolean> => {
 		const requestId = ++rateLockRequestId;
 		rateLockRequestCurrency = null;
 		isRateLocking.value = false;
 		try {
 			const data = await getApiInvoice(uuid);
-			if (requestId !== rateLockRequestId) return;
+			if (requestId !== rateLockRequestId) return false;
 			if (!isInvoiceHostAllowed(window.location.hostname, data.shop.allowed_hosts)) {
+				rateLockReloadPending.value = false;
 				rejectForeignHost();
-				return;
+				return false;
 			}
 			rateLock.value = pickRateLock(data.invoice);
 			if (data.wallets.length) rates.value = mapPaySimpleInvoiceToPayerResponse(data).rates;
@@ -281,8 +284,10 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 					locked_at
 				};
 			}
+			rateLockReloadPending.value = false;
+			return true;
 		} catch {
-			// The fiat remainder is already applied from the status poll
+			return false;
 		}
 	};
 
@@ -392,7 +397,10 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 			syncInvoiceStatus(data.invoice.status, data.invoice.expires_at, data.invoice.locked_until);
 			applyStatusPayments(data);
 			// Status carries the paid fiat, but the crypto sum stays on the previous lock until the invoice is reread
-			if (isPartiallyPaid.value && (!wasPartiallyPaid || paidAmount.value > prevPaid)) {
+			if (!isPartiallyPaid.value) {
+				rateLockReloadPending.value = false;
+			} else if (!wasPartiallyPaid || paidAmount.value > prevPaid || rateLockReloadPending.value) {
+				rateLockReloadPending.value = true;
 				await reloadRateLock(uuid);
 			}
 
@@ -540,7 +548,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		});
 	});
 
-	const getAmountRate = (currency: CurrencyType): string => {
+	const getAmountRate = (currency: string): string => {
 		if (!amountDue.value || !rates.value || !currency) return "0";
 		// Exact id first, then coin part only (BNB ≠ USDC.BNBSmartChain)
 		const entries = Object.entries(rates.value);

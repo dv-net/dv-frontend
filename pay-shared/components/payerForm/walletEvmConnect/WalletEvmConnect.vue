@@ -77,13 +77,21 @@
 		return tokenInfo.value.contract_address as Address;
 	});
 
-	const { data: tokenDecimals } = useReadContract({
+	const { data: tokenDecimals, refetch: refetchTokenDecimals } = useReadContract({
 		chainId: computed(() => (chain && chain in chainIdMap ? chainIdMap[chain] : undefined)),
 		address: contractAddress,
 		abi: erc20Abi,
 		functionName: "decimals",
 		query: { enabled: computed(() => Boolean(contractAddress.value)) }
 	});
+
+	/** A missing read is not 18. USDT and USDC on Polygon are 6, so that guess rejects a sufficient balance. */
+	const resolveTokenDecimals = async (): Promise<number> => {
+		if (typeof tokenDecimals.value === "number") return tokenDecimals.value;
+		const result = await refetchTokenDecimals();
+		if (typeof result.data !== "number") throw new Error(t("Transaction failed"));
+		return result.data;
+	};
 
 	const handlePayment = async () => {
 		try {
@@ -110,42 +118,38 @@
 					notify(t("Insufficient funds"));
 					return;
 				}
-			} else {
-				if (!tokenInfo.value.contract_address) {
-					notify(t("Contract address not found for token"));
-					return;
-				}
-				const decimals = (tokenDecimals.value as number) || 18;
-				const tokenAmount = parseUnits(amount, decimals);
-				const tokenBalance = (await publicClient.readContract({
-					address: tokenInfo.value.contract_address as Address,
-					abi: erc20Abi,
-					functionName: "balanceOf",
-					args: [userAddress]
-				})) as bigint;
-				if (tokenBalance < tokenAmount) {
-					notify(t("Insufficient funds"));
-					return;
-				}
-			}
-			await switchChainAsync({ chainId: targetChainId });
-			if (tokenInfo.value.is_native) {
+				await switchChainAsync({ chainId: targetChainId });
 				sendTransaction({
 					chainId: targetChainId,
 					to: recipientAddress as Address,
-					value: parseEther(amount)
+					value: needed
 				});
-			} else {
-				const decimals = (tokenDecimals.value as number) || 18;
-				const tokenAmount = parseUnits(amount, decimals);
-				writeContract({
-					chainId: targetChainId,
-					address: tokenInfo.value.contract_address as Address,
-					abi: erc20Abi,
-					functionName: "transfer",
-					args: [recipientAddress as Address, tokenAmount]
-				});
+				return;
 			}
+			if (!tokenInfo.value.contract_address) {
+				notify(t("Contract address not found for token"));
+				return;
+			}
+			const decimals = await resolveTokenDecimals();
+			const tokenAmount = parseUnits(amount, decimals);
+			const tokenBalance = (await publicClient.readContract({
+				address: tokenInfo.value.contract_address as Address,
+				abi: erc20Abi,
+				functionName: "balanceOf",
+				args: [userAddress]
+			})) as bigint;
+			if (tokenBalance < tokenAmount) {
+				notify(t("Insufficient funds"));
+				return;
+			}
+			await switchChainAsync({ chainId: targetChainId });
+			writeContract({
+				chainId: targetChainId,
+				address: tokenInfo.value.contract_address as Address,
+				abi: erc20Abi,
+				functionName: "transfer",
+				args: [recipientAddress as Address, tokenAmount]
+			});
 		} catch (error: any) {
 			console.error(error);
 			notify(error?.message || t("Transaction failed"));
