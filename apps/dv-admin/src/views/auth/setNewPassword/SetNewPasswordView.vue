@@ -144,7 +144,15 @@
 </script>
 
 <template>
-	<ui-form ref="formRef" class="auth-form reset" :rules="rulesForm" :model="form" @submit.prevent="handleSubmit">
+	<ui-form
+		ref="formRef"
+		class="auth-form reset"
+		method="post"
+		:rules="rulesForm"
+		:model="form"
+		@submit.prevent="handleSubmit"
+	>
+		<input type="text" name="username" autocomplete="username" :value="resetEmail" readonly hidden />
 		<div class="reset__notice">
 			<icon-mail-code class="reset__notice-icon" />
 			<p>{{ $t("Code sent to email") }}:</p>
@@ -189,7 +197,14 @@
 		</ui-form-item>
 
 		<div class="reset__actions">
-			<ui-button mode="neutral" native-type="submit" size="xxl" left-icon-name="done" left-icon-size="lg" :loading="isLoading">
+			<ui-button
+				mode="neutral"
+				native-type="submit"
+				size="xxl"
+				left-icon-name="done"
+				left-icon-size="lg"
+				:loading="isLoading"
+			>
 				{{ $t("Change password") }}
 			</ui-button>
 			<ui-button

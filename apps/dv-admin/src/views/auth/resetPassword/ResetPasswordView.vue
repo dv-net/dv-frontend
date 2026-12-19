@@ -29,13 +29,36 @@
 </script>
 
 <template>
-	<ui-form ref="formRef" class="auth-form" :rules="rulesForm" :model="form" @submit.prevent="handleSubmit">
+	<ui-form
+		ref="formRef"
+		class="auth-form"
+		method="post"
+		novalidate
+		:rules="rulesForm"
+		:model="form"
+		@submit.prevent="handleSubmit"
+	>
 		<ui-form-item :error="formError" :label="$t('Email')" name="email">
-			<ui-input :placeholder="$t('Enter email')" size="lg" filled v-model="form.email" />
+			<ui-input
+				v-model="form.email"
+				type="email"
+				name="email"
+				autocomplete="username"
+				:placeholder="$t('Enter email')"
+				size="lg"
+				filled
+			/>
 		</ui-form-item>
 
 		<div class="auth-form__buttons">
-			<ui-button mode="neutral" size="xxl" native-type="submit" left-icon-name="key" left-icon-size="lg" :loading="isLoading">
+			<ui-button
+				mode="neutral"
+				size="xxl"
+				native-type="submit"
+				left-icon-name="key"
+				left-icon-size="lg"
+				:loading="isLoading"
+			>
 				{{ $t("Recover password") }}
 			</ui-button>
 			<ui-button
