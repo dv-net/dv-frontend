@@ -1,5 +1,6 @@
 <script setup lang="ts">
-	import { UiButton, UiInput, UiLink } from "@dv.net/ui-kit";
+	import TotpInput from "@dv-admin/components/ui/totpInput/TotpInput.vue";
+	import { UiButton, UiLink } from "@dv.net/ui-kit";
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import { storeToRefs } from "pinia";
 	import { useWithdrawalStore } from "@dv-admin/stores/withdrawal";
@@ -10,7 +11,11 @@
 	const { resetAddressAuthentication, patchWithdrawalWalletAddresses } = useWithdrawalStore();
 	const { userData2Fa } = storeToRefs(useAuthStore());
 
-	const disabledBtn = computed<boolean>(() => addressesTotp.value.length < 6);
+	const disabledBtn = computed(() => addressesTotp.value.length !== 6 || isLoadingEditAddresses.value);
+
+	const confirmAddresses = () => {
+		if (!disabledBtn.value) return patchWithdrawalWalletAddresses();
+	};
 </script>
 
 <template>
@@ -18,15 +23,13 @@
 		<template v-if="userData2Fa?.is_confirmed">
 			<h3 class="global-title-h3">{{ $t("Two-factor authentication") }}</h3>
 			<div class="authentication__inner">
-				<ui-input
-					id="totp"
-					name="totp"
-					autocomplete="one-time-code"
+				<totp-input
 					v-model="addressesTotp"
-					type="tel"
+					:disabled="isLoadingEditAddresses"
 					class="authentication__input"
 					:placeholder="$t('Enter the code')"
 					size="lg"
+					@keydown.enter.prevent="confirmAddresses"
 				/>
 			</div>
 			<div class="authentication__actions">
@@ -35,7 +38,7 @@
 					size="lg"
 					:loading="isLoadingEditAddresses"
 					:disabled="disabledBtn"
-					@click="patchWithdrawalWalletAddresses"
+					@click="confirmAddresses"
 				>
 					{{ $t("Confirm") }}
 				</ui-button>

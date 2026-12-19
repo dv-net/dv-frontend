@@ -1,4 +1,5 @@
 <script setup lang="ts">
+	import TotpInput from "@dv-admin/components/ui/totpInput/TotpInput.vue";
 	import { UiButton, UiForm, UiFormItem, UiInput, UiModal } from "@dv.net/ui-kit";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import { computed, nextTick, ref, watch, type ComponentPublicInstance } from "vue";
@@ -22,7 +23,6 @@
 
 	const formRef = ref<HTMLFormElement | null>(null);
 	const amountInputRef = ref<ComponentPublicInstance | null>(null);
-	const totpInputRef = ref<ComponentPublicInstance | null>(null);
 	const isSubmitting = ref(false);
 	const form = ref({ addressTo: "", amount: "", totp: "" });
 
@@ -49,8 +49,6 @@
 		const num = Number(normalized);
 		return Number.isFinite(num) ? num : null;
 	};
-
-	const sanitizeTotp = (value: string) => value.replace(/\D/g, "").slice(0, 6);
 
 	const amountValue = computed(() => decimalAmount(form.value.amount));
 	const amountUsd = computed(() => {
@@ -145,22 +143,6 @@
 			nextTick(() => writeInputValue(amountInputRef.value, form.value.amount));
 		}
 	);
-
-	watch(
-		() => form.value.totp,
-		(value) => {
-			const digits = sanitizeTotp(value);
-			if (digits !== value) form.value.totp = digits;
-			const input = nativeInput(totpInputRef.value);
-			if (input) {
-				input.inputMode = "numeric";
-				input.maxLength = 6;
-				input.autocomplete = "one-time-code";
-				if (input.value !== digits) input.value = digits;
-			}
-			nextTick(() => writeInputValue(totpInputRef.value, form.value.totp));
-		}
-	);
 </script>
 
 <template>
@@ -204,7 +186,7 @@
 						<ui-input v-model="form.addressTo" size="lg" :placeholder="$t('Enter address')" />
 					</ui-form-item>
 					<ui-form-item name="totp" :label="$t('6-digit 2FA code')">
-						<ui-input ref="totpInputRef" v-model="form.totp" size="lg" :placeholder="$t('Enter the code')" />
+						<totp-input v-model="form.totp" :disabled="isSubmitting" size="lg" :placeholder="$t('Enter the code')" />
 					</ui-form-item>
 					<ui-button
 						class="w-full"
