@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [1.1.23] - 2026-12-22
+
+- change: show at most 8 decimal places for crypto amounts
+
 ## [1.1.22] - 2026-12-17
 
 - fix: use the selected network rate
