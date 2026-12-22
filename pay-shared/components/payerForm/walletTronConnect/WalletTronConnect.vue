@@ -2,12 +2,10 @@
 	import { ref, onMounted, computed } from "vue";
 	import type { IProps } from "./IProps";
 	import { formatAmountBlockchain } from "@shared/utils/helpers/general.ts";
-	import { DEFAULT_CURRENCIES_INFO } from "@shared/utils/constants/blockchain";
-	import type { BlockchainType } from "@shared/utils/types/blockchain";
 	import okxWalletImage from "@pay-shared/assets/images/wallets/okx.png";
 	import tronLinkWalletImage from "@pay-shared/assets/images/wallets/tronLink.png";
 	import { usePolling } from "@shared/utils/composables/usePolling.ts";
-	import { TRON_CONTRACTS } from "@pay-shared/utils/constants/connectWallet/tron.ts";
+	import { TRON_CONTRACTS, TRON_TOKEN_DECIMALS } from "@pay-shared/utils/constants/connectWallet/tron.ts";
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
 	import { useI18n } from "vue-i18n";
 	import { UiButton, UiCopyText, UiInput } from "@dv.net/ui-kit";
@@ -33,11 +31,11 @@
 
 	/** USDT is 6, USDD and USD1 are 18. TRX itself stays in sun. */
 	const tronTokenDecimals = (symbol: string): number => {
-		const currencyId = `${symbol}.Tron`;
-		if (!(currencyId in DEFAULT_CURRENCIES_INFO)) {
+		const decimals = TRON_TOKEN_DECIMALS[symbol];
+		if (decimals === undefined) {
 			throw new Error(t("This currency or blockchain is not supported"));
 		}
-		return DEFAULT_CURRENCIES_INFO[currencyId as BlockchainType].precision;
+		return decimals;
 	};
 
 	const toRawBalance = (balance: unknown): bigint => {
