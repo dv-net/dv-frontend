@@ -33,7 +33,7 @@
 	<wrapper-block>
 		<section class="expired" aria-labelledby="expired-title">
 			<div class="expired__head">
-				<div class="expired__badge">
+				<div class="expired__mark">
 					<icon-hourglass class="expired__icon" />
 				</div>
 				<h2 id="expired-title" class="expired__title">{{ $t("Invoice has expired") }}</h2>
@@ -41,11 +41,8 @@
 			</div>
 
 			<div v-if="isPaid" class="paid" role="status">
-				<span class="paid__dot" aria-hidden="true" />
-				<div class="paid__info">
-					<span class="paid__title">{{ $t("Payment received") }}</span>
-					<span class="paid__text">{{ $t("Expired invoice paid hint") }}</span>
-				</div>
+				<span class="paid__title">{{ $t("Payment received") }}</span>
+				<span class="paid__text">{{ $t("Expired invoice paid hint") }}</span>
 			</div>
 
 			<dl class="details">
@@ -83,8 +80,6 @@
 </template>
 
 <style scoped lang="scss">
-	$ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-
 	.expired {
 		display: flex;
 		flex-direction: column;
@@ -92,11 +87,10 @@
 		gap: 24px;
 		max-width: 480px;
 		margin: 0 auto;
-		padding: 24px 0 8px;
-		animation: expired-in 0.45s $ease-out backwards;
+		padding: 16px 0 4px;
 		@include mediamax(480) {
 			gap: 20px;
-			padding: 8px 0 0;
+			padding: 4px 0 0;
 		}
 		&__head {
 			display: flex;
@@ -105,49 +99,45 @@
 			gap: 8px;
 			text-align: center;
 		}
-		&__badge {
-			--accent: #e8890c;
-			@extend .center;
+		&__mark {
+			display: flex;
+			align-items: center;
+			justify-content: center;
 			width: 64px;
 			height: 64px;
 			margin-bottom: 8px;
-			border-radius: 20px;
-			border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-			background: linear-gradient(
-				180deg,
-				color-mix(in srgb, var(--accent) 6%, #fff) 0%,
-				color-mix(in srgb, var(--accent) 14%, #fff) 100%
-			);
-			box-shadow:
-				0 8px 20px -10px color-mix(in srgb, var(--accent) 55%, transparent),
-				inset 0 1px 0 rgba(255, 255, 255, 0.8);
-			color: var(--accent);
+			border-radius: 50%;
+			border: 1px solid $main-border-color;
+			background-color: $main-background;
+			color: $main-title-color;
 			@include mediamax(480) {
 				width: 56px;
 				height: 56px;
-				border-radius: 18px;
 			}
 		}
 		&__icon {
-			width: 30px;
-			height: 30px;
-			animation: hourglass-flip 0.9s cubic-bezier(0.65, 0, 0.35, 1) 0.35s backwards;
+			width: 28px;
+			height: 28px;
 			@include mediamax(480) {
-				width: 26px;
-				height: 26px;
+				width: 24px;
+				height: 24px;
 			}
 		}
 		&__title {
 			color: $main-title-color;
-			font-size: 20px;
+			font-family: $font-family-main;
+			font-size: 22px;
 			font-weight: 600;
-			line-height: 24px;
+			line-height: 120%;
 			@include mediamax(768) {
+				font-size: 20px;
+			}
+			@include mediamax(480) {
 				font-size: 18px;
 			}
 		}
 		&__text {
-			max-width: 400px;
+			max-width: 360px;
 			color: $main-text-grey-color;
 			font-size: 14px;
 			font-weight: 400;
@@ -155,40 +145,25 @@
 		}
 		&__action {
 			width: 100%;
-			max-width: 320px;
-			@include mediamax(680) {
-				max-width: none;
-			}
 		}
 	}
 
 	.paid {
 		display: flex;
-		align-items: flex-start;
-		gap: 12px;
+		flex-direction: column;
+		gap: 2px;
 		width: 100%;
-		padding: 12px 16px;
+		padding: 10px 16px;
 		border-radius: 12px;
-		border: 1px solid rgba(25, 104, 229, 0.16);
-		background-color: rgba(25, 104, 229, 0.05);
-		&__dot {
-			flex-shrink: 0;
-			width: 8px;
-			height: 8px;
-			margin-top: 7px;
-			border-radius: 50%;
-			background-color: $main-text-link-and-price-color;
-			box-shadow: 0 0 0 4px rgba(25, 104, 229, 0.15);
-		}
-		&__info {
-			display: flex;
-			flex-direction: column;
-			gap: 2px;
+		border: 1px solid $main-border-color;
+		background-color: #f7f9fb;
+		@include mediamax(480) {
+			padding: 10px 12px;
 		}
 		&__title {
 			color: $main-title-color;
 			font-size: 14px;
-			font-weight: 600;
+			font-weight: 500;
 			line-height: 20px;
 		}
 		&__text {
@@ -206,7 +181,7 @@
 		width: 100%;
 		padding: 16px 20px;
 		border-radius: 12px;
-		border: 1px solid #e1e8f1;
+		border: 1px solid $main-border-color;
 		background-color: #f7f9fb;
 		@include mediamax(480) {
 			padding: 14px 16px;
@@ -242,35 +217,8 @@
 			}
 		}
 		&__id {
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-			@include mediamax(680) {
-				overflow: visible;
-				text-overflow: unset;
-				white-space: normal;
-				overflow-wrap: anywhere;
-			}
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.expired,
-		.expired__icon {
-			animation: none;
-		}
-	}
-
-	@keyframes hourglass-flip {
-		from {
-			transform: rotate(-180deg);
-		}
-	}
-
-	@keyframes expired-in {
-		from {
-			opacity: 0;
-			transform: translateY(6px);
+			min-width: 0;
+			overflow-wrap: anywhere;
 		}
 	}
 </style>
