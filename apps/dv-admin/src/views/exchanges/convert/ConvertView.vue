@@ -16,6 +16,8 @@
 	import Breadcrumbs from "@dv-admin/components/ui/breadcrumbs/Breadcrumbs.vue";
 	import { ONLY_LETTERS_AND_NUMBERS_REGEX, WITHOUT_SLASH_REGEX } from "@shared/utils/constants/regex";
 	import BlockBalancesExchange from "@dv-admin/views/exchanges/components/blockBalancesExchange/BlockBalancesExchange.vue";
+	import ExchangeCurrencyIcon from "./ExchangeCurrencyIcon.vue";
+	import { animatePair, cycleThroughPair } from "./pairMotion";
 
 	const { exchangePairs, exchangeUserPairs, isLoading, isLoadingPutExchangePairs } =
 		storeToRefs(useAutoExchangeStore());
@@ -29,16 +31,32 @@
 	const currentBlock = ref<string>("2");
 	const searchPairs = ref<string>("");
 	const options: IUiSelectOptions[] = [{ value: "usdt", label: "USDT" }];
+	const pairsContainer = ref<HTMLElement | null>(null);
+	const selectedPairs = computed(() => new Set(exchangeUserPairs.value));
+	const pendingCycles = ref<string[][]>([]);
+	const highlightedCycle = computed(() => pendingCycles.value.at(-1) ?? []);
+	const closingPair = computed(() => highlightedCycle.value.at(-1));
 
 	const handleAddPairs = (displayName: string) => {
-		if (exchangeUserPairs.value.includes(displayName)) return;
+		if (selectedPairs.value.has(displayName)) return;
 		exchangeUserPairs.value.push(displayName);
 		isShowWarning.value = hasExchangeCycle(exchangeUserPairs.value);
+		const cycle = isShowWarning.value ? cycleThroughPair(exchangeUserPairs.value, displayName) : [];
+		if (cycle.length) pendingCycles.value.push(cycle);
+		void animatePair(pairsContainer.value, displayName, true, cycle);
 	};
 
 	const handleDeletePair = (displayName: string) => {
 		exchangeUserPairs.value = exchangeUserPairs.value.filter((item) => item !== displayName);
 		isShowWarning.value = hasExchangeCycle(exchangeUserPairs.value);
+		// Undoing one conflict may reveal an earlier one.
+		pendingCycles.value = pendingCycles.value
+			.filter((cycle) => cycle.at(-1) !== displayName)
+			.map((cycle) =>
+				cycle.includes(displayName) ? cycleThroughPair(exchangeUserPairs.value, cycle[cycle.length - 1]) : cycle
+			)
+			.filter((cycle) => cycle.length);
+		void animatePair(pairsContainer.value, displayName, false);
 	};
 
 	const filteredExchangePairs = computed<IExchangePairsResponse[]>(() => {
@@ -109,7 +127,7 @@
 						)
 					}}.
 				</p>
-				<div class="section__blocks">
+				<div ref="pairsContainer" class="section__blocks">
 					<block-section class="select-pairs" mode="grey-border" padding="lg">
 						<h3 class="select-pairs__title">{{ $t("Select the currency pairs you want to convert") }}</h3>
 						<div class="select-pairs__inner">
@@ -119,57 +137,72 @@
 								</template>
 							</ui-input>
 
-							<ui-skeleton v-if="isLoading" :rows="4" :row-height="29" :item-border-radius="8" :rows-gap="11" />
+							<ui-skeleton v-if="isLoading" :rows="5" :row-height="34" :item-border-radius="8" :rows-gap="8" />
 
 							<div v-else>
 								<recycle-scroller
 									v-if="filteredExchangePairs.length"
 									class="select-pairs__list"
 									:items="filteredExchangePairs"
-									:item-size="38"
+									:item-size="42"
 									key-field="display_name"
 									v-slot="{ item }"
 								>
-									<div class="select-pairs__item" @click="handleAddPairs(item.display_name)">
-										<span>
-											{{
-												$t("Convert all {base} to {quote}", {
-													base: getOnlyPair(item.display_name).base,
-													quote: getOnlyPair(item.display_name).quote
-												})
-											}}
-										</span>
-										<span class="select-pairs__item-button center">
-											<ui-icon type="400" color="#303345" size="md" name="add" />
-										</span>
-									</div>
+									<button
+										type="button"
+										class="select-pairs__item"
+										:data-available="item.display_name"
+										:aria-pressed="selectedPairs.has(item.display_name)"
+										:disabled="selectedPairs.has(item.display_name) || currentBlock !== '2'"
+										:aria-label="$t('Convert all {base} to {quote}', getOnlyPair(item.display_name))"
+										@click="handleAddPairs(item.display_name)"
+									>
+										<exchange-currency-icon data-pair-icon :symbol="getOnlyPair(item.display_name).base" />
+										{{ getOnlyPair(item.display_name).base }}
+										<span class="select-pairs__direction" aria-hidden="true">→</span>
+										{{ getOnlyPair(item.display_name).quote }}
+										<span class="select-pairs__item-button" aria-hidden="true" />
+									</button>
 								</recycle-scroller>
 								<not-found-message v-else size="sm" />
 							</div>
 						</div>
 					</block-section>
 					<block-section class="auto-pairs" mode="grey-border" padding="lg">
-						<h3 class="auto-pairs__title">{{ $t("Auto-exchange pairs") }}</h3>
-						<ul class="auto-pairs__list">
-							<li v-for="item in exchangeUserPairs" class="auto-pairs__item" :key="item">
-								<span>
-									{{
-										$t("Convert all {base} to {quote}", {
-											base: getOnlyPair(item).base,
-											quote: getOnlyPair(item).quote
-										})
-									}}
-								</span>
-								<ui-icon
+						<div class="auto-pairs__header">
+							<h3 class="auto-pairs__title">{{ $t("Auto-exchange pairs") }}</h3>
+							<button
+								v-if="closingPair"
+								type="button"
+								class="auto-pairs__undo"
+								:disabled="currentBlock !== '2'"
+								@click="handleDeletePair(closingPair)"
+							>
+								{{ $t("Cancel.verb") }} {{ closingPair }}
+							</button>
+						</div>
+						<transition-group name="pair" tag="ul" class="auto-pairs__list">
+							<li
+								v-for="item in exchangeUserPairs"
+								:key="item"
+								:data-selected="item"
+								class="auto-pairs__item"
+								:class="{ 'auto-pairs__item--cycle': highlightedCycle.includes(item) }"
+							>
+								<b>{{ getOnlyPair(item).base }}</b>
+								<span class="auto-pairs__arrow" aria-hidden="true" />
+								<b>{{ getOnlyPair(item).quote }}</b>
+								<button
+									type="button"
 									class="auto-pairs__item-close"
-									type="400"
-									color="#1968E5"
-									name="close"
-									size="sm"
+									:disabled="currentBlock !== '2'"
+									:aria-label="$t('Delete') + ' ' + item"
 									@click="handleDeletePair(item)"
-								/>
+								>
+									<ui-icon type="400" name="close" size="sm" color="currentColor" />
+								</button>
 							</li>
-						</ul>
+						</transition-group>
 					</block-section>
 				</div>
 			</block-section>
@@ -237,96 +270,218 @@
 		}
 
 		&__blocks {
+			position: relative;
+			isolation: isolate;
 			display: grid;
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: 16px;
+			@media (max-width: 720px) {
+				grid-template-columns: 1fr;
+			}
 		}
 
-		.select-pairs {
+		.select-pairs,
+		.auto-pairs {
+			min-width: 0;
 			&__title {
 				color: #202229;
 				font-size: 16px;
 				font-weight: 500;
 				line-height: 20px;
-				margin-bottom: 16px;
 			}
+			button:focus-visible {
+				outline-offset: -2px;
+			}
+		}
 
+		.select-pairs {
 			&__inner {
 				display: flex;
 				flex-direction: column;
 				gap: 12px;
+				margin-top: 16px;
 			}
 
 			&__list {
-				display: flex;
-				flex-direction: column;
-				height: 150px;
+				height: 210px;
 				overflow-y: auto;
-				padding-right: 12px;
+			}
+
+			&__direction {
+				font-size: 19px;
+				color: $secondary;
 			}
 
 			&__item {
-				color: $secondary;
-				font-size: 14px;
-				font-weight: 400;
 				display: flex;
 				align-items: center;
-				justify-content: space-between;
-				gap: 10px;
-				height: 38px;
+				gap: 8px;
+				width: 100%;
+				height: 42px;
+				padding-right: 8px;
+				border-radius: 6px;
+				color: $black;
+				font-size: 14px;
+				font-weight: 400;
+				white-space: nowrap;
 
-				b {
-					color: $black;
-					font-weight: 500;
+				&:enabled:hover {
+					color: $blue;
+					.select-pairs__item-button {
+						background: $blue-light;
+					}
 				}
-
 				&-button {
+					position: relative;
+					flex: none;
+					margin-left: auto;
+					width: 26px;
+					height: 26px;
 					border-radius: 6px;
-					background-color: #ecf0f5;
-					padding: 4px;
-					cursor: pointer;
-					width: max-content;
+					background: #ecf0f5;
+					transition:
+						background-color 0.2s,
+						transform 0.26s;
+
+					&::before,
+					&::after {
+						content: "";
+						position: absolute;
+						left: 6.5px;
+						top: 12.2px;
+						width: 13px;
+						height: 1.6px;
+						border-radius: 2px;
+						background: currentColor;
+						transition:
+							width 0.18s,
+							translate 0.18s;
+					}
+					&::after {
+						transform: rotate(90deg);
+					}
+				}
+				&:disabled {
+					cursor: default;
+					color: $secondary;
+					opacity: 1;
+				}
+				&[aria-pressed="true"] .select-pairs__item-button {
+					color: $blue;
+					background: transparent;
+					transform: rotate(45deg);
+					&::before {
+						width: 6px;
+						translate: -1px 5.5px;
+					}
+					&::after {
+						translate: -1.5px 0;
+					}
 				}
 			}
 		}
 
 		.auto-pairs {
-			&__title {
-				color: #202229;
-				font-size: 16px;
-				font-weight: 500;
-				line-height: 20px;
+			&__header {
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 4px 12px;
+				flex-wrap: wrap;
 				margin-bottom: 16px;
 			}
-
+			&__undo {
+				color: #ab3b17;
+				font-size: 13px;
+				font-weight: 500;
+				line-height: 20px;
+				&:hover {
+					text-decoration: underline;
+				}
+			}
 			&__list {
+				position: relative;
 				display: flex;
 				flex-direction: column;
-				gap: 12px;
-				height: 172px;
+				gap: 8px;
+				height: 254px;
 				overflow-y: auto;
-				padding-right: 10px;
+				padding-right: 8px;
+				overflow-anchor: none;
 			}
-
 			&__item {
-				border-radius: 4px;
-				border: 1px solid $blue;
 				display: flex;
-				padding: 8px 12px;
+				flex-shrink: 0;
+				min-height: 34px;
+				padding-left: 12px;
 				align-items: center;
-				gap: 4px;
+				gap: 10px;
+				border: 1px solid currentColor;
+				border-radius: 4px;
 				color: $blue;
-				font-size: 12px;
-				font-weight: 400;
+				font-size: 13px;
 				line-height: 16px;
+				transition:
+					background-color 0.2s,
+					color 0.2s;
 
 				b {
-					font-weight: 700;
+					font-weight: 500;
+					overflow-wrap: anywhere;
 				}
-
+				&:hover {
+					background: $blue-light;
+				}
+				&--cycle {
+					color: #ab3b17;
+					border-color: #dd4c1e;
+					background: #fff5ef;
+					&:hover {
+						background: #ffe8dc;
+					}
+				}
 				&-close {
-					cursor: pointer;
+					@extend .center;
+					width: 36px;
+					height: 32px;
+					flex: none;
+					border-radius: 4px;
 				}
+			}
+			&__arrow {
+				position: relative;
+				flex: 1;
+				min-width: 12px;
+				height: 1px;
+				opacity: 0.72;
+				background: currentColor;
+				transform-origin: left;
+				&::after {
+					content: "";
+					position: absolute;
+					right: 0;
+					top: 50%;
+					width: 7px;
+					height: 7px;
+					border-top: 1px solid;
+					border-right: 1px solid;
+					transform: translateY(-50%) rotate(45deg);
+				}
+			}
+			.pair-leave-active {
+				display: none;
+			}
+			.pair-move {
+				transition: transform 0.25s cubic-bezier(0.22, 0.8, 0.2, 1);
+			}
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.select-pairs__item-button,
+			.select-pairs__item-button::before,
+			.select-pairs__item-button::after,
+			.auto-pairs__item,
+			.auto-pairs .pair-move {
+				transition: none;
 			}
 		}
 	}
