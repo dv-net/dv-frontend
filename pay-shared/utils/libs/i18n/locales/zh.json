@@ -203,5 +203,8 @@
   "The amount follows the current rate": "金额按当前汇率计算",
   "Try again": "重试",
   "Valid until": "有效期至",
-  "Payment address": "支付地址"
+  "Payment address": "支付地址",
+  "Shop site is not verified": "店铺网站未验证",
+  "Unverified shop site warning": "我们尚未验证该商店属于 {host} 的所有者。仅在你信任卖家时付款",
+  "Unverified shop site warning without host": "我们尚未验证此商店是否属于该网站所有者。仅在您信任卖家时付款"
 }

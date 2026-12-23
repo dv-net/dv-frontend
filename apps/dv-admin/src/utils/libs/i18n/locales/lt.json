@@ -1042,5 +1042,7 @@
   "Word #{number}": "Žodis #{number}",
   "Disconnect": "Atjungti",
   "Disconnect DV.net account": "Atjungti DV.net paskyrą",
-  "This disconnects the DV.net account and keeps the merchant session": "Tai atjungia DV.net paskyrą ir išlaiko prekybininko sesiją"
+  "This disconnects the DV.net account and keeps the merchant session": "Tai atjungia DV.net paskyrą ir išlaiko prekybininko sesiją",
+  "Sending an AML refund email": "Siunčiamas AML grąžinimo el. laiškas",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Mokėtojas gauna šį el. laišką, kai dėl AML užblokuotos lėšos laukia grąžinimo"
 }

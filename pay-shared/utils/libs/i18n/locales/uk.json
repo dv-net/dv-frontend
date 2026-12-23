@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Сума відповідає поточному курсу",
   "Try again": "Спробуйте ще раз",
   "Valid until": "Дійсний до",
-  "Payment address": "Платіжна адреса"
+  "Payment address": "Платіжна адреса",
+  "Shop site is not verified": "Сайт магазину не підтверджено",
+  "Unverified shop site warning": "Ми не перевірили, що магазин належить власнику {host}. Сплачуйте лише якщо довіряєте продавцю",
+  "Unverified shop site warning without host": "Ми не перевірили, що цей магазин належить власнику сайту. Сплачуйте лише, якщо довіряєте продавцю"
 }

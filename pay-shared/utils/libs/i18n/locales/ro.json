@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Suma urmează cursul curent",
   "Try again": "Încearcă din nou",
   "Valid until": "Valabil până la",
-  "Payment address": "Adresă de plată"
+  "Payment address": "Adresă de plată",
+  "Shop site is not verified": "Site-ul magazinului nu este verificat",
+  "Unverified shop site warning": "Nu am verificat că magazinul aparține proprietarului {host}. Plătiți doar dacă aveți încredere în vânzător",
+  "Unverified shop site warning without host": "Nu am verificat că acest magazin aparține proprietarului site-ului. Plătiți doar dacă aveți încredere în vânzător"
 }

@@ -1042,5 +1042,7 @@
   "Word #{number}": "Từ #{number}",
   "Disconnect": "Ngắt kết nối",
   "Disconnect DV.net account": "Ngắt kết nối tài khoản DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Thao tác này ngắt kết nối tài khoản DV.net và giữ nguyên phiên thương nhân"
+  "This disconnects the DV.net account and keeps the merchant session": "Thao tác này ngắt kết nối tài khoản DV.net và giữ nguyên phiên thương nhân",
+  "Sending an AML refund email": "Đang gửi email hoàn tiền AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Người thanh toán nhận được email này khi các khoản tiền bị chặn bởi AML đang chờ được hoàn tiền"
 }

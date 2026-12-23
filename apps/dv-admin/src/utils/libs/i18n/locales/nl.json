@@ -1042,5 +1042,7 @@
   "Word #{number}": "Woord #{number}",
   "Disconnect": "Verbinding verbreken",
   "Disconnect DV.net account": "DV.net-account ontkoppelen",
-  "This disconnects the DV.net account and keeps the merchant session": "Dit koppelt het DV.net-account los en behoudt de merchant-sessie"
+  "This disconnects the DV.net account and keeps the merchant session": "Dit koppelt het DV.net-account los en behoudt de merchant-sessie",
+  "Sending an AML refund email": "Een AML-terugbetalingsmail verzenden",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "De betaler ontvangt deze e-mail wanneer door AML geblokkeerde gelden wachten op een terugbetaling"
 }

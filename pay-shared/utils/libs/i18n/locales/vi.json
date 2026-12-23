@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Số tiền theo tỷ giá hiện tại",
   "Try again": "Thử lại",
   "Valid until": "Có hiệu lực đến",
-  "Payment address": "Địa chỉ thanh toán"
+  "Payment address": "Địa chỉ thanh toán",
+  "Shop site is not verified": "Trang web cửa hàng chưa được xác minh",
+  "Unverified shop site warning": "Chúng tôi chưa xác minh rằng cửa hàng thuộc về chủ sở hữu của {host}. Chỉ thanh toán nếu bạn tin tưởng người bán",
+  "Unverified shop site warning without host": "Chúng tôi chưa xác minh rằng cửa hàng này thuộc về chủ sở hữu trang web. Chỉ thanh toán nếu bạn tin tưởng người bán"
 }

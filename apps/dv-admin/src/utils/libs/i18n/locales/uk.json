@@ -1042,5 +1042,7 @@
   "Word #{number}": "Слово #{number}",
   "Disconnect": "Відключити",
   "Disconnect DV.net account": "Від’єднати обліковий запис DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Це від’єднує обліковий запис DV.net і зберігає сесію мерчанта"
+  "This disconnects the DV.net account and keeps the merchant session": "Це від’єднує обліковий запис DV.net і зберігає сесію мерчанта",
+  "Sending an AML refund email": "Надсилання електронного листа про AML-повернення коштів",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Платник отримує цей електронний лист, коли кошти, заблоковані AML, очікують на повернення"
 }

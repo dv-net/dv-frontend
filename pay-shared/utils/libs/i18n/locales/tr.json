@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Tutar güncel kuru takip eder",
   "Try again": "Tekrar deneyin",
   "Valid until": "Şu tarihe kadar geçerli",
-  "Payment address": "Ödeme adresi"
+  "Payment address": "Ödeme adresi",
+  "Shop site is not verified": "Mağaza sitesi doğrulanmadı",
+  "Unverified shop site warning": "Mağazanın {host} sahibine ait olduğunu doğrulamadık. Yalnızca satıcıya güveniyorsanız ödeme yapın",
+  "Unverified shop site warning without host": "Bu mağazanın site sahibine ait olduğunu doğrulamadık. Yalnızca satıcıya güveniyorsanız ödeme yapın"
 }

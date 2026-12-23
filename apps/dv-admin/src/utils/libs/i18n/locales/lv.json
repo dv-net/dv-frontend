@@ -1042,5 +1042,7 @@
   "Word #{number}": "Vārds #{number}",
   "Disconnect": "Atvienot",
   "Disconnect DV.net account": "Atvienot DV.net kontu",
-  "This disconnects the DV.net account and keeps the merchant session": "Tas atvieno DV.net kontu un saglabā tirgotāja sesiju"
+  "This disconnects the DV.net account and keeps the merchant session": "Tas atvieno DV.net kontu un saglabā tirgotāja sesiju",
+  "Sending an AML refund email": "Sūta AML atmaksas e-pasta ziņojumu",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Maksātājs saņem šo e-pastu, kad AML bloķētie līdzekļi gaida atmaksu"
 }

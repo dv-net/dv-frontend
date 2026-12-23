@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Suma sa riadi aktuálnym kurzom",
   "Try again": "Skúsiť znova",
   "Valid until": "Platné do",
-  "Payment address": "Platobná adresa"
+  "Payment address": "Platobná adresa",
+  "Shop site is not verified": "Web obchodu nie je overený",
+  "Unverified shop site warning": "Neoverili sme, že obchod patrí vlastníkovi {host}. Plaťte iba vtedy, ak dôverujete predajcovi",
+  "Unverified shop site warning without host": "Neoverili sme, že tento obchod patrí vlastníkovi webu. Plaťte iba vtedy, ak predajcovi dôverujete"
 }

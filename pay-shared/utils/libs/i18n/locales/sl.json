@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Znesek sledi trenutnemu tečaju",
   "Try again": "Poskusite znova",
   "Valid until": "Velja do",
-  "Payment address": "Plačilni naslov"
+  "Payment address": "Plačilni naslov",
+  "Shop site is not verified": "Spletno mesto trgovine ni preverjeno",
+  "Unverified shop site warning": "Nismo preverili, ali trgovina pripada lastniku {host}. Plačajte samo, če zaupate prodajalcu",
+  "Unverified shop site warning without host": "Nismo preverili, ali ta trgovina pripada lastniku spletnega mesta. Plačajte le, če zaupate prodajalcu"
 }

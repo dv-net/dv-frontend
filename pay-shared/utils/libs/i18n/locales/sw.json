@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Kiasi kinafuata kiwango cha sasa",
   "Try again": "Jaribu tena",
   "Valid until": "Halali hadi",
-  "Payment address": "Anwani ya malipo"
+  "Payment address": "Anwani ya malipo",
+  "Shop site is not verified": "Tovuti ya duka haijathibitishwa",
+  "Unverified shop site warning": "Hatujathibitisha kuwa duka linamilikiwa na mmiliki wa {host}. Lipa tu ikiwa unamwamini muuzaji",
+  "Unverified shop site warning without host": "Hatujathibitisha kuwa duka hili ni la mmiliki wa tovuti. Lipa tu ikiwa unamwamini muuzaji"
 }

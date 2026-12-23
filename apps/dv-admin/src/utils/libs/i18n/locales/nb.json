@@ -1042,5 +1042,7 @@
   "Word #{number}": "Ord #{number}",
   "Disconnect": "Koble fra",
   "Disconnect DV.net account": "Koble fra DV.net-konto",
-  "This disconnects the DV.net account and keeps the merchant session": "Dette kobler fra DV.net-kontoen og beholder forhandlerøkten"
+  "This disconnects the DV.net account and keeps the merchant session": "Dette kobler fra DV.net-kontoen og beholder forhandlerøkten",
+  "Sending an AML refund email": "Sender en e-post om AML-refusjon",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Betaleren mottar denne e-posten når AML-blokkerte midler venter på tilbakebetaling"
 }

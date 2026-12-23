@@ -1042,5 +1042,7 @@
   "Word #{number}": "단어 #{number}",
   "Disconnect": "연결 해제",
   "Disconnect DV.net account": "DV.net 계정 연결 해제",
-  "This disconnects the DV.net account and keeps the merchant session": "이 작업은 DV.net 계정 연결을 해제하고 판매자 세션은 유지합니다"
+  "This disconnects the DV.net account and keeps the merchant session": "이 작업은 DV.net 계정 연결을 해제하고 판매자 세션은 유지합니다",
+  "Sending an AML refund email": "AML 환불 이메일 전송 중",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "AML 차단된 자금이 환불 대기 중일 때 결제자에게 이 이메일이 전송됩니다"
 }

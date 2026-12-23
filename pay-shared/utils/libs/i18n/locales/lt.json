@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Suma apskaičiuojama pagal dabartinį kursą",
   "Try again": "Bandykite dar kartą",
   "Valid until": "Galioja iki",
-  "Payment address": "Mokėjimo adresas"
+  "Payment address": "Mokėjimo adresas",
+  "Shop site is not verified": "Parduotuvės svetainė nepatvirtinta",
+  "Unverified shop site warning": "Nepatvirtinome, kad parduotuvė priklauso {host} savininkui. Mokėkite tik, jei pasitikite pardavėju",
+  "Unverified shop site warning without host": "Nepatvirtinome, kad ši parduotuvė priklauso svetainės savininkui. Mokėkite tik jei pasitikite pardavėju"
 }

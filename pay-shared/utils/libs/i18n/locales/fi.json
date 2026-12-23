@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Summa seuraa nykyistä kurssia",
   "Try again": "Yritä uudelleen",
   "Valid until": "Voimassa asti",
-  "Payment address": "Maksuosoite"
+  "Payment address": "Maksuosoite",
+  "Shop site is not verified": "Kauppasivustoa ei ole vahvistettu",
+  "Unverified shop site warning": "Emme ole vahvistaneet, että kauppa kuuluu verkkotunnuksen {host} omistajalle. Maksa vain, jos luotat myyjään",
+  "Unverified shop site warning without host": "Emme ole vahvistaneet, että tämä kauppa kuuluu sivuston omistajalle. Maksa vain, jos luotat myyjään"
 }

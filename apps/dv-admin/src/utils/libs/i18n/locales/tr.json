@@ -1042,5 +1042,7 @@
   "Word #{number}": "Kelime #{number}",
   "Disconnect": "Bağlantıyı Kes",
   "Disconnect DV.net account": "DV.net hesabının bağlantısını kes",
-  "This disconnects the DV.net account and keeps the merchant session": "Bu, DV.net hesabının bağlantısını keser ve satıcı oturumunu korur"
+  "This disconnects the DV.net account and keeps the merchant session": "Bu, DV.net hesabının bağlantısını keser ve satıcı oturumunu korur",
+  "Sending an AML refund email": "AML iade e-postası gönderiliyor",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "AML nedeniyle bloke edilen fonlar iade edilmeyi beklediğinde ödeme yapan kişi bu e-postayı alır"
 }

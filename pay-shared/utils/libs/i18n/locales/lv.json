@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Summa atbilst pašreizējam kursam",
   "Try again": "Mēģināt vēlreiz",
   "Valid until": "Derīgs līdz",
-  "Payment address": "Maksājuma adrese"
+  "Payment address": "Maksājuma adrese",
+  "Shop site is not verified": "Veikala vietne nav verificēta",
+  "Unverified shop site warning": "Mēs neesam pārbaudījuši, ka veikals pieder {host} īpašniekam. Maksājiet tikai tad, ja uzticaties pārdevējam",
+  "Unverified shop site warning without host": "Mēs neesam pārbaudījuši, vai šis veikals pieder vietnes īpašniekam. Maksājiet tikai tad, ja uzticaties pārdevējam"
 }

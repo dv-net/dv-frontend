@@ -1042,5 +1042,7 @@
   "Word #{number}": "Sana #{number}",
   "Disconnect": "Katkaise yhteys",
   "Disconnect DV.net account": "Katkaise DV.net-tilin yhteys",
-  "This disconnects the DV.net account and keeps the merchant session": "Tämä katkaisee yhteyden DV.net-tiliin ja pitää kauppiaan istunnon voimassa"
+  "This disconnects the DV.net account and keeps the merchant session": "Tämä katkaisee yhteyden DV.net-tiliin ja pitää kauppiaan istunnon voimassa",
+  "Sending an AML refund email": "Lähetetään AML-palautussähköpostia",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Maksaja saa tämän sähköpostin, kun AML:n estämät varat odottavat palautusta"
 }

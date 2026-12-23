@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Az összeg az aktuális árfolyamot követi",
   "Try again": "Próbálja újra",
   "Valid until": "Érvényes eddig",
-  "Payment address": "Fizetési cím"
+  "Payment address": "Fizetési cím",
+  "Shop site is not verified": "Az üzlet webhelye nincs ellenőrizve",
+  "Unverified shop site warning": "Nem ellenőriztük, hogy az üzlet a(z) {host} tulajdonosához tartozik. Csak akkor fizessen, ha megbízik az eladóban",
+  "Unverified shop site warning without host": "Nem ellenőriztük, hogy ez a bolt a webhely tulajdonosához tartozik. Csak akkor fizessen, ha megbízik az eladóban"
 }

@@ -1042,5 +1042,7 @@
   "Word #{number}": "单词 #{number}",
   "Disconnect": "断开连接",
   "Disconnect DV.net account": "断开 DV.net 账户连接",
-  "This disconnects the DV.net account and keeps the merchant session": "这将断开 DV.net 账户连接并保留商户会话"
+  "This disconnects the DV.net account and keeps the merchant session": "这将断开 DV.net 账户连接并保留商户会话",
+  "Sending an AML refund email": "正在发送 AML 退款电子邮件",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "付款人会在因 AML 被拦截的资金等待退款时收到此邮件"
 }

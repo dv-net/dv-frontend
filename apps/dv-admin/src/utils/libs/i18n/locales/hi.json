@@ -1042,5 +1042,7 @@
   "Word #{number}": "शब्द #{number}",
   "Disconnect": "डिस्कनेक्ट करें",
   "Disconnect DV.net account": "DV.net खाते को डिस्कनेक्ट करें",
-  "This disconnects the DV.net account and keeps the merchant session": "यह DV.net खाते को डिस्कनेक्ट करता है और मर्चेंट सत्र को बनाए रखता है"
+  "This disconnects the DV.net account and keeps the merchant session": "यह DV.net खाते को डिस्कनेक्ट करता है और मर्चेंट सत्र को बनाए रखता है",
+  "Sending an AML refund email": "AML धनवापसी ईमेल भेजा जा रहा है",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "भुगतानकर्ता को यह ईमेल तब प्राप्त होता है जब AML द्वारा अवरुद्ध धनराशि रिफंड की प्रतीक्षा कर रही होती है"
 }

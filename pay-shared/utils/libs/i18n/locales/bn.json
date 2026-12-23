@@ -203,5 +203,8 @@
   "The amount follows the current rate": "পরিমাণটি বর্তমান রেট অনুসরণ করে",
   "Try again": "আবার চেষ্টা করুন",
   "Valid until": "পর্যন্ত বৈধ",
-  "Payment address": "পেমেন্ট ঠিকানা"
+  "Payment address": "পেমেন্ট ঠিকানা",
+  "Shop site is not verified": "শপ সাইট যাচাই করা হয়নি",
+  "Unverified shop site warning": "আমরা যাচাই করিনি যে দোকানটি {host}-এর মালিকের কিনা। বিক্রেতাকে বিশ্বাস করলে তবেই পেমেন্ট করুন",
+  "Unverified shop site warning without host": "আমরা যাচাই করিনি যে এই দোকানটি সাইটের মালিকের। বিক্রেতাকে বিশ্বাস করলেই কেবল পেমেন্ট করুন"
 }

@@ -203,5 +203,8 @@
   "The amount follows the current rate": "金額は現在のレートに従います",
   "Try again": "再試行",
   "Valid until": "有効期限",
-  "Payment address": "支払いアドレス"
+  "Payment address": "支払いアドレス",
+  "Shop site is not verified": "ショップサイトは認証されていません",
+  "Unverified shop site warning": "ショップが{host}の所有者に属していることを確認していません。販売者を信頼できる場合のみ支払ってください",
+  "Unverified shop site warning without host": "このショップがサイト所有者のものであることは確認されていません。販売者を信頼できる場合のみお支払いください"
 }

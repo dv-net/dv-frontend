@@ -203,5 +203,8 @@
   "The amount follows the current rate": "राशि वर्तमान दर के अनुसार है",
   "Try again": "फिर से प्रयास करें",
   "Valid until": "तक मान्य",
-  "Payment address": "भुगतान पता"
+  "Payment address": "भुगतान पता",
+  "Shop site is not verified": "शॉप साइट सत्यापित नहीं है",
+  "Unverified shop site warning": "हमने यह सत्यापित नहीं किया है कि यह दुकान {host} के मालिक की है। विक्रेता पर भरोसा होने पर ही भुगतान करें",
+  "Unverified shop site warning without host": "हमने यह सत्यापित नहीं किया है कि यह दुकान साइट के मालिक की है। केवल तभी भुगतान करें जब आप विक्रेता पर भरोसा करते हों"
 }

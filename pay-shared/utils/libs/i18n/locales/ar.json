@@ -203,5 +203,8 @@
   "The amount follows the current rate": "يعتمد المبلغ على السعر الحالي",
   "Try again": "حاول مرة أخرى",
   "Valid until": "صالح حتى",
-  "Payment address": "عنوان الدفع"
+  "Payment address": "عنوان الدفع",
+  "Shop site is not verified": "لم يتم التحقق من موقع المتجر",
+  "Unverified shop site warning": "لم نتحقق من أن المتجر يعود إلى مالك {host}. ادفع فقط إذا كنت تثق بالبائع",
+  "Unverified shop site warning without host": "لم نتحقق من أن هذا المتجر يخص مالك الموقع. ادفع فقط إذا كنت تثق بالبائع"
 }

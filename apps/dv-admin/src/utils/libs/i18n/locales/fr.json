@@ -1042,5 +1042,7 @@
   "Word #{number}": "Mot #{number}",
   "Disconnect": "Déconnecter",
   "Disconnect DV.net account": "Déconnecter le compte DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Cela déconnecte le compte DV.net et conserve la session marchand"
+  "This disconnects the DV.net account and keeps the merchant session": "Cela déconnecte le compte DV.net et conserve la session marchand",
+  "Sending an AML refund email": "Envoi d’un e-mail de remboursement AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Le payeur reçoit cet e-mail lorsque des fonds bloqués par l’AML sont en attente de remboursement"
 }

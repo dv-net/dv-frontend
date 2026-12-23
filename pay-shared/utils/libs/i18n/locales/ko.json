@@ -203,5 +203,8 @@
   "The amount follows the current rate": "금액은 현재 환율을 기준으로 합니다",
   "Try again": "다시 시도",
   "Valid until": "유효 기한",
-  "Payment address": "결제 주소"
+  "Payment address": "결제 주소",
+  "Shop site is not verified": "상점 사이트가 인증되지 않았습니다",
+  "Unverified shop site warning": "이 상점이 {host}의 소유자에게 속하는지 확인하지 않았습니다. 판매자를 신뢰하는 경우에만 결제하세요",
+  "Unverified shop site warning without host": "이 상점이 사이트 소유자에게 속해 있는지 확인하지 않았습니다. 판매자를 신뢰하는 경우에만 결제하세요"
 }

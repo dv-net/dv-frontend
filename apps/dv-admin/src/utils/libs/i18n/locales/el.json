@@ -1042,5 +1042,7 @@
   "Word #{number}": "Λέξη #{number}",
   "Disconnect": "Αποσύνδεση",
   "Disconnect DV.net account": "Αποσύνδεση λογαριασμού DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Αυτό αποσυνδέει τον λογαριασμό DV.net και διατηρεί τη συνεδρία του εμπόρου"
+  "This disconnects the DV.net account and keeps the merchant session": "Αυτό αποσυνδέει τον λογαριασμό DV.net και διατηρεί τη συνεδρία του εμπόρου",
+  "Sending an AML refund email": "Αποστολή email επιστροφής χρημάτων AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Ο πληρωτής λαμβάνει αυτό το email όταν κεφάλαια που έχουν δεσμευτεί λόγω AML αναμένουν επιστροφή χρημάτων"
 }

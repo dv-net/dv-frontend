@@ -1042,5 +1042,7 @@
   "Word #{number}": "Cuvântul #{number}",
   "Disconnect": "Deconectați",
   "Disconnect DV.net account": "Deconectează contul DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Aceasta deconectează contul DV.net și păstrează sesiunea comerciantului"
+  "This disconnects the DV.net account and keeps the merchant session": "Aceasta deconectează contul DV.net și păstrează sesiunea comerciantului",
+  "Sending an AML refund email": "Se trimite un e-mail de rambursare AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Plătitorul primește acest e-mail când fondurile blocate de AML așteaptă să fie rambursate"
 }

@@ -203,5 +203,8 @@
   "The amount follows the current rate": "L'importo segue il tasso attuale",
   "Try again": "Riprova",
   "Valid until": "Valido fino al",
-  "Payment address": "Indirizzo di pagamento"
+  "Payment address": "Indirizzo di pagamento",
+  "Shop site is not verified": "Il sito del negozio non è verificato",
+  "Unverified shop site warning": "Non abbiamo verificato che il negozio appartenga al proprietario di {host}. Paga solo se ti fidi del venditore",
+  "Unverified shop site warning without host": "Non abbiamo verificato che questo negozio appartenga al proprietario del sito. Paga solo se ti fidi del venditore"
 }

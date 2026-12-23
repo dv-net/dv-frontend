@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Beløpet følger gjeldende kurs",
   "Try again": "Prøv igjen",
   "Valid until": "Gyldig til",
-  "Payment address": "Betalingsadresse"
+  "Payment address": "Betalingsadresse",
+  "Shop site is not verified": "Butikknettstedet er ikke verifisert",
+  "Unverified shop site warning": "Vi har ikke bekreftet at butikken tilhører eieren av {host}. Betal bare hvis du stoler på selgeren",
+  "Unverified shop site warning without host": "Vi har ikke verifisert at denne butikken tilhører nettstedseieren. Betal bare hvis du stoler på selgeren"
 }

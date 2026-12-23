@@ -1042,5 +1042,7 @@
   "Word #{number}": "Дума #{number}",
   "Disconnect": "Прекъсни връзката",
   "Disconnect DV.net account": "Прекъсване на връзката с акаунта в DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Това прекъсва връзката с акаунта в DV.net и запазва сесията на търговеца"
+  "This disconnects the DV.net account and keeps the merchant session": "Това прекъсва връзката с акаунта в DV.net и запазва сесията на търговеца",
+  "Sending an AML refund email": "Изпращане на имейл за възстановяване по AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Платецът получава този имейл, когато блокираните по AML средства очакват възстановяване"
 }

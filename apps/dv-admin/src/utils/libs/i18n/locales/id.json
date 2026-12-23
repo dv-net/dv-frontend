@@ -1042,5 +1042,7 @@
   "Word #{number}": "Kata #{number}",
   "Disconnect": "Putuskan koneksi",
   "Disconnect DV.net account": "Putuskan koneksi akun DV.net",
-  "This disconnects the DV.net account and keeps the merchant session": "Ini memutuskan akun DV.net dan mempertahankan sesi merchant"
+  "This disconnects the DV.net account and keeps the merchant session": "Ini memutuskan akun DV.net dan mempertahankan sesi merchant",
+  "Sending an AML refund email": "Mengirim email pengembalian dana AML",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "Pembayar menerima email ini saat dana yang diblokir AML sedang menunggu pengembalian dana"
 }

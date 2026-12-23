@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Jumlah mengikuti kurs saat ini",
   "Try again": "Coba lagi",
   "Valid until": "Berlaku hingga",
-  "Payment address": "Alamat pembayaran"
+  "Payment address": "Alamat pembayaran",
+  "Shop site is not verified": "Situs toko belum terverifikasi",
+  "Unverified shop site warning": "Kami belum memverifikasi bahwa toko ini milik pemilik {host}. Bayar hanya jika Anda memercayai penjual",
+  "Unverified shop site warning without host": "Kami belum memverifikasi bahwa toko ini milik pemilik situs. Bayar hanya jika Anda memercayai penjual"
 }

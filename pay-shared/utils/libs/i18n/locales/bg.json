@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Сумата следва текущия курс",
   "Try again": "Опитайте отново",
   "Valid until": "Валидно до",
-  "Payment address": "Адрес за плащане"
+  "Payment address": "Адрес за плащане",
+  "Shop site is not verified": "Сайтът на магазина не е верифициран",
+  "Unverified shop site warning": "Не сме проверили дали магазинът принадлежи на собственика на {host}. Плащайте само ако имате доверие на продавача",
+  "Unverified shop site warning without host": "Не сме потвърдили, че този магазин принадлежи на собственика на сайта. Плащайте само ако имате доверие на продавача"
 }

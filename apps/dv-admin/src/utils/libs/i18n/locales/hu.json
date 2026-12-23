@@ -1042,5 +1042,7 @@
   "Word #{number}": "Szó #{number}",
   "Disconnect": "Leválasztás",
   "Disconnect DV.net account": "DV.net-fiók leválasztása",
-  "This disconnects the DV.net account and keeps the merchant session": "Ez leválasztja a DV.net-fiókot, és megtartja a kereskedői munkamenetet"
+  "This disconnects the DV.net account and keeps the merchant session": "Ez leválasztja a DV.net-fiókot, és megtartja a kereskedői munkamenetet",
+  "Sending an AML refund email": "AML-visszatérítési e-mail küldése",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "A fizető akkor kapja meg ezt az e-mailt, amikor az AML által blokkolt pénzeszközök visszatérítésre várnak"
 }

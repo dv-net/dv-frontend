@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Summa järgib praegust kurssi",
   "Try again": "Proovi uuesti",
   "Valid until": "Kehtib kuni",
-  "Payment address": "Makseaadress"
+  "Payment address": "Makseaadress",
+  "Shop site is not verified": "Poe veebisait pole kinnitatud",
+  "Unverified shop site warning": "Me ei ole kontrollinud, et pood kuulub {host} omanikule. Makske ainult siis, kui usaldate müüjat",
+  "Unverified shop site warning without host": "Me ei ole kontrollinud, et see pood kuulub saidi omanikule. Makske ainult siis, kui usaldate müüjat"
 }

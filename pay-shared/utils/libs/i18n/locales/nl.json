@@ -203,5 +203,8 @@
   "The amount follows the current rate": "Het bedrag volgt de huidige koers",
   "Try again": "Probeer opnieuw",
   "Valid until": "Geldig tot",
-  "Payment address": "Betaaladres"
+  "Payment address": "Betaaladres",
+  "Shop site is not verified": "Winkelsite is niet geverifieerd",
+  "Unverified shop site warning": "We hebben niet geverifieerd of de winkel eigendom is van de eigenaar van {host}. Betaal alleen als je de verkoper vertrouwt",
+  "Unverified shop site warning without host": "We hebben niet geverifieerd dat deze winkel van de site-eigenaar is. Betaal alleen als u de verkoper vertrouwt"
 }

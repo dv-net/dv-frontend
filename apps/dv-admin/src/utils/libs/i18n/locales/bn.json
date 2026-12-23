@@ -1042,5 +1042,7 @@
   "Word #{number}": "শব্দ #{number}",
   "Disconnect": "সংযোগ বিচ্ছিন্ন করুন",
   "Disconnect DV.net account": "DV.net অ্যাকাউন্ট সংযোগ বিচ্ছিন্ন করুন",
-  "This disconnects the DV.net account and keeps the merchant session": "এটি DV.net অ্যাকাউন্টটি সংযোগ বিচ্ছিন্ন করে এবং মার্চেন্ট সেশন বজায় রাখে"
+  "This disconnects the DV.net account and keeps the merchant session": "এটি DV.net অ্যাকাউন্টটি সংযোগ বিচ্ছিন্ন করে এবং মার্চেন্ট সেশন বজায় রাখে",
+  "Sending an AML refund email": "AML রিফান্ড ইমেল পাঠানো হচ্ছে",
+  "The payer receives this email when AML-blocked funds are waiting for a refund": "AML-অবরুদ্ধ তহবিল রিফান্ডের অপেক্ষায় থাকলে পরিশোধকারী এই ইমেলটি পান"
 }
