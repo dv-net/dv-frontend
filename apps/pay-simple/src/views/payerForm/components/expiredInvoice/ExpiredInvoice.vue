@@ -22,7 +22,7 @@
 		isPaid?: boolean;
 	}>();
 
-	const deadline = computed<string>(() => formatDeadline(expiresAt));
+	const deadline = computed(() => formatDeadline(expiresAt));
 
 	const goBack = () => {
 		if (returnUrl) window.location.href = returnUrl;
@@ -85,12 +85,9 @@
 		flex-direction: column;
 		align-items: center;
 		gap: 24px;
-		max-width: 480px;
-		margin: 0 auto;
-		padding: 16px 0 4px;
+		width: 100%;
 		@include mediamax(480) {
 			gap: 20px;
-			padding: 4px 0 0;
 		}
 		&__head {
 			display: flex;
@@ -126,14 +123,14 @@
 		&__title {
 			color: $main-title-color;
 			font-family: $font-family-main;
-			font-size: 22px;
+			font-size: 20px;
 			font-weight: 600;
 			line-height: 120%;
 			@include mediamax(768) {
-				font-size: 20px;
+				font-size: 18px;
 			}
 			@include mediamax(480) {
-				font-size: 18px;
+				font-size: 16px;
 			}
 		}
 		&__text {
