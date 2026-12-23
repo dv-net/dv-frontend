@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [1.1.24] - 2026-12-23
+
+- feat: show remaining transfers with a battery icon
+- feat: show pair icons and animate pair selection
+- feat: label the AML refund email setting
+- fix: use an absolute Vite base path
+- feat: warn payers when the shop site is unverified [DNS-496]
+- change: simplify the expired invoice screen
+
 ## [1.1.23] - 2026-12-22
 
 - change: show at most 8 decimal places for crypto amounts
