@@ -23,6 +23,7 @@
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
 	import { isValidUrl } from "@shared/utils/helpers/general.ts";
 	import {
+		AML_REFUND_EMAIL_SETTING,
 		DEPOSIT_AML_BLOCKED_EMAIL_SETTING,
 		STORE_SETTING_LABELS,
 		STORE_SETTING_TOOLTIPS
@@ -50,7 +51,8 @@
 	const storeSettingOrder = [
 		"user_crypto_receipt_email_notification",
 		"external_wallet_email_notification",
-		DEPOSIT_AML_BLOCKED_EMAIL_SETTING
+		DEPOSIT_AML_BLOCKED_EMAIL_SETTING,
+		AML_REFUND_EMAIL_SETTING
 	];
 
 	const orderedStoreSettings = computed(() =>
