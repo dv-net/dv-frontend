@@ -28,7 +28,7 @@ export default defineConfig(() => {
 			open: `/${appName}/`
 		},
 		root: appRoot,
-		base: appName,
+		base: `/${appName}/`,
 		css: {
 			preprocessorOptions: {
 				scss: {
