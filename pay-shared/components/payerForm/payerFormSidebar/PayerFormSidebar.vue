@@ -53,6 +53,7 @@
 
 <template>
 	<div v-if="isShowSidebar" class="sidebar">
+		<slot name="notice" />
 		<wrapper-block v-if="isShowDetails">
 			<div class="details">
 				<h2 class="details__title">{{ $t("Payment details") }}</h2>

@@ -23,7 +23,9 @@
 	import FormError from "@pay-shared/components/payerForm/formError/FormError.vue";
 	import ExpiredInvoice from "@pay-simple/views/payerForm/components/expiredInvoice/ExpiredInvoice.vue";
 	import InvoiceCountdownRow from "@pay-simple/views/payerForm/components/invoiceCountdown/InvoiceCountdownRow.vue";
+	import SiteUnverifiedNotice from "@pay-simple/views/payerForm/components/siteUnverifiedNotice/SiteUnverifiedNotice.vue";
 	import { parseFiatAmount } from "@pay-simple/utils/helpers/mapPaySimpleInvoice";
+	import { getSafeUrl } from "@shared/utils/helpers/url";
 
 	const {
 		currentStep,
@@ -50,6 +52,7 @@
 		stepMap,
 		filteredBlockchains,
 		invoiceUuid,
+		isSiteUnverified,
 		moneyCameAudioRef,
 		paymentFoundAudioRef
 	} = storeToRefs(usePayerFormStore());
@@ -79,6 +82,29 @@
 
 	/** The sidebar is hidden on payment stages, so the whole form fades when the layout changes */
 	const formLayout = computed<string>(() => (isPaymentStage(currentStep.value) ? "payment" : "select"));
+
+	const siteHost = computed<string>(() => {
+		const url = store.value?.site_url?.trim();
+		if (!url) return "";
+		const safe = getSafeUrl(url.includes("://") ? url : `https://${url}`);
+		if (!safe) return "";
+		try {
+			return new URL(safe).hostname;
+		} catch {
+			return "";
+		}
+	});
+	const showSiteUnverifiedNotice = computed<boolean>(
+		() => isSiteUnverified.value && !errorStore.value && currentStep.value !== PAYER_STEP.result
+	);
+	const showSiteUnverifiedInSidebar = computed<boolean>(
+		() => showSiteUnverifiedNotice.value && !isPaymentStage(currentStep.value)
+	);
+	const showSiteUnverifiedBanner = computed<boolean>(
+		() =>
+			showSiteUnverifiedNotice.value &&
+			(currentStep.value === PAYER_STEP.sendPayment || currentStep.value === PAYER_STEP.confirmation)
+	);
 
 	const startPolling = async () => {
 		if (!isPoolingProgress.value) {
@@ -221,6 +247,7 @@
 		v-model:payment-found-audio-ref="paymentFoundAudioRef"
 	/>
 	<div class="form">
+		<site-unverified-notice v-if="showSiteUnverifiedBanner" :host="siteHost" />
 		<payer-form-header :timeline="timeline" :current-step="currentStep" :step-map="stepMap" />
 		<step-transition :step="formLayout">
 			<div class="form__inner">
@@ -250,6 +277,9 @@
 					:amount="amountDue"
 					:fiat-currency="invoiceCurrency"
 				>
+					<template #notice>
+						<site-unverified-notice v-if="showSiteUnverifiedInSidebar" compact :host="siteHost" />
+					</template>
 					<template #rows>
 						<invoice-countdown-row
 							v-if="isShowExpiryTimer && invoice?.expires_at"

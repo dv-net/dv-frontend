@@ -57,6 +57,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const rates = ref<Record<string, string> | null>(null);
 	const store = ref<IPayerStoreResponse | null>(null);
 	const invoice = ref<IPaySimpleInvoice | null>(null);
+	const siteVerified = ref<boolean | null>(null);
 	const addresses = ref<IPayerAddressResponse[]>([]);
 	const arrayCurrencyIds = ref<string[]>([]);
 	const transactionsConfirmed = ref<IWalletTransactionResponse[]>([]);
@@ -116,6 +117,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 	const returnUrl = computed<string | null>(
 		() => getSafeUrl(invoice.value?.failure_redirect_url) || getSafeUrl(store.value?.site_url)
 	);
+	const isSiteUnverified = computed<boolean>(() => siteVerified.value === false);
 
 	const isTransactionFound = computed<boolean>(
 		() =>
@@ -190,6 +192,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 				throw new Error("Invoice host is not allowed");
 			}
 			applyPayerData(mapPaySimpleInvoiceToPayerResponse(data), data.invoice);
+			siteVerified.value = data.shop.site_verified ?? null;
 			if (isInvoiceClosedStatus(data.invoice.status)) finishAsClosed(data.invoice.status);
 			return data.invoice;
 		} catch (error: any) {
@@ -272,6 +275,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 				return false;
 			}
 			rateLock.value = pickRateLock(data.invoice);
+			siteVerified.value = data.shop.site_verified ?? null;
 			if (data.wallets.length) rates.value = mapPaySimpleInvoiceToPayerResponse(data).rates;
 			if (invoice.value) {
 				const { locked_currency, locked_amount, locked_rate, locked_until, locked_at } = data.invoice;
@@ -608,6 +612,7 @@ export const usePayerFormStore = defineStore("payerForm", () => {
 		invoiceUuid,
 		invoice,
 		invoiceCurrency,
+		isSiteUnverified,
 		isStaticInvoice,
 		isPartiallyPaid,
 		paidAmount,
