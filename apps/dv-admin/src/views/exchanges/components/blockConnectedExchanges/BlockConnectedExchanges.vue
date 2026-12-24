@@ -7,15 +7,25 @@
 	import { UiIcon } from "@dv.net/ui-kit/dist";
 	import { getDeclensionWallets } from "@dv-admin/utils/helpers/declensions";
 	import { exchangeLogoSmall } from "@dv-admin/utils/constants/exchange";
-	import { ref } from "vue";
-	import ChangeExchangeModal from "@dv-admin/views/exchanges/components/blockConnectedExchanges/components/ChangeExchangeModal.vue";
 	import { formatDate } from "@dv-admin/utils/helpers/dateParse.ts";
 
-	const { connectedExchanges, withdrawalRules, depositAddresses } = storeToRefs(useWithdrawalStore());
+	const withdrawalStore = useWithdrawalStore();
+	const { connectedExchanges, withdrawalRules, depositAddresses, isShowBannerSuccessToggleExchange } =
+		storeToRefs(withdrawalStore);
+	const { postSetExchange } = withdrawalStore;
 	const { exchangeList } = storeToRefs(useExchangeSettingsStore());
 	const router = useRouter();
 
-	const isOpenModal = ref(false);
+	const handleSetExchange = async (value: string | number) => {
+		const slug = String(value);
+		if (!slug || slug === exchangeList.value?.current_exchange) return;
+		try {
+			await postSetExchange(slug);
+			isShowBannerSuccessToggleExchange.value = true;
+		} catch (error) {
+			console.error(error);
+		}
+	};
 
 	const getCountUseWallets = (): number => {
 		if (!exchangeList.value?.current_exchange) return 0;
@@ -39,8 +49,8 @@
 		<div class="connect__exchanges">
 			<ui-radio-group
 				class="connect__list"
-				v-model="exchangeList!.current_exchange as string"
-				@update:model-value="isOpenModal = true"
+				:model-value="exchangeList?.current_exchange ?? ''"
+				@update:model-value="handleSetExchange"
 			>
 				<div
 					v-for="item in connectedExchanges"
@@ -86,8 +96,6 @@
 				</div>
 			</ui-radio-group>
 		</div>
-
-		<change-exchange-modal v-model:is-open-modal="isOpenModal" />
 	</div>
 </template>
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { computed, ref } from "vue";
+	import { computed, ref, watch } from "vue";
 	import { useI18n } from "vue-i18n";
 	import { UiButton, UiForm, UiFormItem, UiIcon, UiInput, UiSelect, UiSkeleton, UiTooltip } from "@dv.net/ui-kit";
 	import type { UiFormRules } from "@dv.net/ui-kit/dist/components/UiForm/types";
@@ -21,7 +21,7 @@
 	const INVALID_PROXY_MESSAGE =
 		"invalid proxy url: expected scheme://[user:password@]host:port with scheme http, https, socks5 or socks5h";
 
-	const { slug } = defineProps<{ slug: ExchangeSlugType }>();
+	const { slug, disabled = false } = defineProps<{ slug: ExchangeSlugType; disabled?: boolean }>();
 
 	const { t } = useI18n();
 
@@ -138,11 +138,20 @@
 	};
 
 	const toggle = async () => {
+		if (disabled) return;
 		isOpen.value = !isOpen.value;
 		if (isOpen.value) await load();
 	};
 
+	watch(
+		() => disabled,
+		(isDisabled) => {
+			if (isDisabled) isOpen.value = false;
+		}
+	);
+
 	const save = async (): Promise<boolean> => {
+		if (disabled) return true;
 		if (isSaving.value) return false;
 		if (!isDirty.value) return true;
 		if (formRef.value?.validate() !== true) {
@@ -173,8 +182,14 @@
 </script>
 
 <template>
-	<div class="advanced" :class="{ 'is-open': isOpen }">
-		<button type="button" class="advanced__toggle" :aria-expanded="isOpen" @click="toggle">
+	<div class="advanced" :class="{ 'is-open': isOpen, 'is-disabled': disabled }">
+		<button
+			type="button"
+			class="advanced__toggle"
+			:aria-expanded="isOpen"
+			:disabled="disabled"
+			@click="toggle"
+		>
 			<span class="advanced__toggle-text">
 				<span class="advanced__title">{{ $t("Advanced settings") }}</span>
 				<span class="advanced__subtitle">{{ $t("Proxy or VPN for this exchange") }}</span>
@@ -295,6 +310,16 @@
 			&:focus-visible {
 				outline: 2px solid $blue;
 				outline-offset: -2px;
+			}
+			&:disabled {
+				cursor: not-allowed;
+			}
+		}
+		&.is-disabled {
+			opacity: 0.56;
+			.advanced__chevron {
+				background: $grey;
+				color: $secondary;
 			}
 		}
 		&__toggle-text {

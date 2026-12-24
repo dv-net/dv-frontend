@@ -77,7 +77,7 @@ export const animatePair = async (
 	// Take a snapshot before Vue updates or recycles a source row.
 	const start = adding
 		? visibleBounds(mark, ".select-pairs__list")
-		: visibleBounds(selected(pair)?.querySelector("b"), ".auto-pairs__list");
+		: visibleBounds(selected(pair)?.querySelector("[data-selected-icon]"), ".auto-pairs__list");
 	await nextTick();
 	if (!container.isConnected) return;
 	const row = selected(pair);
@@ -88,7 +88,7 @@ export const animatePair = async (
 	if (!container.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 	const end = adding
-		? visibleBounds(row?.querySelector("b"), ".auto-pairs__list")
+		? visibleBounds(row?.querySelector("[data-selected-icon]"), ".auto-pairs__list")
 		: visibleBounds(mark, ".select-pairs__list");
 	if (icon && start && end && available?.dataset.available === pair) {
 		flyCoin(container, icon, start, end);

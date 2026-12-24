@@ -1,9 +1,7 @@
 <script setup lang="ts">
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
-	import { UiButton, UiIcon, UiRadio, UiRadioGroup, UiSelect, UiSkeleton } from "@dv.net/ui-kit";
+	import { UiButton, UiIcon, UiSkeleton } from "@dv.net/ui-kit";
 	import { computed, onMounted, ref } from "vue";
-	import GlobalInput from "@dv-admin/components/ui/globalInput/GlobalInput.vue";
-	import type { IUiSelectOptions } from "@dv-admin/utils/types/general";
 	import { UiInput } from "@dv.net/ui-kit/dist";
 	import { storeToRefs } from "pinia";
 	import { useAutoExchangeStore } from "@dv-admin/stores/withdrawal/autoExchange";
@@ -19,18 +17,15 @@
 	import ExchangeCurrencyIcon from "./ExchangeCurrencyIcon.vue";
 	import { animatePair, cycleThroughPair } from "./pairMotion";
 
-	const { exchangePairs, exchangeUserPairs, isLoading, isLoadingPutExchangePairs } =
-		storeToRefs(useAutoExchangeStore());
-	const { putExchangePairs, getAllExchangePairs } = useAutoExchangeStore();
+	const autoExchangeStore = useAutoExchangeStore();
+	const { exchangePairs, exchangeUserPairs, isLoading, isLoadingPutExchangePairs } = storeToRefs(autoExchangeStore);
+	const { putExchangePairs, getAllExchangePairs } = autoExchangeStore;
 	const route = useRoute();
 	const router = useRouter();
 
 	const slug = route.params.slug as string;
 	const isShowWarning = ref<boolean>(false);
-	const currentBlockCurrency = ref<string>("usdt");
-	const currentBlock = ref<string>("2");
 	const searchPairs = ref<string>("");
-	const options: IUiSelectOptions[] = [{ value: "usdt", label: "USDT" }];
 	const pairsContainer = ref<HTMLElement | null>(null);
 	const selectedPairs = computed(() => new Set(exchangeUserPairs.value));
 	const pendingCycles = ref<string[][]>([]);
@@ -95,118 +90,95 @@
 
 		<block-balances-exchange :slug="slug" />
 
-		<ui-radio-group class="page__blocks" v-model="currentBlock">
-			<block-section class="section w-full" :class="{ 'section--inactive': currentBlock !== '1' }">
-				<div class="section__top">
-					<ui-radio value="1" />
-					<h2 class="global-title-h3">{{ $t("Automatically convert all income into one selected currency") }}</h2>
-				</div>
-				<p class="section__text">
-					{{
-						$t(
-							'All incoming cryptocurrency will be automatically converted into the currency you choose. In addition, on the "Auto Withdrawal" tab, you can set up automatic sending of funds from the crypto exchange to your cold wallet'
-						)
-					}}.
-				</p>
-				<block-section mode="grey-border">
-					<global-input title="Select which currency to convert all receipts into">
-						<ui-select v-model="currentBlockCurrency" :options="options" size="lg" />
-					</global-input>
-				</block-section>
-			</block-section>
+		<block-section class="section w-full">
+			<h2 class="global-title-h3">{{ $t("Select the pairs you want to convert") }}</h2>
+			<p class="section__text">
+				{{
+					$t(
+						"The exchange will be carried out only for the selected currency pairs and in the specified direction. If a pair is not selected, the currency will remain on the exchange unchanged"
+					)
+				}}.
+			</p>
+			<div ref="pairsContainer" class="section__blocks">
+				<block-section class="select-pairs" mode="grey-border" padding="lg">
+					<h3 class="select-pairs__title">{{ $t("Select the currency pairs you want to convert") }}</h3>
+					<div class="select-pairs__inner">
+						<ui-input v-model="searchPairs" :placeholder="$t('Search')">
+							<template #prepend>
+								<ui-icon type="400" size="sm" name="search" />
+							</template>
+						</ui-input>
 
-			<block-section class="section w-full" :class="{ 'section--inactive': currentBlock !== '2' }">
-				<div class="section__top">
-					<ui-radio value="2" />
-					<h2 class="global-title-h3">{{ $t("Select the pairs you want to convert") }}</h2>
-				</div>
-				<p class="section__text">
-					{{
-						$t(
-							"The exchange will be carried out only for the selected currency pairs and in the specified direction. If a pair is not selected, the currency will remain on the exchange unchanged"
-						)
-					}}.
-				</p>
-				<div ref="pairsContainer" class="section__blocks">
-					<block-section class="select-pairs" mode="grey-border" padding="lg">
-						<h3 class="select-pairs__title">{{ $t("Select the currency pairs you want to convert") }}</h3>
-						<div class="select-pairs__inner">
-							<ui-input v-model="searchPairs" :placeholder="$t('Search')">
-								<template #prepend>
-									<ui-icon type="400" size="sm" name="search" />
-								</template>
-							</ui-input>
+						<ui-skeleton v-if="isLoading" :rows="5" :row-height="34" :item-border-radius="8" :rows-gap="8" />
 
-							<ui-skeleton v-if="isLoading" :rows="5" :row-height="34" :item-border-radius="8" :rows-gap="8" />
-
-							<div v-else>
-								<recycle-scroller
-									v-if="filteredExchangePairs.length"
-									class="select-pairs__list"
-									:items="filteredExchangePairs"
-									:item-size="42"
-									key-field="display_name"
-									v-slot="{ item }"
-								>
-									<button
-										type="button"
-										class="select-pairs__item"
-										:data-available="item.display_name"
-										:aria-pressed="selectedPairs.has(item.display_name)"
-										:disabled="selectedPairs.has(item.display_name) || currentBlock !== '2'"
-										:aria-label="$t('Convert all {base} to {quote}', getOnlyPair(item.display_name))"
-										@click="handleAddPairs(item.display_name)"
-									>
-										<exchange-currency-icon data-pair-icon :symbol="getOnlyPair(item.display_name).base" />
-										{{ getOnlyPair(item.display_name).base }}
-										<span class="select-pairs__direction" aria-hidden="true">→</span>
-										{{ getOnlyPair(item.display_name).quote }}
-										<span class="select-pairs__item-button" aria-hidden="true" />
-									</button>
-								</recycle-scroller>
-								<not-found-message v-else size="sm" />
-							</div>
-						</div>
-					</block-section>
-					<block-section class="auto-pairs" mode="grey-border" padding="lg">
-						<div class="auto-pairs__header">
-							<h3 class="auto-pairs__title">{{ $t("Auto-exchange pairs") }}</h3>
-							<button
-								v-if="closingPair"
-								type="button"
-								class="auto-pairs__undo"
-								:disabled="currentBlock !== '2'"
-								@click="handleDeletePair(closingPair)"
+						<div v-else>
+							<recycle-scroller
+								v-if="filteredExchangePairs.length"
+								class="select-pairs__list"
+								:items="filteredExchangePairs"
+								:item-size="42"
+								key-field="display_name"
+								v-slot="{ item }"
 							>
-								{{ $t("Cancel.verb") }} {{ closingPair }}
-							</button>
-						</div>
-						<transition-group name="pair" tag="ul" class="auto-pairs__list">
-							<li
-								v-for="item in exchangeUserPairs"
-								:key="item"
-								:data-selected="item"
-								class="auto-pairs__item"
-								:class="{ 'auto-pairs__item--cycle': highlightedCycle.includes(item) }"
-							>
-								<b>{{ getOnlyPair(item).base }}</b>
-								<span class="auto-pairs__arrow" aria-hidden="true" />
-								<b>{{ getOnlyPair(item).quote }}</b>
 								<button
 									type="button"
-									class="auto-pairs__item-close"
-									:disabled="currentBlock !== '2'"
-									:aria-label="$t('Delete') + ' ' + item"
-									@click="handleDeletePair(item)"
+									class="select-pairs__item"
+									:data-available="item.display_name"
+									:aria-pressed="selectedPairs.has(item.display_name)"
+									:disabled="selectedPairs.has(item.display_name)"
+									:aria-label="$t('Convert all {base} to {quote}', getOnlyPair(item.display_name))"
+									@click="handleAddPairs(item.display_name)"
 								>
-									<ui-icon type="400" name="close" size="sm" color="currentColor" />
+									<exchange-currency-icon data-pair-icon :symbol="getOnlyPair(item.display_name).base" />
+									{{ getOnlyPair(item.display_name).base }}
+									<span class="select-pairs__direction" aria-hidden="true">→</span>
+									<exchange-currency-icon :symbol="getOnlyPair(item.display_name).quote" />
+									{{ getOnlyPair(item.display_name).quote }}
+									<span class="select-pairs__item-button" aria-hidden="true" />
 								</button>
-							</li>
-						</transition-group>
-					</block-section>
-				</div>
-			</block-section>
-		</ui-radio-group>
+							</recycle-scroller>
+							<not-found-message v-else size="sm" />
+						</div>
+					</div>
+				</block-section>
+				<block-section class="auto-pairs" mode="grey-border" padding="lg">
+					<div class="auto-pairs__header">
+						<h3 class="auto-pairs__title">{{ $t("Auto-exchange pairs") }}</h3>
+						<button
+							v-if="closingPair"
+							type="button"
+							class="auto-pairs__undo"
+							@click="handleDeletePair(closingPair)"
+						>
+							{{ $t("Cancel.verb") }} {{ closingPair }}
+						</button>
+					</div>
+					<transition-group name="pair" tag="ul" class="auto-pairs__list">
+						<li
+							v-for="item in exchangeUserPairs"
+							:key="item"
+							:data-selected="item"
+							class="auto-pairs__item"
+							:class="{ 'auto-pairs__item--cycle': highlightedCycle.includes(item) }"
+						>
+							<exchange-currency-icon data-selected-icon :symbol="getOnlyPair(item).base" />
+							<b>{{ getOnlyPair(item).base }}</b>
+							<span class="auto-pairs__arrow" aria-hidden="true" />
+							<exchange-currency-icon :symbol="getOnlyPair(item).quote" />
+							<b>{{ getOnlyPair(item).quote }}</b>
+							<button
+								type="button"
+								class="auto-pairs__item-close"
+								:aria-label="$t('Delete') + ' ' + item"
+								@click="handleDeletePair(item)"
+							>
+								<ui-icon type="400" name="close" size="sm" color="currentColor" />
+							</button>
+						</li>
+					</transition-group>
+				</block-section>
+			</div>
+		</block-section>
 
 		<banner-attention
 			:text="$t('Attention! An exchange cycle was detected in the selected pairs. Remove duplicate or circular links')"
@@ -238,28 +210,11 @@
 			align-items: center;
 			gap: 8px;
 		}
-
-		&__blocks {
-			display: flex;
-			flex-direction: column;
-			gap: 24px;
-		}
 	}
 
 	.section {
 		display: flex;
 		flex-direction: column;
-
-		&--inactive {
-			opacity: 0.6;
-			pointer-events: none;
-		}
-
-		&__top {
-			display: flex;
-			align-items: center;
-			gap: 16px;
-		}
 
 		&__text {
 			color: $secondary;
@@ -413,9 +368,9 @@
 				display: flex;
 				flex-shrink: 0;
 				min-height: 34px;
-				padding-left: 12px;
+				padding-left: 8px;
 				align-items: center;
-				gap: 10px;
+				gap: 8px;
 				border: 1px solid currentColor;
 				border-radius: 4px;
 				color: $blue;

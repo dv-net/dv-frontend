@@ -7,7 +7,8 @@ import {
 	deleteApiExchangeKeys,
 	postApiExchangeToggleSwaps,
 	postApiExchangeToggleWithdrawals,
-	postApiExchangeTest
+	postApiExchangeTest,
+	getApiExchangeConnectionChecks
 } from "@dv-admin/utils/services/exchangeSettings";
 import { useNotifications } from "@shared/utils/composables/useNotifications";
 import type {
@@ -25,6 +26,7 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 	const isLoading = ref<boolean>(false);
 	const isLoadingDeleteKeys = ref<boolean>(false);
 	const isLoadingUpdateKeys = ref<boolean>(false);
+	const isLoadingTestKeys = ref<boolean>(false);
 	const isLoadingExchangeToggle = ref<Record<string, boolean>>({});
 	const isShowBannerSuccess = ref<boolean>(false);
 	const exchangeList = ref<IExchangeListResponse | null>(null);
@@ -55,6 +57,45 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 		}
 	};
 
+	const getExchangeKeys = (slug: string) => {
+		return exchangeList.value?.exchanges.find((item) => item.slug === slug)?.keys ?? [];
+	};
+
+	const buildExchangeTestRequest = (slug: string): IExchangeTestRequest | null => {
+		const keys = getExchangeKeys(slug);
+		if (!keys.length || !keys.every((item) => item.valueEnteredUser)) return null;
+		const accessKey = keys.find((item) => item.name === "access_key");
+		const apiKey = keys.find((item) => item.name === "api_key");
+		const secret = keys.find((item) => item.name === "secret_key");
+		const passphrase = keys.find((item) => item.name === "pass_phrase");
+		const key = accessKey?.valueEnteredUser || apiKey?.valueEnteredUser;
+		return {
+			slug,
+			credentials: {
+				...(key ? { key } : {}),
+				...(secret?.valueEnteredUser ? { secret: secret.valueEnteredUser } : {}),
+				...(passphrase?.valueEnteredUser ? { passphrase: passphrase.valueEnteredUser } : {})
+			}
+		};
+	};
+
+	const testExchangeConnection = async (slug: string) => {
+		try {
+			isLoadingTestKeys.value = true;
+			const body = buildExchangeTestRequest(slug);
+			if (body) {
+				await postApiExchangeTest(body);
+			} else {
+				await getApiExchangeConnectionChecks(slug);
+			}
+			notify(t("Connection successful"), "success");
+		} catch (error: any) {
+			throw error;
+		} finally {
+			isLoadingTestKeys.value = false;
+		}
+	};
+
 	const postExchangeKeyUpdates = async (slug: string, message: string) => {
 		try {
 			if (!exchangeList.value || !exchangeList.value?.exchanges?.length) return;
@@ -64,30 +105,13 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 			exchangeList.value.exchanges[findIndex].keys = exchangeList.value.exchanges[findIndex].keys.map((item) => {
 				return { ...item, value: item.value || null, valueEnteredUser: item.valueEnteredUser || null };
 			});
-			const accessKey = exchangeList.value.exchanges[findIndex].keys.find((item) => item.name === "access_key");
-			const apiKey = exchangeList.value.exchanges[findIndex].keys.find((item) => item.name === "api_key");
-			const secret = exchangeList.value.exchanges[findIndex].keys.find((item) => item.name === "secret_key");
-			const passphrase = exchangeList.value.exchanges[findIndex].keys.find((item) => item.name === "pass_phrase");
-			const key = accessKey?.valueEnteredUser || apiKey?.valueEnteredUser;
-			const body: IExchangeTestRequest = {
-				slug,
-				credentials: {
-					...(key ? { key } : {}),
-					...(secret?.valueEnteredUser ? { secret: secret.valueEnteredUser } : {}),
-					...(passphrase?.valueEnteredUser ? { passphrase: passphrase.valueEnteredUser } : {})
-				}
-			};
-			// Check keys before connection
-			await postApiExchangeTest(body);
 			await postApiExchangeKeyUpdates(exchangeList.value.exchanges[findIndex].slug, {
 				keys: exchangeList.value.exchanges[findIndex].keys.map((item) => {
 					return { ...item, value: item.valueEnteredUser };
 				})
 			});
-			await Promise.all([
-				useWithdrawalStore().getConnectedExchanges(),
-				getExchangeDepositUpdate(exchangeList.value.exchanges[findIndex].slug)
-			]);
+			await getExchangeList();
+			await Promise.all([useWithdrawalStore().getConnectedExchanges(), getExchangeDepositUpdate(slug)]);
 			isShowBannerSuccess.value = true;
 			notify(message, "success");
 		} catch (error: any) {
@@ -102,7 +126,6 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 			isLoadingDeleteKeys.value = true;
 			await deleteApiExchangeKeys(slug);
 			await useWithdrawalStore().getConnectedExchanges();
-			notify(t("Crypto exchange keys deleted"), "success");
 		} catch (error: any) {
 			throw error;
 		} finally {
@@ -144,6 +167,7 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 		isLoading,
 		isLoadingUpdateKeys,
 		isLoadingDeleteKeys,
+		isLoadingTestKeys,
 		isLoadingExchangeToggle,
 		exchangeList,
 		isShowBannerSuccess,
@@ -152,6 +176,7 @@ export const useExchangeSettingsStore = defineStore("exchangeSettings", () => {
 		deleteExchangeKeys,
 		getExchangeList,
 		postExchangeKeyUpdates,
+		testExchangeConnection,
 		resetExchangeSettings,
 		postExchangeToggle
 	};

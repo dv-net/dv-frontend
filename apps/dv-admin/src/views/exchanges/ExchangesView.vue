@@ -86,7 +86,7 @@
 			</list-info-item>
 			<banner-info
 				:is-show="isShowBannerSuccessToggleExchange"
-				:text="$t('We have switched the active crypto exchange to “{exchange}”. Auto-exchange and auto-withdrawal will now work through it. To withdraw funds to this crypto exchange, add its wallets to the withdrawal rules or let us set this up automatically', { exchange: exchangeList?.current_exchange })"
+				:text="$t('Active exchange switched banner', { exchange: exchangeList?.current_exchange })"
 			/>
 			<list-info-item :setting="exchanges[1]">
 				<template #text>
