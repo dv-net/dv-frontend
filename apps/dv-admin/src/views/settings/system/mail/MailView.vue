@@ -1,31 +1,49 @@
 <script setup lang="ts">
 	import Breadcrumbs from "@dv-admin/components/ui/breadcrumbs/Breadcrumbs.vue";
 	import { ROOT_SETTING_LABELS, ROOT_SETTING_MAIL_DESCRIPTIONS } from "@dv-admin/utils/constants/settings";
-	import { UiButton, UiRadio, UiRadioGroup } from "@dv.net/ui-kit";
+	import { UiButton, UiLink, UiRadio, UiRadioGroup } from "@dv.net/ui-kit";
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import RowSettingItem from "@dv-admin/views/settings/system/components/rowSettingItem/RowSettingItem.vue";
 	import { useNotifications } from "@shared/utils/composables/useNotifications";
 	import { useI18n } from "vue-i18n";
 	import { storeToRefs } from "pinia";
 	import { useSystemSettingsStore } from "@dv-admin/stores/systemSettings";
-	import { onMounted, ref } from "vue";
+	import { computed, onMounted, ref } from "vue";
 	import { useAuthStore } from "@dv-admin/stores/auth";
 	import { postApiNotificationsTest } from "@dv-admin/utils/services/general";
 
 	const { notify } = useNotifications();
 	const { t } = useI18n();
-	const { rootSettings, rootGroupSettings } = storeToRefs(useSystemSettingsStore());
-	const { getRootSettings, postRootSetting } = useSystemSettingsStore();
-	const { user } = storeToRefs(useAuthStore());
+	const systemSettingsStore = useSystemSettingsStore();
+	const { rootSettings, rootGroupSettings } = storeToRefs(systemSettingsStore);
+	const { getRootSettings, postRootSetting } = systemSettingsStore;
+	const authStore = useAuthStore();
+	const { user, ownerData } = storeToRefs(authStore);
+	const { getOwnerData } = authStore;
 
 	const isLoading = ref<boolean>(false);
 	const isLoadingNotificationsTest = ref<boolean>(false);
 	const indexNotificationSender = ref<number>(-1);
 
+	const isCloudAccountLinked = computed<boolean>(() => ownerData.value?.is_authorized === true);
+	const notificationSender = computed(() =>
+		indexNotificationSender.value === -1 ? null : rootGroupSettings.value.general[indexNotificationSender.value]
+	);
+	const isDvNetSender = computed<boolean>(() => notificationSender.value?.value === "dv_net");
+	const isInternalSender = computed<boolean>(() => notificationSender.value?.value === "internal");
+	const showCloudAccountHint = computed<boolean>(
+		() => Boolean(ownerData.value) && !isCloudAccountLinked.value && isDvNetSender.value
+	);
+
 	const handleChangeSettings = async () => {
 		try {
+			if (!notificationSender.value) return;
+			if (isDvNetSender.value && !isCloudAccountLinked.value) {
+				notify(t("cloud account is not linked"));
+				return;
+			}
 			isLoading.value = true;
-			if (rootGroupSettings.value.general[indexNotificationSender.value].value === "dv_net") {
+			if (isDvNetSender.value) {
 				await postRootSetting("notification_sender", false);
 			} else {
 				const promises = rootGroupSettings.value.mailer
@@ -48,12 +66,7 @@
 
 	const postNotificationsTest = async (recipient: string) => {
 		try {
-			if (
-				!user.value ||
-				indexNotificationSender.value === -1 ||
-				rootGroupSettings.value.general[indexNotificationSender.value].value !== "internal"
-			)
-				return;
+			if (!user.value || !isInternalSender.value) return;
 			const mailerAddress = rootGroupSettings.value.mailer.find((item) => item.name === "mailer_address");
 			const mailerSender = rootGroupSettings.value.mailer.find((item) => item.name === "mailer_sender");
 			const mailerState = rootGroupSettings.value.mailer.find((item) => item.name === "mailer_state");
@@ -74,6 +87,9 @@
 	};
 
 	onMounted(async () => {
+		if (!ownerData.value) {
+			await getOwnerData().catch(console.error);
+		}
 		if (!rootSettings.value.length) {
 			await getRootSettings();
 		}
@@ -87,11 +103,11 @@
 	<div class="page">
 		<breadcrumbs :back-route-title="$t('System settings')" back-name-route="settings-system" />
 		<h1 class="global-title-h2 mt-24 mb-32">{{ $t("Email settings") }}</h1>
-		<block-section v-if="rootGroupSettings.mailer.length && indexNotificationSender !== -1" class="notifications">
+		<block-section v-if="rootGroupSettings.mailer.length && notificationSender" class="notifications">
 			<h2 class="global-title-h3">{{ $t("Notifications") }}</h2>
-			<ui-radio-group v-model="rootGroupSettings.general[indexNotificationSender].value" class="notifications__inner">
+			<ui-radio-group v-model="notificationSender.value" class="notifications__inner">
 				<div class="notifications__item">
-					<ui-radio value="dv_net">
+					<ui-radio value="dv_net" :disabled="!isCloudAccountLinked">
 						<span>{{ $t("Send via") }} dv.net</span>
 					</ui-radio>
 				</div>
@@ -101,7 +117,11 @@
 					</ui-radio>
 				</div>
 			</ui-radio-group>
-			<div v-show="rootGroupSettings.general[indexNotificationSender].value === 'internal'" class="notifications__rows">
+			<div v-if="showCloudAccountHint" class="notifications__hint">
+				<span>{{ $t("Sending via dv.net requires a linked DV.net account") }}</span>
+				<ui-link :to="{ name: 'cloud-account' }">{{ $t("Link id.dv.net account") }}</ui-link>
+			</div>
+			<div v-show="isInternalSender" class="notifications__rows">
 				<row-setting-item
 					v-for="item in rootGroupSettings.mailer"
 					:key="item.name"
@@ -116,18 +136,24 @@
 			</div>
 		</block-section>
 		<div class="flex flex-y-center flex-x-between">
-			<ui-button mode="neutral" class="mt-24" size="xl" @click="handleChangeSettings" :loading="isLoading">
+			<ui-button
+				mode="neutral"
+				class="mt-24"
+				size="xl"
+				left-icon-name="check-circle"
+				left-icon-type="400"
+				:loading="isLoading"
+				@click="handleChangeSettings"
+			>
 				{{ $t("Save") }}
 			</ui-button>
 			<ui-button
-				v-if="
-					user &&
-					indexNotificationSender !== -1 &&
-					rootGroupSettings.general[indexNotificationSender].value === 'internal'
-				"
+				v-if="user && isInternalSender"
 				type="secondary"
 				class="mt-24"
 				size="xl"
+				left-icon-name="send"
+				left-icon-type="400"
 				:loading="isLoadingNotificationsTest"
 				@click="postNotificationsTest(user.email)"
 			>
@@ -160,6 +186,16 @@
 					padding-right: 32px;
 					border-right: 1px solid $grey-light;
 				}
+			}
+			&__hint {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 8px;
+				margin: -8px 0 24px;
+				color: $secondary;
+				font-size: 14px;
+				line-height: 20px;
 			}
 			&__rows {
 				display: flex;
