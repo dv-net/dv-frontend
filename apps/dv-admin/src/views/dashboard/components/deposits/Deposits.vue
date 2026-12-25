@@ -97,11 +97,11 @@
 			<template #expande="{ row }">
 				<div class="expande">
 					<div
-						v-for="item in row.allDetailsByCurrency"
+						v-for="(item, index) in row.allDetailsByCurrency"
 						:key="item.currency"
 						class="expande__item"
 						:class="{ 'expande__item--highlight': item.percentage > 50 }"
-						:style="{ '--percentage-width': item.percentage + '%' }"
+						:style="{ '--percentage-width': item.percentage + '%', '--fill-index': index }"
 					>
 						<div class="top">
 							<span class="top__percent"> {{ item.percentage }}% </span>
@@ -222,6 +222,11 @@
 							),
 							linear-gradient(90deg, rgba(210, 238, 210, 0.7) 0%, #d2eed2 100%);
 						background-blend-mode: overlay, normal, normal, overlay, normal;
+						transform-origin: left;
+						@media (prefers-reduced-motion: no-preference) {
+							animation: deposit-bar-fill 0.9s cubic-bezier(0.22, 1, 0.36, 1)
+								calc(min(var(--fill-index), 8) * 70ms + 80ms) backwards;
+						}
 					}
 					&--highlight {
 						background: rgba(31, 150, 73, 0.04);
@@ -273,6 +278,11 @@
 					}
 				}
 			}
+		}
+	}
+	@keyframes deposit-bar-fill {
+		from {
+			transform: scaleX(0);
 		}
 	}
 </style>
