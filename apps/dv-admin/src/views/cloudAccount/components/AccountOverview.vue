@@ -34,7 +34,7 @@
 					<span class="account__id-value" :title="ownerData.owner_id">
 						{{ truncateHash(ownerData.owner_id, 8, 6) }}
 					</span>
-					<ui-copy-text :copied-text="ownerData.owner_id" color-icon="#6b6d80" size-icon="sm" />
+					<ui-copy-text :copied-text="ownerData.owner_id" color-icon="#A4A5B1" size-icon="sm" />
 				</div>
 			</div>
 		</div>
@@ -130,7 +130,6 @@
 		&__id-value {
 			overflow: hidden;
 			color: $black;
-			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 			font-size: 14px;
 			line-height: 20px;
 			text-overflow: ellipsis;

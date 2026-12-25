@@ -3,7 +3,7 @@
 	import { onMounted, ref } from "vue";
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import BlockchainIcon from "@shared/components/ui/blockchainIcon/BlockchainIcon.vue";
-	import { changeChainBsc, getCurrentBlockchain, getCurrentCoin, truncateHash } from "@shared/utils/helpers/general";
+	import { changeChainBsc, getCurrentBlockchain, getCurrentCoin } from "@shared/utils/helpers/general";
 	import type { BlockchainType } from "@shared/utils/types/blockchain";
 	import { getApiErrorMessage } from "@dv-admin/utils/libs/axios";
 	import { getApiTopUpAddresses } from "@dv-admin/utils/services/auth";
@@ -61,8 +61,8 @@
 						<span class="address__coin-network">{{ getNetworkLabel(item) }}</span>
 					</div>
 				</div>
-				<span class="address__value" :title="item.address">{{ truncateHash(item.address, 10, 8) }}</span>
-				<ui-copy-text class="address__copy" :copied-text="item.address" color-icon="#6b6d80" size-icon="md" />
+				<span class="address__value" :title="item.address">{{ item.address }}</span>
+				<ui-copy-text class="address__copy" :copied-text="item.address" color-icon="#A4A5B1" size-icon="md" />
 			</li>
 		</ul>
 	</block-section>
@@ -156,13 +156,10 @@
 			flex-grow: 1;
 			min-width: 0;
 			padding: 0 12px;
-			overflow: hidden;
 			color: $black;
-			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-			font-size: 13px;
-			line-height: 18px;
-			text-overflow: ellipsis;
-			white-space: nowrap;
+			font-size: 14px;
+			line-height: 20px;
+			overflow-wrap: anywhere;
 		}
 
 		&__copy {
