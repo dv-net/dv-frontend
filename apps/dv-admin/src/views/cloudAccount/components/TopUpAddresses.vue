@@ -21,8 +21,7 @@
 			addresses.value = Array.isArray(data) ? data : [];
 		} catch (error: any) {
 			addresses.value = [];
-			// 404 means no addresses have been issued for the owner yet
-			if (error?.response?.status !== 404) errorMessage.value = getApiErrorMessage(error);
+			errorMessage.value = getApiErrorMessage(error);
 		} finally {
 			isLoading.value = false;
 		}
