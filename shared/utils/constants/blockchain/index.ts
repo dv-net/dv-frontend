@@ -10,7 +10,8 @@ export const blockchainCurrencyId: Record<string, BlockchainType> = {
 	litecoin: "LTC.Litecoin",
 	tron: "TRX.Tron",
 	dogecoin: "DOGE.Dogecoin",
-	arbitrum: "ARB.Arbitrum"
+	arbitrum: "ARB.Arbitrum",
+	ton: "GRAM.Ton"
 };
 
 export const DEFAULT_CURRENCY_CONFIRMATION: number = 20;
@@ -67,7 +68,9 @@ export const DEFAULT_CURRENCIES_INFO: Record<
 	"TRX.Tron": { precision: 6, depositTime: 2, confirmations: 19 },
 	"USD1.Tron": { precision: 8, depositTime: 2, confirmations: 19 },
 	"USDD.Tron": { precision: 8, depositTime: 2, confirmations: 19 },
-	"USDT.Tron": { precision: 6, depositTime: 2, confirmations: 19 }
+	"USDT.Tron": { precision: 6, depositTime: 2, confirmations: 19 },
+	"GRAM.Ton": { precision: 8, depositTime: 1, confirmations: 1 },
+	"USDT.Ton": { precision: 6, depositTime: 1, confirmations: 1 }
 };
 
 const CHAIN_API_EXPLORER_URL = "https://chainapi.org";
@@ -148,5 +151,13 @@ export const blockchainPatterns: any = {
 			"https://arbiscan.io/address/",
 		transactionUrl:
 			import.meta.env.VITE_EXPLORER_ARBITRUM_TRANSACTION || chainApiUrl("arbitrum", "transactions") || "https://arbiscan.io/tx/"
+	},
+	Ton: {
+		addressUrl:
+			import.meta.env.VITE_EXPLORER_TON_ADDRESS || chainApiUrl("ton", "addresses") || "https://tonviewer.com/",
+		transactionUrl:
+			import.meta.env.VITE_EXPLORER_TON_TRANSACTION ||
+			chainApiUrl("ton", "transactions") ||
+			"https://tonviewer.com/transaction/"
 	}
 };

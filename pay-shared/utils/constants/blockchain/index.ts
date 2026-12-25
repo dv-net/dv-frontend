@@ -1,1 +1,1 @@
-export const SORT_CHAIN: string[] = ["Tron", "Ethereum", "BSC", "BNBSmartChain", "Arbitrum", "Polygon"];
+export const SORT_CHAIN: string[] = ["Tron", "Ethereum", "BSC", "BNBSmartChain", "Arbitrum", "Polygon", "Ton"];

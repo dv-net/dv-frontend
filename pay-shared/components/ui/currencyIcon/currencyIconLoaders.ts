@@ -25,7 +25,8 @@ const currencyIconFiles: Record<CurrencyType, string> = {
 	WLD: "IconWld.svg",
 	PYUSD: "IconPyusd.svg",
 	XAUT: "IconXaut.svg",
-	SAND: "IconSand.svg"
+	SAND: "IconSand.svg",
+	GRAM: "IconTon.svg"
 };
 
 const currencyIconUrls = Object.fromEntries(

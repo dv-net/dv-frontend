@@ -19,7 +19,8 @@
 		"BTC.Bitcoin",
 		"LTC.Litecoin",
 		"BCH.Bitcoincash",
-		"DOGE.Dogecoin"
+		"DOGE.Dogecoin",
+		"GRAM.Ton"
 	];
 
 	const isVisibleTable = computed<boolean>(() => {

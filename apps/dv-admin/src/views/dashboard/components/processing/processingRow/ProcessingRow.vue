@@ -21,6 +21,7 @@
 	const amountRecommendReplenishing: number = 50;
 
 	const isTron = computed<boolean>(() => data.currency.id === "TRX.Tron");
+	const isTon = computed<boolean>(() => data.currency.id === "GRAM.Ton");
 	const isBitcoinLike = computed<boolean>(() => data.currency.is_bitcoin_like);
 
 	const currentTronType = computed<string | null>(() => {
@@ -42,7 +43,7 @@
 	});
 
 	const currentColorBorderRow = computed<string>(() => {
-		if (isBitcoinLike.value) return "green";
+		if (isBitcoinLike.value || isTon.value) return "green";
 		if (isTron.value && currentTronType.value !== TRANSFER_TYPES.BURNTRX) {
 			return "green";
 		}
@@ -94,7 +95,7 @@
 			@close="handleClose"
 		/>
 		<top-bitcoin-like
-			v-else-if="isBitcoinLike"
+			v-else-if="isBitcoinLike || isTon"
 			:data="data"
 			v-model="isShowWithdrawalFromProcessing"
 			@close="handleClose"

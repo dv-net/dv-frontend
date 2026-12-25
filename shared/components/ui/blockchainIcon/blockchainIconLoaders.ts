@@ -48,7 +48,9 @@ const blockchainIconFiles: Record<BlockchainType, string> = {
 	"DAI.Arbitrum": "IconDAIArbitrum.svg",
 	"PYUSD.Arbitrum": "IconPyusdArbitrum.svg",
 	"CAKE.Arbitrum": "IconCakeArbitrum.svg",
-	"DOGE.Dogecoin": "IconDOGEDogecoin.svg"
+	"DOGE.Dogecoin": "IconDOGEDogecoin.svg",
+	"GRAM.Ton": "IconTon.svg",
+	"USDT.Ton": "IconUSDTTon.svg"
 };
 
 const blockchainIconUrls = Object.fromEntries(
