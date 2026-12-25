@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { UiSkeleton, UiSwitch } from "@dv.net/ui-kit";
+	import { UiButton, UiSkeleton, UiSwitch } from "@dv.net/ui-kit";
 	import Balances from "@dv-admin/views/hotWallets/components/balances/Balances.vue";
 	import HotWalletsTable from "@dv-admin/views/hotWallets/components/hotWalletsTable/HotWalletsTable.vue";
 	import { onMounted, onUnmounted, ref } from "vue";
@@ -39,6 +39,16 @@
 	<div class="page">
 		<div class="page__title">
 			<h1 class="global-title-h1">{{ $t("Hot wallets") }}</h1>
+			<ui-button
+				type="secondary"
+				left-icon-name="description (1)"
+				left-icon-type="400"
+				href="https://docs.dv.net/faq/seed-phrase.html"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				{{ $t("Export the seed phrase") }}
+			</ui-button>
 		</div>
 
 		<template v-if="!walletSummary.length && (isLoading || isLoadingWalletSummary)">
@@ -90,7 +100,8 @@
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 20px;
+			flex-wrap: wrap;
+			gap: 12px 20px;
 			margin: 0 0 32px;
 		}
 
