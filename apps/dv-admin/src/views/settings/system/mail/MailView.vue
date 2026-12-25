@@ -1,7 +1,7 @@
 <script setup lang="ts">
 	import Breadcrumbs from "@dv-admin/components/ui/breadcrumbs/Breadcrumbs.vue";
 	import { ROOT_SETTING_LABELS, ROOT_SETTING_MAIL_DESCRIPTIONS } from "@dv-admin/utils/constants/settings";
-	import { UiButton, UiLink, UiRadio, UiRadioGroup } from "@dv.net/ui-kit";
+	import { UiButton, UiLink, UiRadio, UiRadioGroup, UiSkeleton } from "@dv.net/ui-kit";
 	import BlockSection from "@dv-admin/components/ui/BlockSection/BlockSection.vue";
 	import RowSettingItem from "@dv-admin/views/settings/system/components/rowSettingItem/RowSettingItem.vue";
 	import { useNotifications } from "@shared/utils/composables/useNotifications";
@@ -22,6 +22,7 @@
 	const { getOwnerData } = authStore;
 
 	const isLoading = ref<boolean>(false);
+	const isPageLoading = ref<boolean>(true);
 	const isLoadingNotificationsTest = ref<boolean>(false);
 	const indexNotificationSender = ref<number>(-1);
 
@@ -37,11 +38,7 @@
 
 	const handleChangeSettings = async () => {
 		try {
-			if (!notificationSender.value) return;
-			if (isDvNetSender.value && !isCloudAccountLinked.value) {
-				notify(t("cloud account is not linked"));
-				return;
-			}
+			if (!notificationSender.value || (isDvNetSender.value && !isCloudAccountLinked.value)) return;
 			isLoading.value = true;
 			if (isDvNetSender.value) {
 				await postRootSetting("notification_sender", false);
@@ -87,15 +84,21 @@
 	};
 
 	onMounted(async () => {
-		if (!ownerData.value) {
-			await getOwnerData().catch(console.error);
+		try {
+			if (!ownerData.value) {
+				await getOwnerData().catch(console.error);
+			}
+			if (!rootSettings.value.length) {
+				await getRootSettings();
+			}
+			indexNotificationSender.value = rootGroupSettings.value.general.findIndex(
+				(item) => item.name === "notification_sender"
+			);
+		} catch (error: any) {
+			console.error(error);
+		} finally {
+			isPageLoading.value = false;
 		}
-		if (!rootSettings.value.length) {
-			await getRootSettings();
-		}
-		indexNotificationSender.value = rootGroupSettings.value.general.findIndex(
-			(item) => item.name === "notification_sender"
-		);
 	});
 </script>
 
@@ -103,7 +106,12 @@
 	<div class="page">
 		<breadcrumbs :back-route-title="$t('System settings')" back-name-route="settings-system" />
 		<h1 class="global-title-h2 mt-24 mb-32">{{ $t("Email settings") }}</h1>
-		<block-section v-if="rootGroupSettings.mailer.length && notificationSender" class="notifications">
+		<block-section v-if="isPageLoading" class="notifications">
+			<ui-skeleton style="width: 160px" :rows="1" :row-height="24" :item-border-radius="8" />
+			<ui-skeleton class="mt-24" :rows="1" :row-height="48" :item-border-radius="8" />
+			<ui-skeleton class="mt-24" :rows="3" :row-height="56" :rows-gap="20" :item-border-radius="8" />
+		</block-section>
+		<block-section v-else-if="rootGroupSettings.mailer.length && notificationSender" class="notifications">
 			<h2 class="global-title-h3">{{ $t("Notifications") }}</h2>
 			<ui-radio-group v-model="notificationSender.value" class="notifications__inner">
 				<div class="notifications__item">
@@ -135,7 +143,7 @@
 				/>
 			</div>
 		</block-section>
-		<div class="flex flex-y-center flex-x-between">
+		<div v-if="!isPageLoading" class="flex flex-y-center flex-x-between">
 			<ui-button
 				mode="neutral"
 				class="mt-24"
@@ -143,6 +151,7 @@
 				left-icon-name="check-circle"
 				left-icon-type="400"
 				:loading="isLoading"
+				:disabled="showCloudAccountHint"
 				@click="handleChangeSettings"
 			>
 				{{ $t("Save") }}
