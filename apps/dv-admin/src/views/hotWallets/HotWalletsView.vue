@@ -43,7 +43,7 @@
 				type="secondary"
 				left-icon-name="description (1)"
 				left-icon-type="400"
-				href="https://docs.dv.net/faq/seed-phrase.html"
+				href="https://docs.dv.net/en/faq/seed-phrase.html"
 				target="_blank"
 				rel="noopener noreferrer"
 			>
