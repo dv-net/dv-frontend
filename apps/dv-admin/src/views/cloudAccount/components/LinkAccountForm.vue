@@ -84,10 +84,6 @@
 			markCodeSent();
 			step.value = "code";
 		} catch (error: any) {
-			if (error?.response?.status === 429) {
-				markCodeSent();
-				step.value = "code";
-			}
 			console.error(error);
 		} finally {
 			isSending.value = false;

@@ -878,6 +878,7 @@
 	"Total energy available": "Total energy available",
 	"Total payments": "Total payments",
 	"Total risk score": "Total risk score",
+	"too many code requests": "Too many code requests, try again later",
 	"too many OTP attempts, request a new code later": "too many OTP attempts, request a new code later",
 	"Transaction details": "Transaction details",
 	"Transaction hash": "Transaction hash",

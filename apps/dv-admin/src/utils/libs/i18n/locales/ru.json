@@ -878,6 +878,7 @@
 	"Total energy available": "Всего доступно энергии",
 	"Total payments": "Всего платежей",
 	"Total risk score": "Общая оценка риска",
+	"too many code requests": "Слишком много запросов кода, попробуйте позже",
 	"too many OTP attempts, request a new code later": "Слишком много попыток, запросите новый код позже",
 	"Transaction details": "Детали транзакции",
 	"Transaction hash": "Хэш транзакции",
