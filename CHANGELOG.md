@@ -2,6 +2,20 @@
 
 ## [Unreleased]
 
+## [1.1.25] - 2026-12-25
+
+- feat: animate deposit summary bars on expand
+- feat: simplify connection, switching, and auto-exchange setup
+- feat: add TON and USDT on TON
+- feat: link seed phrase export to the docs [DNS-568]
+- feat: require a linked cloud account to send via dv.net [DNS-418]
+- feat: show a QR code for cloud account top-up addresses
+- fix: treat top-up address fetch failures as errors [DNS-403]
+- fix: keep the email step when a cloud account code request fails [DNS-584]
+- fix: show full top-up addresses
+- fix: disable mail save when the DV.net account is not linked
+- fix: show a skeleton while mail settings load
+
 ## [1.1.24] - 2026-12-23
 
 - feat: show remaining transfers with a battery icon
