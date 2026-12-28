@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { computed, ref, watch } from "vue";
+	import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 	import {
 		useAccount,
 		useDisconnect,
@@ -107,14 +107,19 @@
 			: null;
 	const showFunding = ref(false);
 	let paymentRevision = 0;
+	const invalidateFunding = () => {
+		paymentRevision++;
+		showFunding.value = false;
+	};
 	watch(
 		() => [address.value, isConnected.value, chain, token, contractAddress.value, recipientAddress, amount],
-		() => {
-			paymentRevision++;
-			showFunding.value = false;
-		},
+		invalidateFunding,
 		{ flush: "sync" }
 	);
+
+	// A wallet balance read predating a tab change should not reopen the offer.
+	onMounted(() => document.addEventListener("visibilitychange", invalidateFunding));
+	onUnmounted(() => document.removeEventListener("visibilitychange", invalidateFunding));
 
 	const handlePayment = async () => {
 		if (isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value) return;
@@ -273,8 +278,24 @@
 			<details v-if="fundingLinks && showFunding && !isLoadingBtn" class="funding">
 				<summary>{{ $t("Get USDC on Arbitrum") }}</summary>
 				<p>{{ $t("Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.") }}</p>
-				<a :href="fundingLinks.swap" target="_blank" rel="noopener noreferrer">{{ $t("Swap ETH on Arbitrum") }}</a>
-				<a :href="fundingLinks.bridge" target="_blank" rel="noopener noreferrer">{{ $t("Bridge USDC from Base") }}</a>
+				<a
+					:href="fundingLinks.swap"
+					target="_blank"
+					rel="noopener noreferrer"
+					@click="invalidateFunding"
+					@auxclick.middle="invalidateFunding"
+				>
+					{{ $t("Swap ETH on Arbitrum") }}
+				</a>
+				<a
+					:href="fundingLinks.bridge"
+					target="_blank"
+					rel="noopener noreferrer"
+					@click="invalidateFunding"
+					@auxclick.middle="invalidateFunding"
+				>
+					{{ $t("Bridge USDC from Base") }}
+				</a>
 			</details>
 		</div>
 	</div>
