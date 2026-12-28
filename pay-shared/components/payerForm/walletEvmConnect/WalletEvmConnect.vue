@@ -16,6 +16,7 @@
 	import iconOkxWallet from "@pay-shared/assets/images/wallets/okx.png";
 	import iconRabbyWallet from "@pay-shared/assets/images/wallets/rabbyWallet.png";
 	import type { IProps } from "./IProps";
+	import { canFundUsdc } from "./funding";
 	import { parseEther, parseUnits, type Address, erc20Abi } from "viem";
 	import { getBalance } from "viem/actions";
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
@@ -97,8 +98,28 @@
 		return result.data;
 	};
 
+	const fundingLinks =
+		import.meta.env.VITE_ENABLE_BITPONT_FUNDING === "true"
+			? {
+					swap: "https://www.bitpont.com/swap/arbitrum/eth/usdc/#swap-workspace",
+					bridge: "https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"
+				}
+			: null;
+	const showFunding = ref(false);
+	let paymentRevision = 0;
+	watch(
+		() => [address.value, isConnected.value, chain, token, contractAddress.value, recipientAddress, amount],
+		() => {
+			paymentRevision++;
+			showFunding.value = false;
+		},
+		{ flush: "sync" }
+	);
+
 	const handlePayment = async () => {
 		if (isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value) return;
+		showFunding.value = false;
+		const revision = paymentRevision;
 		isPaymentInFlight.value = true;
 		let handedToWallet = false;
 		try {
@@ -147,6 +168,17 @@
 				args: [userAddress]
 			})) as bigint;
 			if (tokenBalance < tokenAmount) {
+				showFunding.value =
+					revision === paymentRevision &&
+					canFundUsdc({
+						enabled: fundingLinks !== null,
+						chainId: targetChainId,
+						token,
+						contract: tokenInfo.value.contract_address,
+						decimals,
+						balance: tokenBalance,
+						required: tokenAmount
+					});
 				notify(t("Insufficient funds"));
 				return;
 			}
@@ -238,11 +270,30 @@
 					</ui-button>
 				</div>
 			</div>
+			<details v-if="fundingLinks && showFunding && !isLoadingBtn" class="funding">
+				<summary>{{ $t("Get USDC on Arbitrum") }}</summary>
+				<p>{{ $t("Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.") }}</p>
+				<a :href="fundingLinks.swap" target="_blank" rel="noopener noreferrer">{{ $t("Swap ETH on Arbitrum") }}</a>
+				<a :href="fundingLinks.bridge" target="_blank" rel="noopener noreferrer">{{ $t("Bridge USDC from Base") }}</a>
+			</details>
 		</div>
 	</div>
 </template>
 
 <style scoped lang="scss">
+	.funding {
+		font-size: 14px;
+		line-height: 1.5;
+		summary {
+			cursor: pointer;
+		}
+		a {
+			display: block;
+			padding: 6px 0;
+			text-decoration: underline;
+		}
+	}
+
 	.wallets {
 		display: flex;
 		flex-direction: column;

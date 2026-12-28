@@ -1,4 +1,8 @@
 {
+	"Bridge USDC from Base": "Bridge USDC from Base",
+	"Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.": "Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.",
+	"Get USDC on Arbitrum": "Get USDC on Arbitrum",
+	"Swap ETH on Arbitrum": "Swap ETH on Arbitrum",
 	"A refund request has already been submitted": "A refund request has already been submitted",
 	"A refund to another address is sent after the merchant reviews it": "A refund to another address is sent after the merchant reviews it",
 	"A refund to the sender address is sent automatically within an hour": "A refund to the sender address is sent automatically within an hour",
