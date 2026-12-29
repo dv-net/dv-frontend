@@ -1,8 +1,9 @@
 {
-	"Bridge USDC from Base": "Bridge USDC from Base",
-	"Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.": "Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.",
-	"Get USDC on Arbitrum": "Get USDC on Arbitrum",
-	"Swap ETH on Arbitrum": "Swap ETH on Arbitrum",
+	"Get USDC on {network}": "Get USDC on {network}",
+	"Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.": "Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.",
+	"Return here to check the amount and pay separately.": "Return here to check the amount and pay separately.",
+	"Swap {gas} on {network}": "Swap {gas} on {network}",
+	"Bridge USDC from {source}": "Bridge USDC from {source}",
 	"A refund request has already been submitted": "A refund request has already been submitted",
 	"A refund to another address is sent after the merchant reviews it": "A refund to another address is sent after the merchant reviews it",
 	"A refund to the sender address is sent automatically within an hour": "A refund to the sender address is sent automatically within an hour",

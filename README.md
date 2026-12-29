@@ -46,9 +46,12 @@ dv-frontend/
    cp apps/pay-simple/.env.example apps/pay-simple/.env
    ```
 
-   Set `VITE_ENABLE_BITPONT_FUNDING=true` in the payment app's build environment to offer external funding after a
-   confirmed Arbitrum USDC shortfall. This is disabled by default. Bitpont may earn fees. The links include no
-   invoice or wallet data. Customers fund their own wallet and retry the payment separately.
+   To offer optional funding help, set `VITE_ENABLE_BITPONT_FUNDING=true` in the corresponding
+   `apps/pay/.env` or `apps/pay-simple/.env` before building. Both apps default to off.
+   After a verified native USDC shortfall on Ethereum, Polygon or Arbitrum, the payer can review
+   a local ETH or POL swap or bridge USDC from Base or Solana on Bitpont. The links contain no
+   wallet or invoice data. Routes and fees depend on a fresh quote. Bitpont may earn fees.
+   Payers must fund their own wallet on the invoice network, then return to check the amount and pay separately.
 
 4. **Start Development**
    ```bash

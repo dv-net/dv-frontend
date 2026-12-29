@@ -16,7 +16,7 @@
 	import iconOkxWallet from "@pay-shared/assets/images/wallets/okx.png";
 	import iconRabbyWallet from "@pay-shared/assets/images/wallets/rabbyWallet.png";
 	import type { IProps } from "./IProps";
-	import { canFundUsdc } from "./funding";
+	import { getUsdcFunding } from "./funding";
 	import { parseEther, parseUnits, type Address, erc20Abi } from "viem";
 	import { getBalance } from "viem/actions";
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
@@ -98,18 +98,11 @@
 		return result.data;
 	};
 
-	const fundingLinks =
-		import.meta.env.VITE_ENABLE_BITPONT_FUNDING === "true"
-			? {
-					swap: "https://www.bitpont.com/swap/arbitrum/eth/usdc/#swap-workspace",
-					bridge: "https://www.bitpont.com/bridge/base/usdc/arbitrum/usdc/#bridgeTicket"
-				}
-			: null;
-	const showFunding = ref(false);
+	const fundingLinks = ref<ReturnType<typeof getUsdcFunding>>();
 	let paymentRevision = 0;
 	const invalidateFunding = () => {
 		paymentRevision++;
-		showFunding.value = false;
+		fundingLinks.value = undefined;
 	};
 	watch(
 		() => [address.value, isConnected.value, chain, token, contractAddress.value, recipientAddress, amount],
@@ -123,7 +116,7 @@
 
 	const handlePayment = async () => {
 		if (isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value) return;
-		showFunding.value = false;
+		fundingLinks.value = undefined;
 		const revision = paymentRevision;
 		isPaymentInFlight.value = true;
 		let handedToWallet = false;
@@ -173,10 +166,8 @@
 				args: [userAddress]
 			})) as bigint;
 			if (tokenBalance < tokenAmount) {
-				showFunding.value =
-					revision === paymentRevision &&
-					canFundUsdc({
-						enabled: fundingLinks !== null,
+				if (import.meta.env.VITE_ENABLE_BITPONT_FUNDING === "true" && revision === paymentRevision) {
+					fundingLinks.value = getUsdcFunding({
 						chainId: targetChainId,
 						token,
 						contract: tokenInfo.value.contract_address,
@@ -186,6 +177,7 @@
 						balance: tokenBalance,
 						required: tokenAmount
 					});
+				}
 				notify(t("Insufficient funds"));
 				return;
 			}
@@ -277,9 +269,17 @@
 					</ui-button>
 				</div>
 			</div>
-			<details v-if="fundingLinks && showFunding && !isLoadingBtn" class="funding">
-				<summary>{{ $t("Get USDC on Arbitrum") }}</summary>
-				<p>{{ $t("Fund your own wallet, then return to pay separately. Keep ETH for gas. Bitpont may earn fees.") }}</p>
+			<details v-if="fundingLinks && !isLoadingBtn" class="funding">
+				<summary>{{ $t("Get USDC on {network}", { network: fundingLinks.network }) }}</summary>
+				<p>
+					{{
+						$t("Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.", {
+							network: fundingLinks.network,
+							gas: fundingLinks.gas
+						})
+					}}
+					{{ $t("Return here to check the amount and pay separately.") }}
+				</p>
 				<a
 					:href="fundingLinks.swap"
 					target="_blank"
@@ -287,16 +287,18 @@
 					@click="invalidateFunding"
 					@auxclick.middle="invalidateFunding"
 				>
-					{{ $t("Swap ETH on Arbitrum") }}
+					{{ $t("Swap {gas} on {network}", { gas: fundingLinks.gas, network: fundingLinks.network }) }}
 				</a>
 				<a
-					:href="fundingLinks.bridge"
+					v-for="bridge in fundingLinks.bridges"
+					:key="bridge.source"
+					:href="bridge.url"
 					target="_blank"
 					rel="noopener noreferrer"
 					@click="invalidateFunding"
 					@auxclick.middle="invalidateFunding"
 				>
-					{{ $t("Bridge USDC from Base") }}
+					{{ $t("Bridge USDC from {source}", { source: bridge.source }) }}
 				</a>
 			</details>
 		</div>

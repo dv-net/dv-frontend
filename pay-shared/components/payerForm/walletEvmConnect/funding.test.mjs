@@ -1,9 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { canFundUsdc } from "./funding.ts";
+import { getUsdcFunding } from "./funding.ts";
 
 const shortfall = {
-	enabled: true,
 	chainId: 42161,
 	token: "USDC",
 	contract: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
@@ -14,14 +13,38 @@ const shortfall = {
 	required: 1000000n
 };
 
-test("a confirmed USDC shortfall can be one unit or the entire payment", () => {
-	assert.equal(canFundUsdc(shortfall), true);
-	assert.equal(canFundUsdc({ ...shortfall, balance: 0n }), true);
-});
+for (const [chainId, network, gas, contract] of [
+	[1, "Ethereum", "ETH", "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"],
+	[137, "Polygon", "POL", "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359"],
+	[42161, "Arbitrum", "ETH", shortfall.contract]
+]) {
+	test(`${network} links stay on the invoice network for partial and full shortfalls`, () => {
+		const destination = network.toLowerCase();
+		for (const balance of [0n, shortfall.required - 1n]) {
+			const links = getUsdcFunding({ ...shortfall, chainId, contract, balance });
+			assert.deepEqual(links, {
+				network,
+				gas,
+				swap: `https://www.bitpont.com/swap/${destination}/${gas.toLowerCase()}/usdc/#swap-workspace`,
+				bridges: [
+					{ source: "Base", url: `https://www.bitpont.com/bridge/base/usdc/${destination}/usdc/#bridgeTicket` },
+					{ source: "Solana", url: `https://www.bitpont.com/bridge/solana/usdc/${destination}/usdc/#bridgeTicket` }
+				]
+			});
+		}
+	});
+
+	test(`${network} rejects the right token on the wrong chain and a payment to the contract`, () => {
+		assert.equal(getUsdcFunding({ ...shortfall, chainId: chainId === 1 ? 137 : 1, contract }), undefined);
+		assert.equal(getUsdcFunding({ ...shortfall, chainId, contract, recipient: contract.toLowerCase() }), undefined);
+	});
+}
 
 for (const [label, change] of Object.entries({
-	"disabled by merchant": { enabled: false },
-	"different chain": { chainId: 1 },
+	"unsupported chain": { chainId: 56 },
+	"string chain ID": { chainId: "42161" },
+	"missing contract": { contract: null },
+	"Polygon USDC.e": { chainId: 137, contract: "0x2791Bca1f2de4661ED88A30C99A7a9449Aa84174" },
 	"wrong ticker": { token: "DAI" },
 	"bridged USDC.e": { contract: "0xFF970A61A04b1cA14834A43f5dE4533eBDDB5CC8" },
 	"wrong precision": { decimals: 18 },
@@ -41,5 +64,5 @@ for (const [label, change] of Object.entries({
 	"exact amount": { balance: shortfall.required },
 	"enough USDC": { balance: 2000000n }
 })) {
-	test(label, () => assert.equal(canFundUsdc({ ...shortfall, ...change }), false));
+	test(label, () => assert.equal(getUsdcFunding({ ...shortfall, ...change }), undefined));
 }
