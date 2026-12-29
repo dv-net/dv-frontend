@@ -180,6 +180,8 @@
 						chainId: targetChainId,
 						token,
 						contract: tokenInfo.value.contract_address,
+						payer: userAddress,
+						recipient: recipientAddress,
 						decimals,
 						balance: tokenBalance,
 						required: tokenAmount
