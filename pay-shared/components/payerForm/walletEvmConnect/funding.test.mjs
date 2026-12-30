@@ -25,10 +25,11 @@ for (const [chainId, network, gas, contract] of [
 			assert.deepEqual(links, {
 				network,
 				gas,
-				swap: `https://www.bitpont.com/swap/${destination}/${gas.toLowerCase()}/usdc/#swap-workspace`,
 				bridges: [
-					{ source: "Base", url: `https://www.bitpont.com/bridge/base/usdc/${destination}/usdc/#bridgeTicket` },
-					{ source: "Solana", url: `https://www.bitpont.com/bridge/solana/usdc/${destination}/usdc/#bridgeTicket` }
+					{ source: "Base", gas: "ETH", url: `https://www.bitpont.com/bridge/base/usdc/${destination}/usdc/#bridgeTicket` },
+					{ source: "Solana", gas: "SOL", url: `https://www.bitpont.com/bridge/solana/usdc/${destination}/usdc/#bridgeTicket` },
+					{ source: "Avalanche", gas: "AVAX", url: `https://www.bitpont.com/bridge/avalanche/usdc/${destination}/usdc/#bridgeTicket` },
+					{ source: "Optimism", gas: "ETH", url: `https://www.bitpont.com/bridge/optimism/usdc/${destination}/usdc/#bridgeTicket` }
 				]
 			});
 		}
@@ -66,3 +67,18 @@ for (const [label, change] of Object.entries({
 })) {
 	test(label, () => assert.equal(getUsdcFunding({ ...shortfall, ...change }), undefined));
 }
+
+test("funding links reveal neither invoice addresses nor amounts and never imply execution", () => {
+	const links = getUsdcFunding(shortfall);
+	assert.equal("swap" in links, false);
+	assert.equal(new Set(links.bridges.map(({ url }) => url)).size, 4);
+	for (const { url } of links.bridges) {
+		const parsed = new URL(url);
+		assert.equal(parsed.origin, "https://www.bitpont.com");
+		assert.equal(parsed.search, "");
+		assert.equal(parsed.hash, "#bridgeTicket");
+		assert.equal(url.includes(shortfall.payer), false);
+		assert.equal(url.includes(shortfall.recipient), false);
+		assert.equal(url.includes(String(shortfall.required)), false);
+	}
+});

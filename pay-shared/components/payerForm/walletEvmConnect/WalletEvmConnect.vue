@@ -278,17 +278,9 @@
 							gas: fundingLinks.gas
 						})
 					}}
+					{{ $t("Use native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.") }}
 					{{ $t("Return here to check the amount and pay separately.") }}
 				</p>
-				<a
-					:href="fundingLinks.swap"
-					target="_blank"
-					rel="noopener noreferrer"
-					@click="invalidateFunding"
-					@auxclick.middle="invalidateFunding"
-				>
-					{{ $t("Swap {gas} on {network}", { gas: fundingLinks.gas, network: fundingLinks.network }) }}
-				</a>
 				<a
 					v-for="bridge in fundingLinks.bridges"
 					:key="bridge.source"
@@ -298,7 +290,7 @@
 					@click="invalidateFunding"
 					@auxclick.middle="invalidateFunding"
 				>
-					{{ $t("Bridge USDC from {source}", { source: bridge.source }) }}
+					{{ $t("Bridge USDC from {source} (gas: {gas})", { source: bridge.source, gas: bridge.gas }) }}
 				</a>
 			</details>
 		</div>

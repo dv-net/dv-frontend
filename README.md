@@ -49,8 +49,10 @@ dv-frontend/
    To offer optional funding help, set `VITE_ENABLE_BITPONT_FUNDING=true` in the corresponding
    `apps/pay/.env` or `apps/pay-simple/.env` before building. Both apps default to off.
    After a verified native USDC shortfall on Ethereum, Polygon or Arbitrum, the payer can review
-   a local ETH or POL swap or bridge USDC from Base or Solana on Bitpont. The links contain no
-   wallet or invoice data. Routes and fees depend on a fresh quote. Bitpont may earn fees.
+   a native USDC bridge from Base, Solana, Avalanche C-Chain or OP Mainnet on Bitpont.
+   The links carry no wallet or invoice data. Keep the source network's gas asset (ETH, SOL or AVAX)
+   and check a fresh quote, minimum received, and all fees. Bitpont may earn fees.
+   Local ETH/POL-to-USDC swaps are omitted until the provider can be verified.
    Payers must fund their own wallet on the invoice network, then return to check the amount and pay separately.
 
 4. **Start Development**
