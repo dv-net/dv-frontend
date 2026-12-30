@@ -41,10 +41,11 @@ export const getUsdcFunding = (input: Shortfall) => {
 	// Use only fixed market identifiers. No payment or wallet data goes into the links.
 	const network = market.name.toLowerCase();
 	// Only include directions with independently checked native USDC quotes.
-	// Local ETH/POL-to-USDC providers could not be verified in the latest check.
+	// Same-chain markets are review links, not executable quotes. The payer must obtain a fresh quote.
 	return {
 		network: market.name,
 		gas: market.gas,
+		swap: `https://www.bitpont.com/swap/${network}/${market.gas.toLowerCase()}/usdc/#swap-workspace`,
 		bridges: [
 			{ source: "Base", gas: "ETH" },
 			{ source: "Solana", gas: "SOL" },

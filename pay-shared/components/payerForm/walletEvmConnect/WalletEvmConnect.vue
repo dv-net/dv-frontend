@@ -282,6 +282,15 @@
 					{{ $t("Return here to check the amount and pay separately.") }}
 				</p>
 				<a
+					:href="fundingLinks.swap"
+					target="_blank"
+					rel="noopener noreferrer"
+					@click="invalidateFunding"
+					@auxclick.middle="invalidateFunding"
+				>
+					{{ $t("Review swapping spare {gas} to USDC on {network}", { gas: fundingLinks.gas, network: fundingLinks.network }) }}
+				</a>
+				<a
 					v-for="bridge in fundingLinks.bridges"
 					:key="bridge.source"
 					:href="bridge.url"

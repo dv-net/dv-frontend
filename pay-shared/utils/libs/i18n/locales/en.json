@@ -1,4 +1,5 @@
 {
+	"Review swapping spare {gas} to USDC on {network}": "Review swapping spare {gas} to USDC on {network}",
 	"Get USDC on {network}": "Get USDC on {network}",
 	"Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.": "Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.",
 	"Return here to check the amount and pay separately.": "Return here to check the amount and pay separately.",
