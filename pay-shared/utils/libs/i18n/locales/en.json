@@ -1,4 +1,10 @@
 {
+	"Review swapping spare {gas} to USDC on {network}": "Review swapping spare {gas} to USDC on {network}",
+	"Get USDC on {network}": "Get USDC on {network}",
+	"Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.": "Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.",
+	"Return here to check the amount and pay separately.": "Return here to check the amount and pay separately.",
+	"Receive native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.": "Receive native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.",
+	"Bridge USDC from {source} (gas: {gas})": "Bridge USDC from {source} (gas: {gas})",
 	"A refund request has already been submitted": "A refund request has already been submitted",
 	"A refund to another address is sent after the merchant reviews it": "A refund to another address is sent after the merchant reviews it",
 	"A refund to the sender address is sent automatically within an hour": "A refund to the sender address is sent automatically within an hour",

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-	import { computed, ref, watch } from "vue";
+	import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 	import {
 		useAccount,
 		useDisconnect,
@@ -16,6 +16,7 @@
 	import iconOkxWallet from "@pay-shared/assets/images/wallets/okx.png";
 	import iconRabbyWallet from "@pay-shared/assets/images/wallets/rabbyWallet.png";
 	import type { IProps } from "./IProps";
+	import { getUsdcFunding } from "./funding";
 	import { parseEther, parseUnits, type Address, erc20Abi } from "viem";
 	import { getBalance } from "viem/actions";
 	import { useNotifications } from "@shared/utils/composables/useNotifications.ts";
@@ -97,8 +98,26 @@
 		return result.data;
 	};
 
+	const fundingLinks = ref<ReturnType<typeof getUsdcFunding>>();
+	let paymentRevision = 0;
+	const invalidateFunding = () => {
+		paymentRevision++;
+		fundingLinks.value = undefined;
+	};
+	watch(
+		() => [address.value, isConnected.value, chain, token, contractAddress.value, recipientAddress, amount],
+		invalidateFunding,
+		{ flush: "sync" }
+	);
+
+	// A wallet balance read predating a tab change should not reopen the offer.
+	onMounted(() => document.addEventListener("visibilitychange", invalidateFunding));
+	onUnmounted(() => document.removeEventListener("visibilitychange", invalidateFunding));
+
 	const handlePayment = async () => {
 		if (isPaymentInFlight.value || isPendingSendTransaction.value || isPendingContract.value) return;
+		fundingLinks.value = undefined;
+		const revision = paymentRevision;
 		isPaymentInFlight.value = true;
 		let handedToWallet = false;
 		try {
@@ -147,6 +166,18 @@
 				args: [userAddress]
 			})) as bigint;
 			if (tokenBalance < tokenAmount) {
+				if (import.meta.env.VITE_ENABLE_BITPONT_FUNDING === "true" && revision === paymentRevision) {
+					fundingLinks.value = getUsdcFunding({
+						chainId: targetChainId,
+						token,
+						contract: tokenInfo.value.contract_address,
+						payer: userAddress,
+						recipient: recipientAddress,
+						decimals,
+						balance: tokenBalance,
+						required: tokenAmount
+					});
+				}
 				notify(t("Insufficient funds"));
 				return;
 			}
@@ -238,11 +269,57 @@
 					</ui-button>
 				</div>
 			</div>
+			<details v-if="fundingLinks && !isLoadingBtn" class="funding">
+				<summary>{{ $t("Get USDC on {network}", { network: fundingLinks.network }) }}</summary>
+				<p>
+					{{
+						$t("Use your own {network} wallet as the destination. Keep {gas} for gas. Bitpont may earn fees.", {
+							network: fundingLinks.network,
+							gas: fundingLinks.gas
+						})
+					}}
+					{{ $t("Receive native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.") }}
+					{{ $t("Return here to check the amount and pay separately.") }}
+				</p>
+				<a
+					:href="fundingLinks.swap"
+					target="_blank"
+					rel="noopener noreferrer"
+					@click="invalidateFunding"
+					@auxclick.middle="invalidateFunding"
+				>
+					{{ $t("Review swapping spare {gas} to USDC on {network}", { gas: fundingLinks.gas, network: fundingLinks.network }) }}
+				</a>
+				<a
+					v-for="bridge in fundingLinks.bridges"
+					:key="bridge.source"
+					:href="bridge.url"
+					target="_blank"
+					rel="noopener noreferrer"
+					@click="invalidateFunding"
+					@auxclick.middle="invalidateFunding"
+				>
+					{{ $t("Bridge USDC from {source} (gas: {gas})", { source: bridge.source, gas: bridge.gas }) }}
+				</a>
+			</details>
 		</div>
 	</div>
 </template>
 
 <style scoped lang="scss">
+	.funding {
+		font-size: 14px;
+		line-height: 1.5;
+		summary {
+			cursor: pointer;
+		}
+		a {
+			display: block;
+			padding: 6px 0;
+			text-decoration: underline;
+		}
+	}
+
 	.wallets {
 		display: flex;
 		flex-direction: column;

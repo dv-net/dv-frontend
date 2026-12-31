@@ -46,6 +46,16 @@ dv-frontend/
    cp apps/pay-simple/.env.example apps/pay-simple/.env
    ```
 
+   To offer optional funding help, set `VITE_ENABLE_BITPONT_FUNDING=true` in the corresponding
+   `apps/pay/.env` or `apps/pay-simple/.env` before building. Both apps default to off.
+   After a verified native USDC shortfall on Ethereum, Polygon or Arbitrum, the payer can review
+   a same-chain swap of spare ETH or POL into native USDC, or a native USDC bridge from Base, Solana,
+   Avalanche C-Chain or OP Mainnet on Bitpont. From BNB Smart Chain, bridge Binance-Peg USDC to native USDC.
+   The links carry no wallet or invoice data. Keep the source network's gas asset (ETH, SOL, BNB or AVAX)
+   and check a fresh quote, minimum received, and all fees. Bitpont may earn fees.
+   These are review links, not execution guarantees. Keep enough native gas on the invoice network.
+   Payers must fund their own wallet on the invoice network, then return to check the amount and pay separately.
+
 4. **Start Development**
    ```bash
    # Admin Panel
