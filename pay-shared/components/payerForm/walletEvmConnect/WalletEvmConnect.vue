@@ -278,7 +278,7 @@
 							gas: fundingLinks.gas
 						})
 					}}
-					{{ $t("Use native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.") }}
+					{{ $t("Receive native USDC, not USDC.e. Review a fresh quote, minimum received, fees and source gas.") }}
 					{{ $t("Return here to check the amount and pay separately.") }}
 				</p>
 				<a

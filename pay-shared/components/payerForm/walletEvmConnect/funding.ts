@@ -40,7 +40,7 @@ export const getUsdcFunding = (input: Shortfall) => {
 
 	// Use only fixed market identifiers. No payment or wallet data goes into the links.
 	const network = market.name.toLowerCase();
-	// Only include directions with independently checked native USDC quotes.
+	// All destinations receive native USDC. BNB Smart Chain uses Binance-Peg USDC as input.
 	// Same-chain markets are review links, not executable quotes. The payer must obtain a fresh quote.
 	return {
 		network: market.name,
@@ -50,11 +50,12 @@ export const getUsdcFunding = (input: Shortfall) => {
 			{ source: "Base", gas: "ETH" },
 			{ source: "Solana", gas: "SOL" },
 			{ source: "Avalanche", gas: "AVAX" },
-			{ source: "Optimism", gas: "ETH" }
-		].map(({ source, gas }) => ({
+			{ source: "Optimism", gas: "ETH" },
+			{ source: "BNB Smart Chain (Binance-Peg USDC)", gas: "BNB", slug: "evm-56" }
+		].map(({ source, gas, slug }) => ({
 			source,
 			gas,
-			url: `https://www.bitpont.com/bridge/${source.toLowerCase()}/usdc/${network}/usdc/#bridgeTicket`
+			url: `https://www.bitpont.com/bridge/${slug ?? source.toLowerCase()}/usdc/${network}/usdc/#bridgeTicket`
 		}))
 	};
 };
